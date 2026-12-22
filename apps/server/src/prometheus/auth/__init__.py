@@ -37,6 +37,7 @@ __all__ = [
     "Authed",
     "DbSession",
     "LoginThrottle",
+    "SettingsStore",
     "admin_user",
     "authenticate",
     "create_session",

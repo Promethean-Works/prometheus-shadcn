@@ -1,0 +1,87 @@
+"""Database tables. Every change here needs an Alembic migration in db/migrations/versions;
+tests/test_db.py fails if the models and migrations drift apart."""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+
+from sqlalchemy import DateTime
+from sqlmodel import Field, SQLModel
+
+
+def utcnow() -> datetime:
+    return datetime.now(UTC)
+
+
+class User(SQLModel, table=True):
+    """An account. First account created is an admin."""
+
+    __tablename__ = "users"
+
+    id: int | None = Field(default=None, primary_key=True)
+    username: str = Field(unique=True, index=True, max_length=64)
+    password_hash: str
+    is_admin: bool = True
+    created_at: datetime = Field(default_factory=utcnow, sa_type=DateTime(timezone=True))
+    theme: str | None = None
+    """UI theme id (light/dark/system or a named theme)."""
+    language: str | None = None
+    """UI language tag (e.g. "en", "de-DE")."""
+
+
+class AuthSession(SQLModel, table=True):
+    """A signed-in browser. Only a SHA-256 of the cookie token is stored."""
+
+    __tablename__ = "sessions"
+
+    id: int | None = Field(default=None, primary_key=True)
+    token_hash: str = Field(unique=True, index=True, max_length=64)
+    user_id: int = Field(foreign_key="users.id", index=True, ondelete="CASCADE")
+    csrf_token: str = Field(max_length=64)
+    created_at: datetime = Field(default_factory=utcnow, sa_type=DateTime(timezone=True))
+    expires_at: datetime = Field(sa_type=DateTime(timezone=True))
+
+
+class Setting(SQLModel, table=True):
+    """Account-scoped preferences, keyed per user (theme, language, …)."""
+
+    __tablename__ = "settings"
+
+    key: str = Field(primary_key=True, max_length=64)
+    value: str
+    user_id: int | None = Field(foreign_key="users.id", index=True, ondelete="CASCADE")
+
+
+class AiProvider(SQLModel, table=True):
+    """An AI provider the assistant can use (server-wide)."""
+
+    __tablename__ = "ai_providers"
+
+    id: str = Field(primary_key=True, max_length=32)
+    kind: str = Field(max_length=32)
+    """Provider id, e.g. "anthropic", "openai", "ollama"."""
+    name: str = Field(max_length=64)
+    config: str = "{}"
+    """Non-secret settings as JSON, e.g. {"base_url": "…"}."""
+    secrets: str | None = None
+    """Secret settings (API keys) as JSON, encrypted with prometheus.crypto.SecretBox."""
+    created_at: datetime = Field(default_factory=utcnow, sa_type=DateTime(timezone=True))
+
+
+class AiConversation(SQLModel, table=True):
+    """An assistant chat. `history` is the conversation as JSON."""
+
+    __tablename__ = "ai_conversations"
+
+    id: str = Field(primary_key=True, max_length=32)
+    user_id: int = Field(foreign_key="users.id", index=True, ondelete="CASCADE")
+    title: str = Field(default="New chat", max_length=200)
+    provider_id: str | None = Field(default=None, max_length=32)
+    model: str | None = Field(default=None, max_length=255)
+    history: str | None = None
+    created_at: datetime = Field(default_factory=utcnow, sa_type=DateTime(timezone=True))
+    updated_at: datetime = Field(
+        default_factory=utcnow,
+        sa_type=DateTime(timezone=True),
+        index=True,
+    )

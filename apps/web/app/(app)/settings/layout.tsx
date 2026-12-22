@@ -1,3 +1,28 @@
+"use client"
+
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { useTranslation } from "react-i18next"
+import {
+  PaletteIcon,
+  ServerCogIcon,
+  CpuIcon,
+  type LucideIcon,
+} from "lucide-react"
+
+import { Button } from "@workspace/ui/components/button"
+
+import { useAuth } from "@/components/auth-provider"
+
+const SECTIONS: {
+  url: string
+  icon: LucideIcon
+  adminOnly?: boolean
+}[] = [
+  { key: "appearance", url: "/settings/appearance/", icon: PaletteIcon },
+  { key: "ai", url: "/settings/ai/", icon: CpuIcon, adminOnly: true },
+]
+
 export default function SettingsLayout({
   children,
 }: {

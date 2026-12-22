@@ -29,6 +29,9 @@ ENABLED_KEY = "updates.enabled"
 LATEST_KEY = "updates.latest"
 LAST_CHECKED_KEY = "updates.last_checked"
 
+# Command used to restart this process after a successful self-update.
+_RESTART_CMD = [sys.executable] + sys.argv
+
 # In-memory status of the current self-update (single-process server).
 _self_update_status: dict[str, str | None] = {
     "status": "idle",  # idle | preparing | downloading | installing | done | failed
@@ -128,13 +131,24 @@ def _get_self_update_status() -> dict:
     return dict(_self_update_status)
 
 
+def _restart() -> None:
+    """Re-exec the current process to start the newly installed version.
+
+    Replaces the running server process with a fresh one running the same
+    command line, so the new code takes effect.  File descriptors marked
+    CLOEXEC (including uvicorn's listening socket) are closed by the kernel
+    during exec, so the new process can bind the same port.
+    """
+    log.info("restarting Athena: %s", " ".join(_RESTART_CMD))
+    os.execv(_RESTART_CMD[0], _RESTART_CMD)
+
+
 def _perform_self_update(tag: str) -> None:
     """Background task: download the release and install it with pip.
 
-    Runs in a daemon thread so the HTTP response returns immediately.  The
-    running server can't replace its own code in place, so this installs the
-    new version alongside; the host process must be restarted afterward to run
-    it.
+    Runs in a daemon thread so the HTTP response returns immediately.  After a
+    successful install the process is re-exec'd so the new version takes
+    effect.
     """
     _set_self_update_status("preparing", tag)
     tmp_path: str | None = None
@@ -181,7 +195,12 @@ def _perform_self_update(tag: str) -> None:
             return
 
         _set_self_update_status("done", tag)
-        log.info("self-update to %s installed successfully; restart Athena to run it", tag)
+        log.info("self-update to %s installed; restarting Athena now", tag)
+        # Brief pause so the status is readable before the process is replaced.
+        import time
+
+        time.sleep(0.5)
+        _restart()
     except Exception as exc:  # noqa: BLE001
         if tmp_path and os.path.exists(tmp_path):
             try:
@@ -275,7 +294,7 @@ def self_update(db: DbSession) -> SelfUpdateResult:
 
     Returns immediately; the install runs in the background.  Poll
     /api/settings/update/self/status for progress.  After a successful install
-    the host process must be restarted to run the new version.
+    Athena restarts itself to run the new version.
     """
     s = _get_self_update_status()
     if s["status"] in ("preparing", "downloading", "installing"):
@@ -332,3 +351,22 @@ def self_update(db: DbSession) -> SelfUpdateResult:
     thread.start()
 
     return SelfUpdateResult(started=True, version=latest)
+
+
+@router.post("/update/restart", operation_id="restartAthena", dependencies=[require_admin])
+def restart_athena() -> dict:
+    """Restart the Athena process (admins only).
+
+    Re-execs the server so newly installed code takes effect.  The response may
+    not arrive before the process is replaced, so callers should treat a
+    connection drop as success.
+    """
+    # Run in a short-delayed thread so the HTTP response can flush first.
+    import time
+
+    def _delayed_restart():
+        time.sleep(0.5)
+        _restart()
+
+    threading.Thread(target=_delayed_restart, daemon=True).start()
+    return {"restarting": True}

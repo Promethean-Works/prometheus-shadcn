@@ -98,32 +98,54 @@ export function UpdateForm() {
     const { data, error: err } = await api.GET<SelfUpdateStatus>(
       "/api/settings/update/self/status"
     )
-    if (err) {
-      setSelfUpdating(false)
-      setSelfUpdateResult({ started: false, version: null, error: t("updates.readFailed") })
+    if (err || !data) {
+      // Server may be restarting (or unreachable). Keep retrying.
+      setSelfUpdateStatus((prev) => prev ?? { status: "installing", version: null, error: null, detail: null })
+      setTimeout(() => void pollSelfUpdateStatus(), 2000)
       return
     }
     setSelfUpdateStatus(data)
-    if (!data) {
-      setSelfUpdating(false)
-      setSelfUpdateResult({ started: false, version: null, error: t("updates.readFailed") })
-      return
-    }
-    if (data.status === "done" || data.status === "failed") {
-      setSelfUpdating(false)
-      if (data.status === "done") {
-        void toast.add({
-          type: "success",
-          title: t("updates.updated", { version: data.version ?? "" }),
-          description: t("updates.restartToApply"),
-        })
-      } else {
-        void toast.add({
-          type: "destructive",
-          title: t("updates.updateFailed"),
-          description: data.error ?? data.detail ?? t("updates.unknownError"),
-        })
+    if (data.status === "done") {
+      // Athena is about to restart itself; wait for it to come back.
+      setSelfUpdating(true)
+      void toast.add({
+        type: "success",
+        title: t("updates.updated", { version: data.version ?? "" }),
+        description: t("updates.restarting"),
+      })
+      // Wait for Athena to restart, then reload the page.
+      let attempts = 0
+      const waitForRestart = async () => {
+        attempts++
+        try {
+          const res = await api.GET<UpdateStatus>("/api/settings/update")
+          if (res.data && res.data.installed === data.version) {
+            // New version is running; reload the page.
+            window.location.reload()
+            return
+          }
+        } catch {
+          // Server still down; keep waiting.
+        }
+        if (attempts < 60) {
+          setTimeout(() => void waitForRestart(), 2000)
+        } else {
+          setSelfUpdating(false)
+          void toast.add({
+            type: "destructive",
+            title: t("updates.notBackYet"),
+            description: t("updates.reloadPage"),
+          })
+        }
       }
+      setTimeout(() => void waitForRestart(), 3000)
+    } else if (data.status === "failed") {
+      setSelfUpdating(false)
+      void toast.add({
+        type: "destructive",
+        title: t("updates.updateFailed"),
+        description: data.error ?? data.detail ?? t("updates.unknownError"),
+      })
     } else {
       // Keep polling while the update is in flight.
       setTimeout(() => void pollSelfUpdateStatus(), 2000)

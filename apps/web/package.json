@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@workspace/api-client": "workspace:*",
     "@workspace/ui": "workspace:*",
     "embla-carousel-autoplay": "^8.6.0",
     "i18next": "^27.2.13",

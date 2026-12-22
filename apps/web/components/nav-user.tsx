@@ -7,7 +7,6 @@ import {
   EllipsisVerticalIcon,
   GlobeIcon,
   LogOutIcon,
-  SettingsIcon,
 } from "lucide-react"
 
 import { useAuth } from "@/components/auth-provider"
@@ -81,10 +80,6 @@ export function NavUser() {
                 <DropdownMenuItem onClick={logout}>
                   <LogOutIcon />
                   {t("logOut")}
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => router.push("/settings/")}>
-                  <SettingsIcon />
-                  {t("settings")}
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>

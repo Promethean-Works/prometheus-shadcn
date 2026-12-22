@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next"
 import {
   ArrowRightIcon,
   PaletteIcon,
-  ServerCogIcon,
   CpuIcon,
   UserIcon,
   UsersIcon,
@@ -19,11 +18,14 @@ import { Button } from "@workspace/ui/components/button"
 import { useAuth } from "@/components/auth-provider"
 
 const SECTIONS: {
+  key: "appearance" | "account" | "users" | "ai" | "updates"
   url: string
   icon: LucideIcon
   adminOnly?: boolean
 }[] = [
   { key: "appearance", url: "/settings/appearance/", icon: PaletteIcon },
+  { key: "account", url: "/settings/account/", icon: UserIcon },
+  { key: "users", url: "/settings/users/", icon: UsersIcon, adminOnly: true },
   { key: "ai", url: "/settings/ai/", icon: CpuIcon, adminOnly: true },
   { key: "updates", url: "/settings/updates/", icon: ArrowRightIcon, adminOnly: true },
 ]

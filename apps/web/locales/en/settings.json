@@ -53,7 +53,16 @@
     "upToDate": "Athena is up to date.",
     "checkNow": "Check now",
     "checked": "Checked for updates",
-    "checkFailed": "Couldn't check for updates"
+    "checkFailed": "Couldn't check for updates",
+    "updateNow": "Update now",
+    "installTitle": "Install the update",
+    "installDescription": "Downloads the new release and installs it. Restart Athena afterwards to run the new version; your data and settings stay as they are.",
+    "installing": "Installing…",
+    "updated": "Updated to {{version}}",
+    "restartToApply": "Restart Athena to run the new version.",
+    "updateFailed": "Update failed",
+    "unknownError": "An unknown error occurred",
+    "status": "Status: {{status}}"
   },
   "localAi": {
     "list": "{{head}} and {{last}}",

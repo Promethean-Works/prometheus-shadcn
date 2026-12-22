@@ -163,6 +163,23 @@ export type UpdateToggle = {
   enabled: boolean
 }
 
+/** Result of triggering a self-update via /api/settings/update/self. */
+export type SelfUpdateResult = {
+  started: boolean
+  /** Version being installed (null if it didn't start). */
+  version: string | null
+  /** Error message if the update couldn't start. */
+  error: string | null
+}
+
+/** Current status of a self-update, polled from /api/settings/update/self/status. */
+export type SelfUpdateStatus = {
+  status: "idle" | "preparing" | "downloading" | "installing" | "done" | "failed"
+  version: string | null
+  error: string | null
+  detail: string | null
+}
+
 export type Schemas = {
   AiSettings: AiSettings
   ProviderKind: ProviderKind
@@ -178,6 +195,8 @@ export type Schemas = {
   Version: Version
   UpdateStatus: UpdateStatus
   UpdateToggle: UpdateToggle
+  SelfUpdateResult: SelfUpdateResult
+  SelfUpdateStatus: SelfUpdateStatus
 }
 
 let csrfToken: string | null = null

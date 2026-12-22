@@ -1,10 +1,16 @@
-"""Update checks: host-wide notice toggle and cached latest release from GitHub."""
+"""Update checks: host-wide notice toggle, cached latest release, and self-update."""
 
 from __future__ import annotations
 
 import logging
+import os
+import subprocess
+import sys
+import tempfile
+import threading
 from datetime import UTC, datetime
 
+import httpx
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlmodel import select
@@ -23,6 +29,14 @@ ENABLED_KEY = "updates.enabled"
 LATEST_KEY = "updates.latest"
 LAST_CHECKED_KEY = "updates.last_checked"
 
+# In-memory status of the current self-update (single-process server).
+_self_update_status: dict[str, str | None] = {
+    "status": "idle",  # idle | preparing | downloading | installing | done | failed
+    "version": None,
+    "error": None,
+    "detail": None,
+}
+
 
 class UpdateStatus(BaseModel):
     enabled: bool
@@ -37,6 +51,26 @@ class UpdateStatus(BaseModel):
 
 class UpdateToggle(BaseModel):
     enabled: bool = Field(description="Turn the daily update notice on or off.")
+
+
+class SelfUpdateResult(BaseModel):
+    started: bool
+    """Whether the self-update was kicked off."""
+    version: str | None = None
+    """Version being installed (null if it didn't start)."""
+    error: str | None = None
+    """Error message if the update couldn't start."""
+
+
+class SelfUpdateStatus(BaseModel):
+    status: str
+    """idle | preparing | downloading | installing | done | failed"""
+    version: str | None = None
+    """Version being installed."""
+    error: str | None = None
+    """Error message if the update failed."""
+    detail: str | None = None
+    """Additional detail (e.g. pip output tail)."""
 
 
 def _parse_version(tag: str):
@@ -76,6 +110,86 @@ def _set_setting(db: DbSession, key: str, value: str) -> None:
     else:
         row.value = value
     db.commit()
+
+
+def _set_self_update_status(
+    status: str,
+    version: str | None = None,
+    error: str | None = None,
+    detail: str | None = None,
+) -> None:
+    _self_update_status["status"] = status
+    _self_update_status["version"] = version
+    _self_update_status["error"] = error
+    _self_update_status["detail"] = detail
+
+
+def _get_self_update_status() -> dict:
+    return dict(_self_update_status)
+
+
+def _perform_self_update(tag: str) -> None:
+    """Background task: download the release and install it with pip.
+
+    Runs in a daemon thread so the HTTP response returns immediately.  The
+    running server can't replace its own code in place, so this installs the
+    new version alongside; the host process must be restarted afterward to run
+    it.
+    """
+    _set_self_update_status("preparing", tag)
+    tmp_path: str | None = None
+    try:
+        source_url = (
+            f"https://github.com/{GITHUB_REPO}/archive/refs/tags/{tag}.zip"
+        )
+        _set_self_update_status("downloading", tag)
+
+        # Download the release source archive to a temp file.
+        with httpx.Client(timeout=120.0, follow_redirects=True) as client:
+            with client.stream("GET", source_url) as response:
+                response.raise_for_status()
+                fd, tmp_path = tempfile.mkstemp(suffix=".zip", prefix="athena-update-")
+                with os.fdopen(fd, "wb") as f:
+                    for chunk in response.iter_bytes():
+                        f.write(chunk)
+
+        _set_self_update_status("installing", tag)
+
+        # Upgrade the installed package from the downloaded archive.
+        python = sys.executable
+        result = subprocess.run(
+            [python, "-m", "pip", "install", "--upgrade", tmp_path],
+            capture_output=True,
+            text=True,
+            timeout=300,
+        )
+
+        # Clean up the temp archive.
+        if tmp_path and os.path.exists(tmp_path):
+            os.unlink(tmp_path)
+            tmp_path = None
+
+        if result.returncode != 0:
+            tail = (result.stderr or "")[-1500:]
+            _set_self_update_status(
+                "failed",
+                tag,
+                error="pip install failed",
+                detail=tail or None,
+            )
+            log.error("self-update to %s failed: %s", tag, tail)
+            return
+
+        _set_self_update_status("done", tag)
+        log.info("self-update to %s installed successfully; restart Athena to run it", tag)
+    except Exception as exc:  # noqa: BLE001
+        if tmp_path and os.path.exists(tmp_path):
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+        _set_self_update_status("failed", tag, error=str(exc))
+        log.exception("self-update to %s failed", tag)
 
 
 @router.get("/update", operation_id="getUpdateStatus")
@@ -141,3 +255,80 @@ def check_for_update(db: DbSession) -> UpdateStatus:
         latest=best_tag,
         last_checked=now,
     )
+
+
+@router.get("/update/self/status", operation_id="getSelfUpdateStatus")
+def get_self_update_status(_user: Authed) -> SelfUpdateStatus:
+    """Return the current self-update status (admins can read it)."""
+    s = _get_self_update_status()
+    return SelfUpdateStatus(
+        status=s["status"] or "idle",
+        version=s["version"],
+        error=s["error"],
+        detail=s["detail"],
+    )
+
+
+@router.post("/update/self", operation_id="selfUpdate", dependencies=[require_admin])
+def self_update(db: DbSession) -> SelfUpdateResult:
+    """Download and install the latest release (admins only).
+
+    Returns immediately; the install runs in the background.  Poll
+    /api/settings/update/self/status for progress.  After a successful install
+    the host process must be restarted to run the new version.
+    """
+    s = _get_self_update_status()
+    if s["status"] in ("preparing", "downloading", "installing"):
+        return SelfUpdateResult(
+            started=False,
+            version=s["version"],
+            error="A self-update is already in progress",
+        )
+
+    # Determine the latest release to install.  Use the cached latest if we
+    # have one; otherwise ask GitHub right now.
+    latest = _get_setting(db, LATEST_KEY)
+    installed = __version__
+    if not latest or latest == installed:
+        try:
+            with httpx.Client(timeout=10.0) as client:
+                response = client.get(
+                    GITHUB_API, headers={"Accept": "application/vnd.github+json"}
+                )
+                response.raise_for_status()
+                releases = response.json()
+        except Exception as exc:  # network or GitHub failure
+            log.warning("couldn't check for updates before self-update: %s", exc)
+            raise HTTPException(
+                status.HTTP_502_BAD_GATEWAY, "Couldn't check for updates"
+            ) from exc
+
+        best_tag: str | None = None
+        best_version = None
+        for release in releases:
+            if not isinstance(release, dict):
+                continue
+            tag = release.get("tag_name")
+            if not isinstance(tag, str):
+                continue
+            parsed = _parse_version(tag)
+            if parsed is None:
+                continue
+            if best_version is None or parsed > best_version:
+                best_tag = tag
+                best_version = parsed
+        latest = best_tag
+        if latest is not None:
+            _set_setting(db, LATEST_KEY, latest)
+        _set_setting(db, LAST_CHECKED_KEY, datetime.now(UTC).isoformat())
+
+    if not latest or latest == installed:
+        return SelfUpdateResult(
+            started=False, version=installed, error="Athena is already up to date"
+        )
+
+    _set_self_update_status("idle", latest)
+    thread = threading.Thread(target=_perform_self_update, args=(latest,), daemon=True)
+    thread.start()
+
+    return SelfUpdateResult(started=True, version=latest)

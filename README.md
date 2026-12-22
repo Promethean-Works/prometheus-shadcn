@@ -1,0 +1,40 @@
+# prometheus-shadcn
+
+Base Next.js + shadcn/ui admin template for Promethean Works projects.
+
+## Stack
+
+- Next.js 16 (static export), React 19
+- shadcn/ui on Base UI (`base-nova` style, preset `b0`, lucide icons)
+- Tailwind CSS v4
+- Runtime theming: base color, theme, chart color, radius, fonts switched via `data-*` attributes on `<html>`
+- Self-hosted fonts (Libre Baskerville headings, Inter/Geist via next/font)
+- i18n with i18next (English bundled, other languages load on demand)
+
+## Layout
+
+```
+apps/web/          Next.js app
+packages/ui/       shadcn components package (@workspace/ui)
+scripts/           theme generation (gen-theme-css.mjs)
+```
+
+## Commands (from the repo root)
+
+| Task | Command |
+|---|---|
+| Install | `pnpm install` |
+| Dev server | `pnpm dev` (Next on :3000) |
+| Build | `pnpm build` |
+| Lint + types | `pnpm lint && pnpm typecheck` |
+| Regenerate theme CSS | `pnpm gen:theme` |
+| Add a shadcn component | `pnpm dlx shadcn@latest add <name> -c apps/web` |
+
+## Creating a new app from this template
+
+Copy this directory, then:
+
+1. `pnpm install`
+2. `pnpm dev`
+3. Customize `apps/web/components/nav.ts`, `app/(app)/layout.tsx`, and the locales.
+4. Add shadcn components as needed: `pnpm dlx shadcn@latest add <name> -c apps/web`

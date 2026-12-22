@@ -1,0 +1,28 @@
+{
+  "name": "prometheus-shadcn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Base Next.js + shadcn/ui admin template for Promethean Works projects",
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "lint": "turbo lint",
+    "format": "turbo format",
+    "typecheck": "turbo typecheck",
+    "gen:theme": "node scripts/gen-theme-css.mjs"
+  },
+  "devDependencies": {
+    "@workspace/eslint-config": "workspace:*",
+    "@workspace/typescript-config": "workspace:*",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "turbo": "^2.11.14",
+    "typescript": "^5",
+    "@playwright/test": "^1.66.1"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "license": "Apache-2.0"
+}

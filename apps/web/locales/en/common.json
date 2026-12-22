@@ -1,0 +1,13 @@
+{
+  "close": "Close",
+  "toggleSidebar": "Toggle Sidebar",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "create": "Create",
+  "loading": "Loading…",
+  "error": "Error",
+  "notFound": "Not found",
+  "back": "Back"
+}

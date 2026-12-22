@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="840">
+  <rect width="1360" height="840" fill="#f6f6f9"/>
+  <rect x="280" y="0" width="1080" height="72" fill="#ffffff"/>
+  <rect x="280" y="0" width="1080" height="72" fill="none" stroke="#e6e6ec"/>
+  <rect x="0" y="72" width="280" height="768" fill="#ffffff"/>
+  <rect x="0" y="72" width="280" height="768" fill="none" stroke="#e6e6ec"/>
+  <text x="320" y="56" font-family="system-ui" font-size="20" font-weight="700" fill="#14141a">Dashboard</text>
+  <text x="320" y="130" font-family="system-ui" font-size="14" fill="#5d5d6b">Welcome to your admin template.</text>
+  <rect x="320" y="180" width="220" height="120" fill="#ffffff" stroke="#e6e6ec"/>
+  <text x="340" y="200" font-family="system-ui" font-size="13" fill="#5d5d6b">CPU</text>
+  <text x="340" y="225" font-family="system-ui" font-size="24" font-weight="700" fill="#14141a">12%</text>
+  <rect x="560" y="180" width="220" height="120" fill="#ffffff" stroke="#e6e6ec"/>
+  <text x="580" y="200" font-family="system-ui" font-size="13" fill="#5d5d6b">Memory</text>
+  <text x="580" y="225" font-family="system-ui" font-size="24" font-weight="700" fill="#14141a">4.2 GB</text>
+  <rect x="800" y="180" width="220" height="120" fill="#ffffff" stroke="#e6e6ec"/>
+  <text x="820" y="200" font-family="system-ui" font-size="13" fill="#5d5d6b">Disk</text>
+  <text x="820" y="225" font-family="system-ui" font-size="24" font-weight="700" fill="#14141a">120 GB</text>
+  <rect x="1040" y="180" width="220" height="120" fill="#ffffff" stroke="#e6e6ec"/>
+  <text x="1060" y="200" font-family="system-ui" font-size="13" fill="#5d5d6b">Network</text>
+  <text x="1060" y="225" font-family="system-ui" font-size="24" font-weight="700" fill="#14141a">1.2 MB/s</text>
+  <rect x="320" y="340" width="940" height="400" fill="#ffffff" stroke="#e6e6ec"/>
+  <text x="340" y="360" font-family="system-ui" font-size="14" fill="#14141a">Recent activity</text>
+  <rect x="340" y="390" width="900" height="300" fill="#f1f1f6"/>
+  <text x="790" y="530" font-family="system-ui" font-size="14" fill="#9a9aab">Chart placeholder</text>
+  <text x="340" y="720" font-family="system-ui" font-size="14" fill="#5d5d6b">No recent activity.</text>
+  <rect x="30" y="110" width="220" height="44" fill="none"/>
+  <text x="40" y="136" font-family="system-ui" font-size="16" font-weight="700" fill="#14141a">prometheus-shadcn</text>
+  <rect x="30" y="190" width="220" height="36" fill="#f1f1f6"/>
+  <text x="44" y="208" font-family="system-ui" font-size="13" fill="#5d5d6b">Dashboard</text>
+  <rect x="30" y="235" width="220" height="36" fill="#ffffff" stroke="#e6e6ec"/>
+  <text x="44" y="253" font-family="system-ui" font-size="13" fill="#14141a">Apps</text>
+  <rect x="30" y="280" width="220" height="36" fill="#f1f1f6"/>
+  <text x="44" y="298" font-family="system-ui" font-size="13" fill="#5d5d6b">Store</text>
+  <rect x="30" y="325" width="220" height="36" fill="#f1f1f6"/>
+  <text x="44" y="343" font-family="system-ui" font-size="13" fill="#5d5d6b">Settings</text>
+</svg>

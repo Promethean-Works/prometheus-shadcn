@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>prometheus-shadcn · Base Next.js + shadcn/ui admin template</title>
+<meta name="description" content="prometheus-shadcn is a reusable Next.js 16 + shadcn/ui admin template: runtime theming, self-hosted fonts, i18n and a dashboard shell. Copy it and build your own admin app.">
+<meta property="og:title" content="prometheus-shadcn · Base Next.js + shadcn/ui admin template">
+<meta property="og:description" content="A reusable admin template for Promethean Works projects. Next.js 16, React 19, shadcn/ui on Base UI, Tailwind v4, runtime theming and self-hosted fonts.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="favicon.svg" alt="" width="28" height="28">prometheus-shadcn</a>
+  <a class="l" href="#features">Features</a>
+  <a class="l" href="#install">Install</a>
+  <a class="l" href="#usage">Usage</a>
+  <a class="l" href="#stack">Stack</a>
+  <a class="l" href="#faq">FAQ</a>
+  <a class="l" href="#support">Support</a>
+  <a class="btn sm star" href="https://github.com/Promethean-Works/prometheus-shadcn" data-star><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span>Star on GitHub</span><b class="count" hidden></b></a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <h1>A reusable admin template<br><em>for Next.js and shadcn/ui.</em></h1>
+  <p class="lead">prometheus-shadcn is the base for every Promethean Works admin app. Copy it, add your pages, and ship. Runtime theming (base color, theme, fonts, radius), self-hosted fonts, i18n and a dashboard shell included.</p>
+  <div class="cta">
+    <a class="btn" href="#install">Install the template</a>
+    <a class="btn ghost" href="https://github.com/Promethean-Works/prometheus-shadcn#readme">Read the README</a>
+    <a class="btn ghost star" href="https://github.com/Promethean-Works/prometheus-shadcn" data-star><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span>Star on GitHub</span><b class="count" hidden></b></a>
+  </div>
+  <div class="badges">Next.js 16 · React 19 · shadcn/ui on Base UI · Tailwind v4 · Apache-2.0 · Static export</div>
+  <div class="shot"><img src="assets/dashboard.svg" alt="The prometheus-shadcn dashboard shell" width="1360" height="840"></div>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <h2>What is in the template</h2>
+  <p class="sub">Everything you need to start a new admin app, minus the Athena-specific features.</p>
+  <div class="grid">
+    <div class="card"><h3>Next.js 16 static export</h3><p>Every route becomes <code>&lt;route&gt;/index.html</code>, served as static files. No Node needed at runtime.</p></div>
+    <div class="card"><h3>shadcn/ui on Base UI</h3><p>41 components (button, card, dialog, sidebar, sheet, toast, select, table and more) on Base UI preset <code>b0</code>, lucide icons.</p></div>
+    <div class="card"><h3>Runtime theming</h3><p>Base color, theme, chart color, radius and fonts switched live through <code>data-*</code> attributes on <code>&lt;html&gt;</code>. Seven base colors and 25 themes included.</p></div>
+    <div class="card"><h3>Self-hosted fonts</h3><p>Inter, Geist Mono and 23 more via next/font, plus Libre Baskerville headings. No Google Fonts requests.</p></div>
+    <div class="card"><h3>i18n ready</h3><p>i18next with English bundled; add more languages as folders under <code>locales/</code>.</p></div>
+    <div class="card"><h3>Dashboard shell</h3><p>Sidebar, header, user menu, appearance provider and auth/capabilities providers — copy the shadcn dashboard-01 block pattern.</p></div>
+  </div>
+</div></section>
+
+<section id="install" class="alt"><div class="wrap">
+  <h2>Install in one command</h2>
+  <p class="sub">Copy the template, install dependencies and run the dev server.</p>
+  <div class="tabs">
+    <div>
+      <h3>Create a new app</h3>
+      <div class="cmd"><code>cp -r prometheus-shadcn my-app && cd my-app && pnpm install</code></div>
+    </div>
+    <div>
+      <h3>Run it</h3>
+      <div class="cmd"><code>pnpm dev</code></div>
+    </div>
+  </div>
+  <p>Then open <code>http://localhost:3000</code>. Customize <code>apps/web/components/nav.ts</code>, <code>app/(app)/layout.tsx</code> and the locales, then add shadcn components as needed.</p>
+  <p><strong>Add a component:</strong> <code>pnpm dlx shadcn@latest add &lt;name&gt; -c apps/web</code></p>
+</div></section>
+
+<section id="usage"><div class="wrap">
+  <h2>Project layout</h2>
+  <table>
+    <tr><th>Path</th><th>What it holds</th></tr>
+    <tr><th><code>apps/web/</code></th><td>Next.js app: pages, components, lib, locales</td></tr>
+    <tr><th><code>packages/ui/</code></th><td>shadcn components package (<code>@workspace/ui</code>)</td></tr>
+    <tr><th><code>scripts/gen-theme-css.mjs</code></td><td>Regenerates <code>themes.css</code> and <code>themes.json</code> from the shadcn registry</td></tr>
+  </table>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <h2>Stack</h2>
+  <div class="grid">
+    <div class="card"><h3>Framework</h3><p>Next.js 16 (static export), React 19</p></div>
+    <div class="card"><h3>UI</h3><p>shadcn/ui on Base UI, preset <code>b0</code>, lucide-react icons</p></div>
+    <div class="card"><h3>Styling</h3><p>Tailwind CSS v4, runtime CSS variables for theming</p></div>
+    <div class="card"><h3>Fonts</h3><p>next/font (Inter, Geist Mono, +23), Libre Baskerville self-hosted</p></div>
+    <div class="card"><h3>i18n</h3><p>i18next + react-i18next</p></div>
+    <div class="card"><h3>Package manager</h3><p>pnpm 12, turbo monorepo</p></div>
+  </div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>How is this different from Athena?</summary><p>Athena is a full home-server dashboard (containers, apps, packages, backups, AI assistant). prometheus-shadcn is just the UI base: theming, fonts, shell and i18n. Athena is built on top of it.</p></details>
+  <details><summary>Do I need Node in production?</summary><p>No. The Next.js build is a static export; serve <code>out/</code> with any static host.</p></details>
+  <details><summary>Can I change the theme colors?</summary><p>Yes. Regenerate <code>themes.css</code> with <code>pnpm gen:theme</code> after upgrading shadcn, or edit the appearance settings in <code>apps/web/lib/appearance.ts</code>.</p></details>
+  <details><summary>Is it open source?</summary><p>Yes, Apache-2.0, like everything from Promethean Works.</p></details>
+</div></section>
+
+<section id="support"><div class="wrap" style="text-align:center">
+  <h2>Support prometheus-shadcn</h2>
+  <p class="sub" style="margin-inline:auto">Free and open source. A pizza helps keep it maintained.</p>
+  <a class="bmc" href="https://buymeacoffee.com/prometheanworks" rel="noopener"><span aria-hidden="true">🍕</span> Buy me a pizza</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>prometheus-shadcn, by <a href="https://promethean-works.github.io/website/">Promethean Works</a>. Apache-2.0.</span>
+  <span><a href="https://github.com/Promethean-Works/prometheus-shadcn">GitHub</a> · <a href="https://github.com/Promethean-Works/prometheus-shadcn/issues">Issues</a> · <a href="https://buymeacoffee.com/prometheanworks" rel="noopener">Buy me a pizza</a></span>
+</div></footer>
+<script src="copy.js" defer></script>
+<script src="star.js" defer></script>
+</body>
+</html>

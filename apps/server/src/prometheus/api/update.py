@@ -30,7 +30,7 @@ LATEST_KEY = "updates.latest"
 LAST_CHECKED_KEY = "updates.last_checked"
 
 # Command used to restart this process after a successful self-update.
-_RESTART_CMD = [sys.executable] + sys.argv
+_RESTART_CMD = [sys.executable, *sys.argv]
 
 # In-memory status of the current self-update (single-process server).
 _self_update_status: dict[str, str | None] = {
@@ -159,13 +159,15 @@ def _perform_self_update(tag: str) -> None:
         _set_self_update_status("downloading", tag)
 
         # Download the release source archive to a temp file.
-        with httpx.Client(timeout=120.0, follow_redirects=True) as client:
-            with client.stream("GET", source_url) as response:
-                response.raise_for_status()
-                fd, tmp_path = tempfile.mkstemp(suffix=".zip", prefix="athena-update-")
-                with os.fdopen(fd, "wb") as f:
-                    for chunk in response.iter_bytes():
-                        f.write(chunk)
+        with (
+            httpx.Client(timeout=120.0, follow_redirects=True) as client,
+            client.stream("GET", source_url) as response,
+        ):
+            response.raise_for_status()
+            fd, tmp_path = tempfile.mkstemp(suffix=".zip", prefix="athena-update-")
+            with os.fdopen(fd, "wb") as f:
+                for chunk in response.iter_bytes():
+                    f.write(chunk)
 
         _set_self_update_status("installing", tag)
 
@@ -201,12 +203,12 @@ def _perform_self_update(tag: str) -> None:
 
         time.sleep(0.5)
         _restart()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         if tmp_path and os.path.exists(tmp_path):
-            try:
+            import contextlib
+
+            with contextlib.suppress(OSError):
                 os.unlink(tmp_path)
-            except OSError:
-                pass
         _set_self_update_status("failed", tag, error=str(exc))
         log.exception("self-update to %s failed", tag)
 

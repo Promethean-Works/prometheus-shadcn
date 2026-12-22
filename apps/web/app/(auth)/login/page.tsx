@@ -2,50 +2,63 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import Link from "next/link"
+import { Trans, useTranslation } from "react-i18next"
 
-import { useAuth } from "@/components/auth-provider"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
-import { Label } from "@workspace/ui/components/label"
+import { api, errorMessage, setCsrfToken } from "@workspace/api-client"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@workspace/ui/components/card"
+
+import { CredentialsForm } from "@/components/credentials-form"
 
 export default function LoginPage() {
   const router = useRouter()
-  const { user, login } = useAuth()
+  const { t } = useTranslation("auth")
 
   React.useEffect(() => {
-    if (user) router.replace("/")
-  }, [user, router])
-
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    const email = String(form.get("email") ?? "").trim()
-    const password = String(form.get("password") ?? "")
-    login(email, password)
-    router.replace("/")
-  }
+    api.GET<{ setup_required: boolean; user: { username: string } | null }>(
+      "/api/auth/status"
+    ).then(({ data }) => {
+      if (data?.setup_required) router.replace("/setup/")
+      else if (data?.user) router.replace("/")
+    })
+  }, [router])
 
   return (
-    <div className="w-full max-w-md space-y-4">
-      <h1 className="text-2xl font-bold">Sign in</h1>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" placeholder="name@example.com" required />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="password">Password</Label>
-          <Input id="password" name="password" type="password" required />
-        </div>
-        <Button type="submit" className="w-full">Sign in</Button>
-      </form>
-      <p className="text-sm text-muted-foreground">
-        Don't have an account?{" "}
-        <Link href="/setup/" className="font-medium underline underline-offset-4">
-          Create one
-        </Link>
+    <>
+      <Card>
+        <CardHeader className="text-center">
+          <CardTitle className="text-xl">{t("login.title")}</CardTitle>
+          <CardDescription>{t("login.description")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <CredentialsForm
+            mode="login"
+            submitLabel={t("login.submit")}
+            onSubmit={async (credentials) => {
+              const { data, error } = await api.POST<{ csrf_token: string | null }>(
+                "/api/auth/login",
+                { body: credentials }
+              )
+              if (!data) return errorMessage(error, t("login.failed"))
+              setCsrfToken(data.csrf_token ?? null)
+              router.replace("/")
+              return null
+            }}
+          />
+        </CardContent>
+      </Card>
+      <p className="px-6 text-center text-sm text-balance text-muted-foreground">
+        <Trans
+          i18nKey="login.forgot"
+          ns="auth"
+          components={{ code: <code className="font-mono text-foreground" /> }}
+        />
       </p>
-    </div>
+    </>
   )
 }

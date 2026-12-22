@@ -193,6 +193,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@workspace/api-client':
+        specifier: workspace:*
+        version: link:../../packages/api-client
       '@workspace/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -263,6 +266,21 @@ importers:
       '@workspace/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
+      eslint:
+        specifier: ^10
+        version: 10.17.0(jiti@2.7.0)
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+
+  packages/api-client:
+    devDependencies:
+      '@workspace/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@workspace/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
       eslint:
         specifier: ^10
         version: 10.17.0(jiti@2.7.0)

@@ -22,6 +22,141 @@ export type LoginResponse = { csrf_token: string | null }
 
 export type SetupResponse = LoginResponse
 
+/** Ai settings held on the server and edited on the Settings → AI page. */
+export type AiSettings = {
+  default_model: { provider_id: string; model: string } | null
+  title_model: { provider_id: string; model: string } | null
+  advisor_model: { provider_id: string; model: string } | null
+  refine_answers: boolean
+  memory_enabled: boolean
+  web_research_enabled: boolean
+  shell_enabled: boolean
+  shell_commands?: string[]
+  spend_limit_usd?: number | null
+  review_model: { provider_id: string; model: string } | null
+  review_tool_calls: boolean
+  docker_sandbox_enabled: boolean
+  durable_execution_enabled: boolean
+  coding_stack_enabled: boolean
+  browser_use_enabled: boolean
+}
+
+/** A provider kind listed by /api/assistant/kinds. */
+export type ProviderKind = {
+  id: string
+  label: string
+  group: "cloud" | "local" | "custom"
+  fields: ProviderField[]
+}
+
+/** A field on a provider kind's add/edit form. */
+export type ProviderField = {
+  key: string
+  label: string
+  required: boolean
+  secret: boolean
+  placeholder?: string
+  default?: string
+  help?: string
+}
+
+/** A saved provider returned by /api/assistant/providers. */
+export type ProviderOut = {
+  id: string
+  kind: string
+  name: string
+  values: Record<string, string>
+  secrets_set: string[]
+}
+
+/** ProviderModels entry for /api/assistant/models. */
+export type ProviderModels = {
+  provider_id: string
+  provider_name: string
+  models: ProviderModel[]
+}
+
+export type ProviderModel = {
+  id: string
+  name: string | null
+  tools: boolean | null
+}
+
+/** ModelRef identifies one model on one provider. */
+export type ModelRef = {
+  provider_id: string
+  model: string
+}
+
+/** Integration kind listed by /api/assistant/integrations/kinds. */
+export type IntegrationKindOut = {
+  id: string
+  label: string
+  description: string
+}
+
+/** IntegrationOut returned by /api/assistant/integrations. */
+export type IntegrationOut = {
+  id: string
+  kind: string
+  name: string
+  transport: IntegrationTransport
+  token_env?: string | null
+  token_header?: string | null
+  secrets_set?: string[]
+}
+
+export type IntegrationTransport =
+  | { type: "stdio"; command: string; args?: string[] }
+  | { type: "http"; url: string }
+
+/** IntegrationIn sent to create/update an integration. */
+export type IntegrationIn = {
+  id: string
+  kind: string
+  name: string
+  transport: IntegrationTransport
+  token_env?: string | null
+  token_header?: string | null
+  token?: string
+}
+
+/** A user row returned by /api/users. */
+export type UserRow = {
+  id: number
+  username: string
+  is_admin: boolean
+  created_at: string
+}
+
+/** A host capability reported by /api/system/capabilities. */
+export type Capability = {
+  id: string
+  label: string
+  status: "ready" | "stopped" | "missing" | "unsupported" | "needs_privilege"
+  endpoint?: string | null
+  provider?: string | null
+  detail?: string | null
+}
+
+export type CapabilityManifest = {
+  capabilities: Capability[]
+}
+
+export type Schemas = {
+  AiSettings: AiSettings
+  ProviderKind: ProviderKind
+  ProviderOut: ProviderOut
+  ProviderModels: ProviderModels
+  ModelRef: ModelRef
+  IntegrationKindOut: IntegrationKindOut
+  IntegrationOut: IntegrationOut
+  IntegrationIn: IntegrationIn
+  UserRow: UserRow
+  Capability: Capability
+  CapabilityManifest: CapabilityManifest
+}
+
 let csrfToken: string | null = null
 let unauthorizedHandler: (() => void) | null = null
 
@@ -47,8 +182,19 @@ const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"])
 
 async function request<T = unknown>(
   path: string,
-  { method = "GET", body }: { method?: string; body?: unknown } = {}
+  { method = "GET", body, params }: {
+    method?: string
+    body?: unknown
+    params?: { path?: Record<string, string | number> }
+  } = {}
 ): Promise<{ data: T | null; error: unknown }> {
+  let resolved = path
+  if (params?.path) {
+    for (const [key, value] of Object.entries(params.path)) {
+      resolved = resolved.replace(`{${key}}`, String(value))
+    }
+  }
+
   const headers: Record<string, string> = {}
   if (body !== undefined) {
     headers["Content-Type"] = "application/json"
@@ -59,12 +205,16 @@ async function request<T = unknown>(
 
   let response: Response
   try {
-    response = await fetch(path, { method, headers, body: body ? JSON.stringify(body) : undefined })
+    response = await fetch(resolved, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : undefined,
+    })
   } catch (error) {
     return { data: null, error }
   }
 
-  if (response.status === 401 && !path.startsWith("/api/auth/")) {
+  if (response.status === 401 && !resolved.startsWith("/api/auth/")) {
     unauthorizedHandler?.()
   }
 
@@ -89,8 +239,20 @@ export const api = {
   GET: <T = unknown>(path: string) => request<T>(path, { method: "GET" }),
   POST: <T = unknown>(
     path: string,
-    opts?: { body?: unknown }
-  ) => request<T>(path, { method: "POST", body: opts?.body }),
+    opts?: { body?: unknown; params?: { path?: Record<string, string | number> } }
+  ) => request<T>(path, { method: "POST", body: opts?.body, params: opts?.params }),
+  PUT: <T = unknown>(
+    path: string,
+    opts?: { body?: unknown; params?: { path?: Record<string, string | number> } }
+  ) => request<T>(path, { method: "PUT", body: opts?.body, params: opts?.params }),
+  PATCH: <T = unknown>(
+    path: string,
+    opts?: { body?: unknown; params?: { path?: Record<string, string | number> } }
+  ) => request<T>(path, { method: "PATCH", body: opts?.body, params: opts?.params }),
+  DELETE: <T = unknown>(
+    path: string,
+    opts?: { params?: { path?: Record<string, string | number> } }
+  ) => request<T>(path, { method: "DELETE", params: opts?.params }),
 }
 
 /** A readable message from a FastAPI error body (`detail` string or validation list). */

@@ -1,0 +1,97 @@
+{
+  "view": {
+    "noManagers": "Nessun gestore di pacchetti trovato",
+    "noManagersHint": "Athena non ha trovato su questo host un gestore di pacchetti supportato."
+  },
+  "listError": "Impossibile leggere l'elenco dei pacchetti",
+  "cancel": "Annulla",
+  "toast": {
+    "installFailed": "Impossibile installare {{name}}",
+    "uninstallFailed": "Impossibile disinstallare {{name}}",
+    "upgradeFailed": "Impossibile aggiornare {{name}}",
+    "upgradeAllFailed": "Impossibile aggiornare i pacchetti",
+    "refreshFailed": "Impossibile aggiornare gli elenchi dei pacchetti"
+  },
+  "unavailable": "{{name}} non può essere usato al momento",
+  "unavailableHint": "Non è pronto su questo host.",
+  "refreshLists": "Aggiorna elenchi",
+  "upgradeAll": "Aggiorna tutto",
+  "tabs": {
+    "installed": "Installati",
+    "updates": "Aggiornamenti",
+    "search": "Cerca",
+    "sources": "Origini"
+  },
+  "installed": {
+    "filter": "Filtra i pacchetti installati",
+    "noMatch": "Nessun pacchetto installato corrisponde.",
+    "empty": "Niente di installato.",
+    "upgradeLabel": "Aggiorna {{name}}",
+    "upgrade": "Aggiorna",
+    "uninstallLabel": "Disinstalla {{name}}",
+    "uninstall": "Disinstalla",
+    "shortened": "{{manager}} ha abbreviato questo id, quindi non si può disinstallare da qui",
+    "showing": "Mostrati {{shown}} di {{total}}. Filtra per restringere."
+  },
+  "table": {
+    "package": "Pacchetto",
+    "version": "Versione",
+    "description": "Descrizione"
+  },
+  "updates": {
+    "upToDate": "Tutto aggiornato",
+    "upToDateRefresh": "Allo stato dell'ultimo aggiornamento degli elenchi. Aggiornali per controllare di nuovo.",
+    "nothing": "Niente da aggiornare.",
+    "installedColumn": "Installata",
+    "availableColumn": "Disponibile"
+  },
+  "search": {
+    "label": "Cerca in {{manager}}",
+    "noMatch": "Nessun pacchetto corrisponde a “{{query}}”.",
+    "install": "Installa"
+  },
+  "confirm": {
+    "uninstallTitle": "Disinstallare {{name}}?",
+    "uninstallDescription": "Viene rimosso da questo server. Anche i pacchetti che ne dipendono potrebbero essere rimossi.",
+    "upgradeAllTitle": "Aggiornare tutti i pacchetti {{manager}}?",
+    "upgradeAllDescription_one": "Verrà aggiornato {{count}} pacchetto. Potrebbe richiedere un po' di tempo.",
+    "upgradeAllDescription_many": "Verranno aggiornati {{count}} pacchetti. Potrebbe richiedere un po' di tempo.",
+    "upgradeAllDescription_other": "Verranno aggiornati {{count}} pacchetti. Potrebbe richiedere un po' di tempo."
+  },
+  "details": {
+    "button": "Dettagli",
+    "buttonLabel": "Dettagli di {{name}}",
+    "error": "Impossibile caricare i dettagli",
+    "updateAvailable": "Aggiornamento disponibile",
+    "installedVersion": "Versione installata",
+    "homepage": "Sito web",
+    "license": "Licenza",
+    "maintainer": "Manutentore",
+    "source": "Origine",
+    "size": "Dimensione",
+    "dependencies": "Dipendenze"
+  },
+  "add": {
+    "button": "Aggiungi un gestore di pacchetti",
+    "title": "Aggiungi un gestore di pacchetti",
+    "description": "Gestori di pacchetti supportati da questo computer e non ancora installati. Athena scarica il programma di installazione ufficiale dal produttore e lo esegue su questo server.",
+    "none": "Non c'è nulla da aggiungere su questo computer.",
+    "install": "Installa",
+    "needsPassword": "Chiede la password del computer.",
+    "unmetNote": "Soddisfa i requisiti mostrati per abilitare Installa.",
+    "confirmTitle": "Installare {{name}}?",
+    "confirmDescription": "Athena scaricherà il programma di installazione ufficiale da {{site}} e lo eseguirà su questo server. Questo modifica il computer.",
+    "failed": "Impossibile installare {{name}}"
+  },
+  "sources": {
+    "add": "Aggiungi origine",
+    "addTitle": "Aggiungi un'origine",
+    "addDescription": "Nome (e URL facoltativo) dell'origine da aggiungere.",
+    "addFailed": "Impossibile aggiungere l'origine",
+    "removeFailed": "Impossibile rimuovere l'origine",
+    "name": "Nome",
+    "url": "URL",
+    "empty": "Nessuna origine ancora.",
+    "remove": "Rimuovi {name}"
+  }
+}

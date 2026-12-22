@@ -1,0 +1,96 @@
+{
+  "view": {
+    "noManagers": "Nenhum gestor de pacotes encontrado",
+    "noManagersHint": "O Athena não encontrou neste anfitrião um gestor de pacotes que suporte."
+  },
+  "listError": "Não foi possível ler a lista de pacotes",
+  "cancel": "Cancelar",
+  "toast": {
+    "installFailed": "Não foi possível instalar {{name}}",
+    "uninstallFailed": "Não foi possível desinstalar {{name}}",
+    "upgradeFailed": "Não foi possível atualizar {{name}}",
+    "upgradeAllFailed": "Não foi possível atualizar os pacotes",
+    "refreshFailed": "Não foi possível atualizar as listas de pacotes"
+  },
+  "unavailable": "{{name}} não pode ser usado neste momento",
+  "unavailableHint": "Não está pronto neste anfitrião.",
+  "refreshLists": "Atualizar listas",
+  "upgradeAll": "Atualizar tudo",
+  "tabs": {
+    "installed": "Instalados",
+    "updates": "Atualizações",
+    "search": "Pesquisar",
+    "sources": "Fontes"
+  },
+  "installed": {
+    "filter": "Filtrar pacotes instalados",
+    "noMatch": "Nenhum pacote instalado corresponde.",
+    "empty": "Nada instalado.",
+    "upgradeLabel": "Atualizar {{name}}",
+    "upgrade": "Atualizar",
+    "uninstallLabel": "Desinstalar {{name}}",
+    "uninstall": "Desinstalar",
+    "shortened": "{{manager}} encurtou este identificador, por isso não pode ser desinstalado a partir daqui",
+    "showing": "A mostrar {{shown}} de {{total}}. Filtra para reduzir."
+  },
+  "table": {
+    "package": "Pacote",
+    "version": "Versão",
+    "description": "Descrição"
+  },
+  "updates": {
+    "upToDate": "Está tudo atualizado",
+    "upToDateRefresh": "Desde a última atualização das listas. Atualiza as listas para verificar de novo.",
+    "nothing": "Nada para atualizar.",
+    "installedColumn": "Instalada",
+    "availableColumn": "Disponível"
+  },
+  "search": {
+    "label": "Pesquisar em {{manager}}",
+    "noMatch": "Nenhum pacote corresponde a “{{query}}”.",
+    "install": "Instalar"
+  },
+  "confirm": {
+    "uninstallTitle": "Desinstalar {{name}}?",
+    "uninstallDescription": "É removido deste servidor. Os pacotes que dependem dele também podem ser removidos.",
+    "upgradeAllTitle": "Atualizar todos os pacotes de {{manager}}?",
+    "upgradeAllDescription_one": "{{count}} pacote será atualizado. Pode demorar algum tempo.",
+    "upgradeAllDescription_other": "{{count}} pacotes serão atualizados. Pode demorar algum tempo."
+  },
+  "details": {
+    "button": "Detalhes",
+    "buttonLabel": "Detalhes de {{name}}",
+    "error": "Não foi possível carregar os detalhes",
+    "updateAvailable": "Atualização disponível",
+    "installedVersion": "Versão instalada",
+    "homepage": "Página inicial",
+    "license": "Licença",
+    "maintainer": "Responsável",
+    "source": "Origem",
+    "size": "Tamanho",
+    "dependencies": "Dependências"
+  },
+  "add": {
+    "button": "Adicionar um gestor de pacotes",
+    "title": "Adicionar um gestor de pacotes",
+    "description": "Gestores de pacotes que este computador suporta e ainda não tem. O Athena descarrega o instalador oficial do fabricante e executa-o neste servidor.",
+    "none": "Não há nada para adicionar neste computador.",
+    "install": "Instalar",
+    "needsPassword": "Pede a palavra-passe do seu computador.",
+    "unmetNote": "Cumpra os requisitos apresentados para ativar Instalar.",
+    "confirmTitle": "Instalar {{name}}?",
+    "confirmDescription": "O Athena vai descarregar o instalador oficial de {{site}} e executá-lo neste servidor. Isto altera o computador.",
+    "failed": "Não foi possível instalar {{name}}"
+  },
+  "sources": {
+    "add": "Adicionar fonte",
+    "addTitle": "Adicionar uma fonte",
+    "addDescription": "Nome (e URL opcional) da fonte a adicionar.",
+    "addFailed": "Não foi possível adicionar a fonte",
+    "removeFailed": "Não foi possível remover a fonte",
+    "name": "Nome",
+    "url": "URL",
+    "empty": "Nenhuma fonte ainda.",
+    "remove": "Remover {name}"
+  }
+}

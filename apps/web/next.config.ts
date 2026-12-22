@@ -1,8 +1,10 @@
 import type { NextConfig } from "next"
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants"
 
-// Where `athena serve` listens in development (see apps/server/README.md).
-const API_DEV_ORIGIN = process.env.ATHENA_API_ORIGIN ?? "http://localhost:8420"
+// Where `prometheus serve` listens in development (see apps/server/README.md).
+const API_DEV_ORIGIN =
+  process.env.PROMETHEUS_API_ORIGIN ??
+  "http://localhost:8420"
 
 const shared: NextConfig = {
   transpilePackages: ["@workspace/ui", "@workspace/api-client"],

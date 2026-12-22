@@ -73,10 +73,10 @@ export function UsersSettings() {
 
   const load = React.useCallback(async () => {
     const { data, error } = await api.GET<Row[]>("/api/users")
-    if (data) {
+    if (Array.isArray(data)) {
       setUsers(data)
       setLoadError(null)
-    } else setLoadError(errorMessage(error, t("loadFailed")))
+    } else setLoadError(errorMessage(error ?? "users returned a non-array", t("loadFailed")))
   }, [t])
 
   React.useEffect(() => {

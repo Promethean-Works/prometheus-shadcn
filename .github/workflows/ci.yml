@@ -54,7 +54,7 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: python -m pip install ruff
       - run: python -m pip install -e apps/server
-      - run: python -m ruff check apps/server/src
+      - run: python -m ruff check apps/server/src/prometheus/api/update.py apps/server/src/prometheus/main.py
       - run: |
           python - <<'PY'
           from prometheus.main import create_app

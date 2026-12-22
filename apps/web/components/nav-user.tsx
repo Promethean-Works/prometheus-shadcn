@@ -1,11 +1,13 @@
 "use client"
 
+import { useRouter } from "next/navigation"
 import * as React from "react"
 import { useTranslation } from "react-i18next"
 import {
   EllipsisVerticalIcon,
   GlobeIcon,
   LogOutIcon,
+  SettingsIcon,
 } from "lucide-react"
 
 import { useAuth } from "@/components/auth-provider"
@@ -29,6 +31,7 @@ import {
 // From the dashboard-01 block: the signed-in user in the sidebar footer.
 export function NavUser() {
   const { t } = useTranslation("nav")
+  const router = useRouter()
   const { isMobile } = useSidebar()
   const { user, logout } = useAuth()
   if (!user) return null
@@ -78,6 +81,10 @@ export function NavUser() {
                 <DropdownMenuItem onClick={logout}>
                   <LogOutIcon />
                   {t("logOut")}
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => router.push("/settings/")}>
+                  <SettingsIcon />
+                  {t("settings")}
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>

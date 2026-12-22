@@ -27,6 +27,8 @@ class User(SQLModel, table=True):
     """UI theme id (light/dark/system or a named theme)."""
     language: str | None = None
     """UI language tag (e.g. "en", "de-DE")."""
+    appearance: str | None = None
+    """Per-user appearance settings as JSON (mode, base color, theme, fonts, …)."""
 
 
 class AuthSession(SQLModel, table=True):
@@ -43,7 +45,7 @@ class AuthSession(SQLModel, table=True):
 
 
 class Setting(SQLModel, table=True):
-    """Account-scoped preferences, keyed per user (theme, language, …)."""
+    """Account-scoped or host-wide preferences, keyed per key (+ user)."""
 
     __tablename__ = "settings"
 

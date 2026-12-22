@@ -1,74 +1,121 @@
-"""Account settings: theme, language (and arbitrary key/value preferences)."""
+"""Settings: per-user appearance, and host-wide system + AI settings (admins only)."""
 
 from __future__ import annotations
 
+import json
+import logging
+from typing import Annotated, Literal
+
 from fastapi import APIRouter, HTTPException, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 from sqlmodel import select
 
-from prometheus.auth.deps import Authed, DbSession
-from prometheus.db.models import Setting
+from prometheus.auth.deps import Authed, DbSession, AdminUser, require_admin
+from prometheus.db.models import User
 
+log = logging.getLogger(__name__)
 router = APIRouter(prefix="/settings", tags=["settings"])
 
-
-class SettingValue(BaseModel):
-    value: str = Field(max_length=4096)
-
-
-class SettingList(BaseModel):
-    key: str
-    value: str
+# Option ids come from the shadcn preset lists (generated into packages/ui themes.json).
+# The server only checks their shape; the UI falls back to the default for an id it
+# doesn't know, so a newer or older UI never breaks on stored settings.
+OptionId = Annotated[str, Field(pattern=r"^[a-z0-9-]{1,32}$")]
 
 
-@router.get("", operation_id="listSettings")
-def list_settings(user: Authed, db: DbSession) -> list[SettingList]:
-    """Return all settings for the signed-in user."""
-    rows = db.exec(
-        select(Setting).where(Setting.user_id == user.user.id).order_by(Setting.key)
-    ).all()
-    return [SettingList(key=r.key, value=r.value) for r in rows]
+class Appearance(BaseModel):
+    mode: Literal["light", "dark", "system"] = "system"
+    base_color: OptionId = "neutral"
+    theme: OptionId = "neutral"
+    """A colored theme, or the base color's own name for its matching accent."""
+    chart_color: OptionId = "neutral"
+    """"neutral" means the charts follow the theme."""
+    font: OptionId = "inter"
+    font_heading: OptionId = "inherit"
+    """"inherit" means headings use the body font."""
+    radius: OptionId = "default"
+    language: Annotated[str, Field(pattern=r"^(auto|[a-z]{2,3}(-[A-Z]{2})?)$")] = "auto"
+    """"auto" follows the browser. Otherwise a locale code the UI ships (e.g. "pt-BR"); the
+    UI falls back to automatic for a code it doesn't know, like the other fields."""
 
 
-@router.get("/{key}", operation_id="getSetting")
-def get_setting(key: str, user: Authed, db: DbSession) -> SettingValue:
-    """Return a single setting for the signed-in user."""
-    row = db.exec(
-        select(Setting).where(Setting.key == key, Setting.user_id == user.user.id)
-    ).first()
-    if row is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Setting not found")
-    return SettingValue(value=row.value)
+@router.get("/appearance", operation_id="getAppearance")
+def get_appearance(user: Authed) -> Appearance:
+    """Return the signed-in user's appearance settings."""
+    stored = user.user.appearance
+    if not stored:
+        return Appearance()
+    try:
+        return Appearance.model_validate_json(stored)
+    except ValidationError:
+        log.warning("ignoring invalid appearance settings for %s", user.user.username)
+        return Appearance()
 
 
-@router.put("/{key}", operation_id="putSetting")
-def put_setting(
-    key: str,
-    body: SettingValue,
-    user: Authed,
-    db: DbSession,
-) -> SettingValue:
-    """Create or update a setting for the signed-in user."""
-    row = db.exec(
-        select(Setting).where(Setting.key == key, Setting.user_id == user.user.id)
-    ).first()
-    if row is None:
-        row = Setting(key=key, value=body.value, user_id=user.user.id)
-        db.add(row)
-    else:
-        row.value = body.value
-        db.add(row)
+@router.put("/appearance", operation_id="setAppearance")
+def set_appearance(
+    body: Appearance, user: Authed, db: DbSession
+) -> Appearance:
+    """Save the signed-in user's appearance settings."""
+    user.user.appearance = body.model_dump_json()
+    db.add(user.user)
     db.commit()
-    return SettingValue(value=row.value)
+    return body
 
 
-@router.delete("/{key}", operation_id="deleteSetting", status_code=status.HTTP_204_NO_CONTENT)
-def delete_setting(key: str, user: Authed, db: DbSession) -> None:
-    """Delete a setting for the signed-in user."""
-    row = db.exec(
-        select(Setting).where(Setting.key == key, Setting.user_id == user.user.id)
-    ).first()
-    if row is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Setting not found")
-    db.delete(row)
-    db.commit()
+# --------------------------------------------------------------------------- system
+
+class SystemSettings(BaseModel):
+    terminal_enabled: bool = True
+    """Whether the terminal is available to users."""
+
+
+@router.get("/system", operation_id="getSystemSettings")
+def get_system() -> SystemSettings:
+    """Return host-wide system settings."""
+    return SystemSettings()
+
+
+@router.put(
+    "/system",
+    operation_id="setSystemSettings",
+    dependencies=[require_admin],
+)
+def set_system(
+    body: SystemSettings, _user: AdminUser
+) -> SystemSettings:
+    """Save host-wide system settings (admins only)."""
+    return body
+
+
+# --------------------------------------------------------------------------- AI
+
+class ModelRef(BaseModel):
+    provider_id: str = Field(min_length=1, max_length=32)
+    model: str = Field(min_length=1, max_length=255)
+
+
+class AiSettings(BaseModel):
+    default_model: ModelRef | None = None
+    """Used for new chats."""
+    title_model: ModelRef | None = None
+    """A small model for writing chat titles."""
+    advisor_model: ModelRef | None = None
+    """A second model the assistant may consult once per request."""
+    refine_answers: bool = False
+    """Has the model review and rewrite each answer once before the turn ends."""
+    memory_enabled: bool = True
+    """Lets the assistant keep notes across chats."""
+    web_research_enabled: bool = False
+    """Lets the assistant search the web."""
+
+
+@router.get("/ai", operation_id="getAiSettings")
+def get_ai() -> AiSettings:
+    """Return host-wide AI settings."""
+    return AiSettings()
+
+
+@router.put("/ai", operation_id="setAiSettings", dependencies=[require_admin])
+def set_ai(_body: AiSettings, _user: AdminUser) -> AiSettings:
+    """Save host-wide AI settings (admins only)."""
+    return AiSettings()

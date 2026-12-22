@@ -56,7 +56,7 @@ export default function SystemSettingsPage() {
                 <Switch
                   checked={settings.terminal_enabled}
                   onCheckedChange={(v) =>
-                    update({ terminal_enabled: v }, t("system.terminal.saved"))
+                    update({ terminal_enabled: v }, "Terminal updated")
                   }
                   disabled={saving}
                 />

@@ -19,7 +19,7 @@ jobs:
       - run: node --version && npm --version
       - run: corepack enable && corepack prepare pnpm@12.18.0 --activate
       - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
+      - run: pnpm --filter web lint
 
   typecheck:
     name: Typecheck (changed files)

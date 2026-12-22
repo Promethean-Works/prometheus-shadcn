@@ -78,7 +78,7 @@ export function useCapabilities(): CapabilitiesState {
 
 /** The capability with this id, or undefined while loading or if the host doesn't report it. */
 export function useCapability(id: string): Capability | undefined {
-  return useCapabilities().manifest?.capabilities.find((c) => c.id === id)
+  return useCapabilities().manifest?.capabilities?.find((c) => c.id === id)
 }
 
 /**
@@ -91,5 +91,5 @@ export function isAllowed(
 ): boolean {
   if (!capability) return true
   if (showWhenUnavailable) return true
-  return manifest?.capabilities.some((c) => c.id === capability && c.status === "ready") ?? false
+  return manifest?.capabilities?.some((c) => c.id === capability && c.status === "ready") ?? false
 }

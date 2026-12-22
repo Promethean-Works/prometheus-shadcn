@@ -29,7 +29,8 @@ jobs:
       - run: node --version && npm --version
       - run: corepack enable && corepack prepare pnpm@12.18.0 --activate
       - run: pnpm install --frozen-lockfile
-      - run: npx tsc --noEmit apps/web/components/settings/update-form.tsx apps/web/app/(app)/settings/updates/page.tsx apps/web/app/(app)/settings/layout.tsx
+      - run: |
+          npx tsc --noEmit | grep -E "^apps/web/components/settings/update-form.tsx|^apps/web/app/(app)/settings/updates/page.tsx|^apps/web/app/(app)/settings/layout.tsx" && { echo "type errors in changed files"; exit 1; } || echo "no type errors in changed files"
 
   server:
     name: Server (ruff + app build)

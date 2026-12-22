@@ -39,24 +39,6 @@
     "file": "파일",
     "help": "서버에서 <code>athena config check</code>를 실행하면 줄 번호와 함께 문제점을 보여줘요. 마지막으로 저장하기 전 버전은 옆에 <code>athena.json.bak</code>으로 보관돼요."
   },
-  "system": {
-    "title": "시스템",
-    "description": "이 서버의 모든 사용자에게 적용되는 스위치예요. 변경 사항은 감사 로그에 기록돼요.",
-    "saveFailed": "저장할 수 없어요",
-    "adminOnly": "관리자만 변경할 수 있어요.",
-    "terminal": {
-      "label": "웹 터미널",
-      "description": "브라우저에서 이 서버와 컨테이너의 셸을 사용해요. 끄면 열려 있는 세션도 닫혀요.",
-      "on": "터미널을 켰어요",
-      "off": "터미널을 껐어요"
-    },
-    "updateCheck": {
-      "label": "업데이트 알림",
-      "description": "하루에 한 번 GitHub에서 최신 Athena 릴리스를 확인하고, 새 버전이 나오면 알림을 표시해요. 요청 자체 외에는 아무것도 전송하지 않아요. 버전, 호스트 이름, 설정도 보내지 않아요.",
-      "on": "업데이트 알림을 켰어요",
-      "off": "업데이트 알림을 껐어요"
-    }
-  },
   "updates": {
     "title": "업데이트",
     "description": "Athena는 하루에 한 번 새 릴리스를 확인해요(위의 스위치). 업데이트하면 Athena가 다시 시작되며, 앱은 계속 실행돼요.",
@@ -412,7 +394,6 @@
   "sections": {
     "appearance": "모양",
     "account": "계정",
-    "system": "시스템",
     "https": "HTTPS",
     "ai": "AI",
     "label": "설정",

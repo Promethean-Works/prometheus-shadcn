@@ -73,7 +73,7 @@ export function UsersSettings() {
 
   const load = React.useCallback(async () => {
     const { data, error } = await api.GET<Row[]>("/api/users")
-    if (data) {
+    if (Array.isArray(data)) {
       setUsers(data)
       setLoadError(null)
     } else setLoadError(errorMessage(error, t("loadFailed")))
@@ -118,7 +118,7 @@ export function UsersSettings() {
     await load()
   }
 
-  const admins = users?.filter((u) => u.is_admin).length ?? 0
+  const admins = users?.filter((u) => u.is_admin)?.length ?? 0
 
   return (
     <Card>

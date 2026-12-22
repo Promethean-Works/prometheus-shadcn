@@ -39,24 +39,6 @@
     "file": "Dosya",
     "help": "Sunucuda <code>athena config check</code>, dosyadaki sorunu satır numaralarıyla gösterir. Son kayıttan önceki sürüm yanında <code>athena.json.bak</code> olarak saklanır."
   },
-  "system": {
-    "title": "Sistem",
-    "description": "Bu sunucudaki herkes için geçerli anahtarlar. Değişiklikler denetim günlüğüne yazılır.",
-    "saveFailed": "Kaydedilemedi",
-    "adminOnly": "Bunu yalnızca yöneticiler değiştirebilir.",
-    "terminal": {
-      "label": "Web terminali",
-      "description": "Tarayıcıdan bu sunucuda ve konteynerlerde bir kabuk. Kapatmak açık oturumları da kapatır.",
-      "on": "Terminal açıldı",
-      "off": "Terminal kapatıldı"
-    },
-    "updateCheck": {
-      "label": "Güncelleme bildirimi",
-      "description": "Günde bir kez GitHub'dan en son Athena sürümünü sorar ve daha yenisi çıktığında bir bildirim gösterir. İsteğin kendisi dışında hiçbir şey gönderilmez: sürüm, ana makine adı veya ayar yok.",
-      "on": "Güncelleme bildirimi açıldı",
-      "off": "Güncelleme bildirimi kapatıldı"
-    }
-  },
   "updates": {
     "title": "Güncellemeler",
     "description": "Athena günde bir kez yeni sürüm olup olmadığını denetler (yukarıdaki anahtar). Güncelleme Athena'yı yeniden başlatır; uygulamalarınız çalışmaya devam eder.",
@@ -412,7 +394,6 @@
   "sections": {
     "appearance": "Görünüm",
     "account": "Hesap",
-    "system": "Sistem",
     "https": "HTTPS",
     "ai": "Yapay zekâ",
     "label": "Ayarlar",

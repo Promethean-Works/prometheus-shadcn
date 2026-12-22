@@ -39,6 +39,8 @@ export type AiSettings = {
   durable_execution_enabled: boolean
   coding_stack_enabled: boolean
   browser_use_enabled: boolean
+  code_mode_enabled: boolean
+  mcp_servers: { id: string; name: string; transport: { type: string; command?: string; args?: string[]; url?: string } }[]
 }
 
 /** A provider kind listed by /api/assistant/kinds. */
@@ -143,6 +145,11 @@ export type CapabilityManifest = {
   capabilities: Capability[]
 }
 
+/** Server version reported by /api/system/version. */
+export type Version = {
+  version: string
+}
+
 /** Update status returned by /api/settings/update. */
 export type UpdateStatus = {
   enabled: boolean
@@ -168,6 +175,7 @@ export type Schemas = {
   UserRow: UserRow
   Capability: Capability
   CapabilityManifest: CapabilityManifest
+  Version: Version
   UpdateStatus: UpdateStatus
   UpdateToggle: UpdateToggle
 }

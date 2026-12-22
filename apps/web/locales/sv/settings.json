@@ -39,24 +39,6 @@
     "file": "Fil",
     "help": "<code>athena config check</code> på servern visar vad som är fel, med radnummer. Versionen före den senaste sparningen finns kvar bredvid den som <code>athena.json.bak</code>."
   },
-  "system": {
-    "title": "System",
-    "description": "Reglage som gäller alla på den här servern. Ändringar skrivs till granskningsloggen.",
-    "saveFailed": "Det gick inte att spara",
-    "adminOnly": "Bara administratörer kan ändra detta.",
-    "terminal": {
-      "label": "Webbterminal",
-      "description": "Ett skal på den här servern och i behållare, från webbläsaren. Om du stänger av den stängs även öppna sessioner.",
-      "on": "Terminalen slogs på",
-      "off": "Terminalen stängdes av"
-    },
-    "updateCheck": {
-      "label": "Uppdateringsavisering",
-      "description": "En gång om dagen frågar Athena GitHub efter den senaste utgåvan och visar en avisering när en nyare finns. Inget skickas utom själva förfrågan: ingen version, inget värdnamn och inga inställningar.",
-      "on": "Uppdateringsaviseringen slogs på",
-      "off": "Uppdateringsaviseringen stängdes av"
-    }
-  },
   "updates": {
     "title": "Uppdateringar",
     "description": "Athena söker efter en ny utgåva en gång om dagen (reglaget ovan). Uppdatering startar om Athena; dina appar fortsätter köra.",
@@ -412,7 +394,6 @@
   "sections": {
     "appearance": "Utseende",
     "account": "Konto",
-    "system": "System",
     "https": "HTTPS",
     "ai": "AI",
     "label": "Inställningar",

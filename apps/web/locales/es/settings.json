@@ -40,24 +40,6 @@
     "file": "Archivo",
     "help": "<code>athena config check</code> en el servidor muestra qué le pasa, con números de línea. La versión anterior al último guardado se conserva a su lado como <code>athena.json.bak</code>."
   },
-  "system": {
-    "title": "Sistema",
-    "description": "Interruptores que se aplican a todos los usuarios de este servidor. Los cambios se anotan en el registro de auditoría.",
-    "saveFailed": "No se pudo guardar",
-    "adminOnly": "Solo los administradores pueden cambiar esto.",
-    "terminal": {
-      "label": "Terminal web",
-      "description": "Una shell en este servidor y en los contenedores, desde el navegador. Al desactivarla también se cierran las sesiones abiertas.",
-      "on": "Terminal activada",
-      "off": "Terminal desactivada"
-    },
-    "updateCheck": {
-      "label": "Aviso de actualización",
-      "description": "Una vez al día, consulta a GitHub la última versión de Athena y muestra un aviso cuando hay una más nueva. No se envía nada aparte de la propia petición: ni versión, ni nombre del host, ni ajustes.",
-      "on": "Aviso de actualización activado",
-      "off": "Aviso de actualización desactivado"
-    }
-  },
   "updates": {
     "title": "Actualizaciones",
     "description": "Athena busca una versión nueva una vez al día (el interruptor de arriba). Al actualizar se reinicia Athena; tus apps siguen en ejecución.",
@@ -415,7 +397,6 @@
   "sections": {
     "appearance": "Apariencia",
     "account": "Cuenta",
-    "system": "Sistema",
     "https": "HTTPS",
     "ai": "IA",
     "label": "Ajustes",

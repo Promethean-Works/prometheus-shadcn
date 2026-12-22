@@ -39,24 +39,6 @@
     "file": "File",
     "help": "<code>athena config check</code> di server menunjukkan apa yang salah, lengkap dengan nomor baris. Versi sebelum penyimpanan terakhir disimpan di sebelahnya sebagai <code>athena.json.bak</code>."
   },
-  "system": {
-    "title": "Sistem",
-    "description": "Sakelar yang berlaku untuk semua orang di server ini. Perubahan dicatat di log audit.",
-    "saveFailed": "Tidak dapat menyimpan",
-    "adminOnly": "Hanya admin yang dapat mengubah ini.",
-    "terminal": {
-      "label": "Terminal web",
-      "description": "Shell di server ini dan di kontainer, dari browser. Menonaktifkannya juga menutup sesi yang terbuka.",
-      "on": "Terminal diaktifkan",
-      "off": "Terminal dinonaktifkan"
-    },
-    "updateCheck": {
-      "label": "Pemberitahuan pembaruan",
-      "description": "Sekali sehari, tanyakan ke GitHub rilis Athena terbaru dan tampilkan pemberitahuan jika ada yang lebih baru. Tidak ada yang dikirim selain permintaannya sendiri: tanpa versi, nama host, atau pengaturan.",
-      "on": "Pemberitahuan pembaruan diaktifkan",
-      "off": "Pemberitahuan pembaruan dinonaktifkan"
-    }
-  },
   "updates": {
     "title": "Pembaruan",
     "description": "Athena memeriksa rilis baru sekali sehari (sakelar di atas). Memperbarui akan memulai ulang Athena; aplikasi Anda tetap berjalan.",
@@ -412,7 +394,6 @@
   "sections": {
     "appearance": "Tampilan",
     "account": "Akun",
-    "system": "Sistem",
     "https": "HTTPS",
     "ai": "AI",
     "label": "Pengaturan",

@@ -39,24 +39,6 @@
     "file": "Datei",
     "help": "<code>athena config check</code> auf dem Server zeigt, was daran falsch ist, mit Zeilennummern. Die Version vor dem letzten Speichern liegt daneben als <code>athena.json.bak</code>."
   },
-  "system": {
-    "title": "System",
-    "description": "Schalter, die für alle auf diesem Server gelten. Änderungen werden im Audit-Log festgehalten.",
-    "saveFailed": "Speichern fehlgeschlagen",
-    "adminOnly": "Nur Administratoren können das ändern.",
-    "terminal": {
-      "label": "Web-Terminal",
-      "description": "Eine Shell auf diesem Server und in Containern, direkt im Browser. Beim Ausschalten werden auch offene Sitzungen geschlossen.",
-      "on": "Terminal eingeschaltet",
-      "off": "Terminal ausgeschaltet"
-    },
-    "updateCheck": {
-      "label": "Update-Hinweis",
-      "description": "Fragt einmal täglich GitHub nach dem neuesten Athena-Release und zeigt einen Hinweis, wenn ein neueres erschienen ist. Gesendet wird nur die Anfrage selbst: keine Version, kein Hostname, keine Einstellungen.",
-      "on": "Update-Hinweis eingeschaltet",
-      "off": "Update-Hinweis ausgeschaltet"
-    }
-  },
   "updates": {
     "title": "Updates",
     "description": "Athena prüft einmal täglich auf ein neues Release (der Schalter oben). Beim Aktualisieren startet Athena neu; deine Apps laufen weiter.",
@@ -412,7 +394,6 @@
   "sections": {
     "appearance": "Darstellung",
     "account": "Konto",
-    "system": "System",
     "https": "HTTPS",
     "ai": "KI",
     "label": "Einstellungen",

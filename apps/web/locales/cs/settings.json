@@ -41,24 +41,6 @@
     "file": "Soubor",
     "help": "<code>athena config check</code> na serveru ukáže, co je v něm špatně, včetně čísel řádků. Verze před posledním uložením se uchovává vedle něj jako <code>athena.json.bak</code>."
   },
-  "system": {
-    "title": "Systém",
-    "description": "Přepínače platné pro všechny na tomto serveru. Změny se zapisují do auditního protokolu.",
-    "saveFailed": "Uložení se nepovedlo",
-    "adminOnly": "Toto mohou měnit jen správci.",
-    "terminal": {
-      "label": "Webový terminál",
-      "description": "Shell na tomto serveru a v kontejnerech přímo z prohlížeče. Vypnutí zavře i otevřené relace.",
-      "on": "Terminál zapnut",
-      "off": "Terminál vypnut"
-    },
-    "updateCheck": {
-      "label": "Upozornění na aktualizace",
-      "description": "Jednou denně se zeptá GitHubu na nejnovější vydání Athena a při vydání novější verze zobrazí upozornění. Odesílá se jen samotný požadavek: žádná verze, název hostitele ani nastavení.",
-      "on": "Upozornění na aktualizace zapnuto",
-      "off": "Upozornění na aktualizace vypnuto"
-    }
-  },
   "updates": {
     "title": "Aktualizace",
     "description": "Athena kontroluje nové vydání jednou denně (přepínač výše). Aktualizace restartuje Athena; vaše aplikace poběží dál.",
@@ -418,7 +400,6 @@
   "sections": {
     "appearance": "Vzhled",
     "account": "Účet",
-    "system": "Systém",
     "https": "HTTPS",
     "ai": "AI",
     "label": "Nastavení",

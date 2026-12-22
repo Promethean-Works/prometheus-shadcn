@@ -10,8 +10,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from prometheus import __version__
-from prometheus.api import ai, auth
+from prometheus.api import ai, auth, users
 from prometheus.api.settings import router as settings_router
+from prometheus.api.system import router as system_router
 from prometheus.api.update import router as update_router
 from prometheus.auth.deps import require_user
 from prometheus.auth.service import LoginThrottle
@@ -54,7 +55,10 @@ def create_app(settings: SettingsConfig | None = None) -> FastAPI:
     app.include_router(auth.router, prefix="/api")
     # Requires a signed-in session.
     app.include_router(settings_router, prefix="/api", dependencies=[require_user])
+    app.include_router(system_router, prefix="/api", dependencies=[require_user])
     app.include_router(update_router, prefix="/api", dependencies=[require_user])
+    # Users: list accounts (admins only).
+    app.include_router(users.router, prefix="/api", dependencies=[require_user])
     # Conversations require a session; providers are admin only.
     app.include_router(ai.router, prefix="/api", dependencies=[require_user])
 

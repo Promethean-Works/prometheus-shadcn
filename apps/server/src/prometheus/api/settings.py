@@ -2,16 +2,13 @@
 
 from __future__ import annotations
 
-import json
 import logging
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter
 from pydantic import BaseModel, Field, ValidationError
-from sqlmodel import select
 
-from prometheus.auth.deps import Authed, DbSession, AdminUser, require_admin
-from prometheus.db.models import User
+from prometheus.auth.deps import AdminUser, Authed, DbSession, require_admin
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/settings", tags=["settings"])
@@ -62,36 +59,17 @@ def set_appearance(
     return body
 
 
-# --------------------------------------------------------------------------- system
-
-class SystemSettings(BaseModel):
-    terminal_enabled: bool = True
-    """Whether the terminal is available to users."""
-
-
-@router.get("/system", operation_id="getSystemSettings")
-def get_system() -> SystemSettings:
-    """Return host-wide system settings."""
-    return SystemSettings()
-
-
-@router.put(
-    "/system",
-    operation_id="setSystemSettings",
-    dependencies=[require_admin],
-)
-def set_system(
-    body: SystemSettings, _user: AdminUser
-) -> SystemSettings:
-    """Save host-wide system settings (admins only)."""
-    return body
-
-
 # --------------------------------------------------------------------------- AI
 
 class ModelRef(BaseModel):
     provider_id: str = Field(min_length=1, max_length=32)
     model: str = Field(min_length=1, max_length=255)
+
+
+class McpServerRef(BaseModel):
+    id: str = Field(min_length=1, max_length=64)
+    name: str = Field(min_length=1, max_length=64)
+    transport: dict
 
 
 class AiSettings(BaseModel):
@@ -107,6 +85,10 @@ class AiSettings(BaseModel):
     """Lets the assistant keep notes across chats."""
     web_research_enabled: bool = False
     """Lets the assistant search the web."""
+    code_mode_enabled: bool = False
+    """Lets the assistant read/write files in the code workspace."""
+    mcp_servers: list[McpServerRef] = []
+    """MCP servers the assistant can use."""
 
 
 @router.get("/ai", operation_id="getAiSettings")

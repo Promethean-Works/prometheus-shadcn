@@ -41,24 +41,6 @@
     "file": "Plik",
     "help": "<code>athena config check</code> na serwerze pokazuje, co jest z nim nie tak, z numerami wierszy. Wersja sprzed ostatniego zapisu jest przechowywana obok jako <code>athena.json.bak</code>."
   },
-  "system": {
-    "title": "System",
-    "description": "Przełączniki obowiązujące wszystkich na tym serwerze. Zmiany są zapisywane w dzienniku audytu.",
-    "saveFailed": "Nie udało się zapisać",
-    "adminOnly": "Tylko administratorzy mogą to zmienić.",
-    "terminal": {
-      "label": "Terminal w przeglądarce",
-      "description": "Powłoka na tym serwerze i w kontenerach, z poziomu przeglądarki. Wyłączenie zamyka też otwarte sesje.",
-      "on": "Włączono terminal",
-      "off": "Wyłączono terminal"
-    },
-    "updateCheck": {
-      "label": "Powiadomienie o aktualizacji",
-      "description": "Raz dziennie pyta GitHub o najnowsze wydanie Athena i pokazuje powiadomienie, gdy jest nowsze. Wysyłane jest tylko samo zapytanie: bez wersji, nazwy hosta ani ustawień.",
-      "on": "Włączono powiadomienie o aktualizacji",
-      "off": "Wyłączono powiadomienie o aktualizacji"
-    }
-  },
   "updates": {
     "title": "Aktualizacje",
     "description": "Athena sprawdza nowe wydanie raz dziennie (przełącznik powyżej). Aktualizacja restartuje Athenę; Twoje aplikacje nadal działają.",
@@ -418,7 +400,6 @@
   "sections": {
     "appearance": "Wygląd",
     "account": "Konto",
-    "system": "System",
     "https": "HTTPS",
     "ai": "AI",
     "label": "Ustawienia",

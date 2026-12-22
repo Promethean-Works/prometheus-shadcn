@@ -40,24 +40,6 @@
     "file": "Fișier",
     "help": "<code>athena config check</code> pe server arată ce este în neregulă cu el, cu numere de linie. Versiunea dinaintea ultimei salvări este păstrată lângă el ca <code>athena.json.bak</code>."
   },
-  "system": {
-    "title": "Sistem",
-    "description": "Comutatoare care se aplică tuturor de pe acest server. Modificările sunt scrise în jurnalul de audit.",
-    "saveFailed": "Nu s-a putut salva",
-    "adminOnly": "Doar administratorii pot schimba asta.",
-    "terminal": {
-      "label": "Terminal web",
-      "description": "Un shell pe acest server și în containere, din browser. Dezactivarea închide și sesiunile deschise.",
-      "on": "Terminal activat",
-      "off": "Terminal dezactivat"
-    },
-    "updateCheck": {
-      "label": "Notificare de actualizare",
-      "description": "O dată pe zi, cere de la GitHub cea mai recentă versiune Athena și afișează o notificare când există una mai nouă. Nu se trimite nimic în afară de cerere: nicio versiune, nume de gazdă sau setări.",
-      "on": "Notificare de actualizare activată",
-      "off": "Notificare de actualizare dezactivată"
-    }
-  },
   "updates": {
     "title": "Actualizări",
     "description": "Athena verifică o dată pe zi dacă există o versiune nouă (comutatorul de mai sus). Actualizarea repornește Athena; aplicațiile tale continuă să ruleze.",
@@ -415,7 +397,6 @@
   "sections": {
     "appearance": "Aspect",
     "account": "Cont",
-    "system": "Sistem",
     "https": "HTTPS",
     "ai": "AI",
     "label": "Setări",

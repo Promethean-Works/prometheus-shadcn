@@ -15,7 +15,7 @@ export function useModels() {
   )
   const load = React.useCallback(async () => {
     const { data } = await api.GET<ProviderModels[]>("/api/assistant/models")
-    setProviders(data ?? [])
+    setProviders(Array.isArray(data) ? data : [])
   }, [])
   React.useEffect(() => {
     void load()

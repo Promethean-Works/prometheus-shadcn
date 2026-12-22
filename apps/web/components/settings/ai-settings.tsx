@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useState } from "react"
 import type { ParseKeys } from "i18next"
 import { Trans, useTranslation } from "react-i18next"
 import {
@@ -74,6 +75,10 @@ import { Spinner } from "@workspace/ui/components/spinner"
 import { Switch } from "@workspace/ui/components/switch"
 import { Textarea } from "@workspace/ui/components/textarea"
 import { toast } from "@workspace/ui/components/toast"
+import {
+  CheckIcon,
+  XIcon,
+} from "lucide-react"
 
 import { ModelPicker } from "@/components/assistant/model-picker"
 import { useModels, type ModelRef } from "@/components/assistant/use-models"
@@ -180,13 +185,13 @@ function ProvidersCard({ onChanged }: { onChanged: () => void }) {
 
   const load = React.useCallback(async () => {
     const { data } = await api.GET<Provider[]>("/api/assistant/providers")
-    setProviders(data ?? [])
+    setProviders(Array.isArray(data) ? data : [])
   }, [])
 
   React.useEffect(() => {
     void api
       .GET<ProviderKind[]>("/api/assistant/kinds")
-      .then(({ data }) => setKinds(data ?? []))
+      .then(({ data }) => setKinds(Array.isArray(data) ? data : []))
     void load()
   }, [load])
 
@@ -720,6 +725,7 @@ type ToggleKey =
   | "durable_execution_enabled"
   | "coding_stack_enabled"
   | "browser_use_enabled"
+  | "code_mode_enabled"
 
 function useToggle(settings: AiSettings | null, save: SaveAi) {
   const { t } = useTranslation("ai")
@@ -843,6 +849,14 @@ function AdvancedCard({
                 ns="ai"
                 components={{ code: <code /> }}
               />
+            </ToggleRow>
+            <ToggleRow
+              id="code-mode-enabled"
+              label={t("advanced.code_mode")}
+              checked={settings.code_mode_enabled}
+              onChange={toggle("code_mode_enabled", t("advanced.code_mode"))}
+            >
+              {t("advanced.code_modeHelp")}
             </ToggleRow>
             <ToggleRow
               id="durable-execution-enabled"
@@ -979,8 +993,8 @@ function IntegrationsCard() {
         api.GET<IntegrationKind[]>("/api/assistant/integrations/kinds"),
         api.GET<Integration[]>("/api/assistant/integrations"),
       ])
-      setKinds(k.data ?? [])
-      setIntegrations(i.data ?? [])
+      setKinds(Array.isArray(k.data) ? k.data : [])
+      setIntegrations(Array.isArray(i.data) ? i.data : [])
     })()
   }, [version])
 
@@ -1206,7 +1220,204 @@ export function AiSettingsView() {
         description={t("sections.advancedDescription")}
       >
         <AdvancedCard settings={settings} save={save} />
+        <McpServersCard settings={settings} save={save} />
       </Section>
+    </div>
+  )
+}
+
+/** MCP servers the assistant can connect to. Each has a name and transport. */
+function McpServersCard({
+  settings,
+  save,
+}: {
+  settings: AiSettings | null
+  save: SaveAi
+}) {
+  const { t } = useTranslation("ai")
+  const [editingId, setEditingId] = useState<string | null>(null)
+
+  const servers = settings?.mcp_servers ?? []
+
+  function addServer() {
+    if (!settings) return
+    const newServer = {
+      id: `mcp-${Date.now()}`,
+      name: "",
+      transport: { type: "stdio", command: "", args: [] },
+    }
+    void save(
+      { ...settings, mcp_servers: [...servers, newServer] },
+      t("integrations.add")
+    )
+    setEditingId(newServer.id)
+  }
+
+  function removeServer(id: string) {
+    if (!settings) return
+    void save(
+      {
+        ...settings,
+        mcp_servers: servers.filter((s) => s.id !== id),
+      },
+      t("remove")
+    )
+  }
+
+  function saveServer(id: string, next: Partial<AiSettings["mcp_servers"][number]>) {
+    if (!settings) return
+    void save(
+      {
+        ...settings,
+        mcp_servers: servers.map((s) => (s.id === id ? { ...s, ...next } : s)),
+      },
+      t("save")
+    )
+    setEditingId(null)
+  }
+
+  if (servers.length === 0) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("advanced.mcp_servers")}</CardTitle>
+          <CardDescription>{t("advanced.mcpServersHelp")}</CardDescription>
+          <CardAction>
+            <Button variant="outline" size="sm" onClick={addServer}>
+              <PlusIcon />
+              {t("add")}
+            </Button>
+          </CardAction>
+        </CardHeader>
+        <CardContent>
+          <Empty className="border">
+            <EmptyHeader>
+              <EmptyTitle>{t("integrations.emptyTitle")}</EmptyTitle>
+            </EmptyHeader>
+            <EmptyContent>{t("integrations.description")}</EmptyContent>
+          </Empty>
+        </CardContent>
+      </Card>
+    )
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{t("advanced.mcp_servers")}</CardTitle>
+        <CardDescription>{t("advanced.mcpServersHelp")}</CardDescription>
+        <CardAction>
+          <Button variant="outline" size="sm" onClick={addServer}>
+            <PlusIcon />
+            {t("add")}
+          </Button>
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <div className="space-y-2">
+          {servers.map((s) => (
+            <McpServerRow
+              key={s.id}
+              server={s}
+              editing={editingId === s.id}
+              onNameChange={(name) => void saveServer(s.id, { name })}
+              onTransportTypeChange={(type) =>
+                void saveServer(s.id, {
+                  transport: { ...s.transport, type },
+                })}
+              onSave={() => void saveServer(s.id, {})}
+              onCancel={() => setEditingId(null)}
+              onEdit={() => setEditingId(s.id)}
+              onRemove={() => removeServer(s.id)}
+            />
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+function McpServerRow({
+  server,
+  editing,
+  onNameChange,
+  onTransportTypeChange,
+  onSave,
+  onCancel,
+  onEdit,
+  onRemove,
+}: {
+  server: AiSettings["mcp_servers"][number]
+  editing: boolean
+  onNameChange: (name: string) => void
+  onTransportTypeChange: (type: "stdio" | "http") => void
+  onSave: () => void
+  onCancel: () => void
+  onEdit: () => void
+  onRemove: () => void
+}) {
+  const { t } = useTranslation("ai")
+  const s = server
+
+  if (editing) {
+    return (
+      <div className="flex items-center gap-2 border rounded-lg p-2">
+        <Input
+          value={s.name}
+          onChange={(e) => onNameChange(e.target.value)}
+          className="flex-1 text-sm"
+          placeholder={t("integrationDialog.nameHelp")}
+        />
+        <div className="flex items-center gap-1">
+          <Button
+            variant={s.transport.type === "stdio" ? "default" : "outline"}
+            size="sm"
+            onClick={() => onTransportTypeChange("stdio")}
+          >
+            Stdio
+          </Button>
+          <Button
+            variant={s.transport.type === "http" ? "default" : "outline"}
+            size="sm"
+            onClick={() => onTransportTypeChange("http")}
+          >
+            HTTP
+          </Button>
+        </div>
+        <Button variant="outline" size="icon" onClick={onSave} aria-label="Save">
+          <CheckIcon />
+        </Button>
+        <Button variant="ghost" size="icon" onClick={onCancel} aria-label="Cancel">
+          <XIcon />
+        </Button>
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex items-center gap-2 border rounded-lg p-2">
+      <span className="flex-1 text-sm truncate">{s.name}</span>
+      <span className="text-xs text-muted-foreground truncate">
+        {s.transport.type === "http"
+          ? (s.transport as { url: string }).url
+          : `${s.transport.command} ${(s.transport.args ?? []).join(" ")}`}
+      </span>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        onClick={onEdit}
+        aria-label={t("providers.editAria", { name: s.name })}
+      >
+        <PencilIcon />
+      </Button>
+      <Button
+        variant="destructive"
+        size="icon-sm"
+        onClick={onRemove}
+        aria-label={t("providers.removeAria", { name: s.name })}
+      >
+        <Trash2Icon size={16} />
+      </Button>
     </div>
   )
 }

@@ -39,24 +39,6 @@
     "file": "Tệp",
     "help": "<code>athena config check</code> trên máy chủ cho biết tệp sai ở đâu, kèm số dòng. Phiên bản trước lần lưu gần nhất được giữ bên cạnh dưới tên <code>athena.json.bak</code>."
   },
-  "system": {
-    "title": "Hệ thống",
-    "description": "Các công tắc áp dụng cho mọi người trên máy chủ này. Thay đổi được ghi vào nhật ký kiểm tra.",
-    "saveFailed": "Không thể lưu",
-    "adminOnly": "Chỉ quản trị viên mới đổi được mục này.",
-    "terminal": {
-      "label": "Terminal web",
-      "description": "Một shell trên máy chủ này và trong các container, ngay từ trình duyệt. Tắt đi cũng đóng các phiên đang mở.",
-      "on": "Đã bật terminal",
-      "off": "Đã tắt terminal"
-    },
-    "updateCheck": {
-      "label": "Thông báo cập nhật",
-      "description": "Mỗi ngày một lần, hỏi GitHub bản phát hành Athena mới nhất và hiện thông báo khi có bản mới hơn. Không gửi gì ngoài chính yêu cầu: không có phiên bản, tên máy hay cài đặt.",
-      "on": "Đã bật thông báo cập nhật",
-      "off": "Đã tắt thông báo cập nhật"
-    }
-  },
   "updates": {
     "title": "Cập nhật",
     "description": "Athena kiểm tra bản phát hành mới mỗi ngày một lần (công tắc ở trên). Cập nhật sẽ khởi động lại Athena; các ứng dụng vẫn tiếp tục chạy.",
@@ -412,7 +394,6 @@
   "sections": {
     "appearance": "Giao diện",
     "account": "Tài khoản",
-    "system": "Hệ thống",
     "https": "HTTPS",
     "ai": "AI",
     "label": "Cài đặt",

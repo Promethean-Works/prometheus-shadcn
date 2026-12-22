@@ -39,24 +39,6 @@
     "file": "檔案",
     "help": "在伺服器上執行 <code>athena config check</code> 可顯示檔案的問題與行號。上次儲存之前的版本會以 <code>athena.json.bak</code> 保留在旁邊。"
   },
-  "system": {
-    "title": "系統",
-    "description": "套用於這台伺服器上所有人的開關。變更會寫入稽核記錄。",
-    "saveFailed": "無法儲存",
-    "adminOnly": "只有管理員可以變更。",
-    "terminal": {
-      "label": "網頁終端機",
-      "description": "在瀏覽器中使用這台伺服器與容器內的 Shell。關閉後也會結束已開啟的工作階段。",
-      "on": "已開啟終端機",
-      "off": "已關閉終端機"
-    },
-    "updateCheck": {
-      "label": "更新通知",
-      "description": "每天向 GitHub 查詢最新的 Athena 版本，有新版本時顯示通知。除了請求本身，不會傳送任何資料：沒有版本、主機名稱或設定。",
-      "on": "已開啟更新通知",
-      "off": "已關閉更新通知"
-    }
-  },
   "updates": {
     "title": "更新",
     "description": "Athena 每天檢查一次是否有新版本（上方的開關）。更新會重新啟動 Athena；你的應用程式會繼續執行。",
@@ -412,7 +394,6 @@
   "sections": {
     "appearance": "外觀",
     "account": "帳號",
-    "system": "系統",
     "https": "HTTPS",
     "ai": "AI",
     "label": "設定",

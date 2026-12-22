@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react"
-import { LayoutDashboardIcon, Settings2Icon, CircleHelpIcon } from "lucide-react"
+import { LayoutDashboardIcon, Settings2Icon, CircleHelpIcon, Bot } from "lucide-react"
 
 export type NavItem = {
   /** Key in the `nav` locale namespace. */
@@ -13,6 +13,7 @@ export type NavItem = {
 
 export const navMain: NavItem[] = [
   { titleKey: "dashboard", url: "/", icon: LayoutDashboardIcon },
+  { titleKey: "assistant", url: "/assistant/", icon: Bot },
 ]
 
 function matches(item: NavItem, pathname: string): boolean {

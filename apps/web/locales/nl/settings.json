@@ -39,24 +39,6 @@
     "file": "Bestand",
     "help": "<code>athena config check</code> op de server toont wat er mis mee is, met regelnummers. De versie van vóór de laatste keer opslaan blijft ernaast bewaard als <code>athena.json.bak</code>."
   },
-  "system": {
-    "title": "Systeem",
-    "description": "Schakelaars die gelden voor iedereen op deze server. Wijzigingen worden vastgelegd in het auditlog.",
-    "saveFailed": "Opslaan mislukt",
-    "adminOnly": "Alleen beheerders kunnen dit wijzigen.",
-    "terminal": {
-      "label": "Webterminal",
-      "description": "Een shell op deze server en in containers, vanuit de browser. Uitschakelen sluit ook open sessies.",
-      "on": "Terminal ingeschakeld",
-      "off": "Terminal uitgeschakeld"
-    },
-    "updateCheck": {
-      "label": "Updatemelding",
-      "description": "Vraagt één keer per dag aan GitHub de nieuwste Athena-release en toont een melding als er een nieuwere is. Er wordt niets verstuurd behalve het verzoek zelf: geen versie, hostnaam of instellingen.",
-      "on": "Updatemelding ingeschakeld",
-      "off": "Updatemelding uitgeschakeld"
-    }
-  },
   "updates": {
     "title": "Updates",
     "description": "Athena controleert één keer per dag op een nieuwe release (de schakelaar hierboven). Bijwerken start Athena opnieuw; je apps blijven draaien.",
@@ -412,7 +394,6 @@
   "sections": {
     "appearance": "Weergave",
     "account": "Account",
-    "system": "Systeem",
     "https": "HTTPS",
     "ai": "AI",
     "label": "Instellingen",

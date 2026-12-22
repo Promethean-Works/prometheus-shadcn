@@ -58,12 +58,18 @@ def _parse_version(tag: str):
 
 
 def _get_setting(db: DbSession, key: str) -> str | None:
-    row = db.exec(select(Setting).where(Setting.key == key).where(Setting.user_id.is_(None))).first()
+    row = (
+        db.exec(select(Setting).where(Setting.key == key).where(Setting.user_id.is_(None)))
+        .first()
+    )
     return row.value if row else None
 
 
 def _set_setting(db: DbSession, key: str, value: str) -> None:
-    row = db.exec(select(Setting).where(Setting.key == key).where(Setting.user_id.is_(None))).first()
+    row = (
+        db.exec(select(Setting).where(Setting.key == key).where(Setting.user_id.is_(None)))
+        .first()
+    )
     if row is None:
         row = Setting(key=key, value=value, user_id=None)
         db.add(row)

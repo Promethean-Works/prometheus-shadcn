@@ -51,7 +51,7 @@ export function AiAssistant() {
   async function loadConversations() {
     setLoading(true)
     const { data, error } = await api.GET<Conversation[]>(
-      "/api/assistant/conversations"
+      "/api/ai/conversations"
     )
     setLoading(false)
     if (data) {
@@ -69,7 +69,7 @@ export function AiAssistant() {
 
   async function createConversation() {
     const { data, error } = await api.POST<Conversation>(
-      "/api/assistant/conversations",
+      "/api/ai/conversations",
       { body: { title: t("newChat") } }
     )
     if (data) {
@@ -86,7 +86,7 @@ export function AiAssistant() {
   async function deleteConversation(id: string) {
     if (!window.confirm(t("deleteConfirm"))) return
     const { error } = await api.DELETE(
-      "/api/assistant/conversations/{conversation_id}",
+      "/api/ai/conversations/{conversation_id}",
       { params: { path: { conversation_id: id } } }
     )
     if (error) {

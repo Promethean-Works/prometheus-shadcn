@@ -179,13 +179,13 @@ function ProvidersCard({ onChanged }: { onChanged: () => void }) {
   const [testing, setTesting] = React.useState<string | null>(null)
 
   const load = React.useCallback(async () => {
-    const { data } = await api.GET<Provider[]>("/api/assistant/providers")
+    const { data } = await api.GET<Provider[]>("/api/ai/providers")
     setProviders(data ?? [])
   }, [])
 
   React.useEffect(() => {
     void api
-      .GET<ProviderKind[]>("/api/assistant/kinds")
+      .GET<ProviderKind[]>("/api/ai/kinds")
       .then(({ data }) => setKinds(data ?? []))
     void load()
   }, [load])
@@ -196,7 +196,7 @@ function ProvidersCard({ onChanged }: { onChanged: () => void }) {
   async function test(p: Provider) {
     setTesting(p.id)
     const { data, error } = await api.POST<{ ok: boolean; message: string }>(
-      "/api/assistant/providers/{provider_id}/test",
+      "/api/ai/providers/{provider_id}/test",
       {
         params: { path: { provider_id: p.id } },
       }
@@ -215,7 +215,7 @@ function ProvidersCard({ onChanged }: { onChanged: () => void }) {
   async function remove(p: Provider) {
     setRemoving(null)
     const { error } = await api.DELETE(
-      "/api/assistant/providers/{provider_id}",
+      "/api/ai/providers/{provider_id}",
       {
         params: { path: { provider_id: p.id } },
       }
@@ -976,8 +976,8 @@ function IntegrationsCard() {
   React.useEffect(() => {
     void (async () => {
       const [k, i] = await Promise.all([
-        api.GET<IntegrationKind[]>("/api/assistant/integrations/kinds"),
-        api.GET<Integration[]>("/api/assistant/integrations"),
+        api.GET<IntegrationKind[]>("/api/ai/integrations/kinds"),
+        api.GET<Integration[]>("/api/ai/integrations"),
       ])
       setKinds(k.data ?? [])
       setIntegrations(i.data ?? [])
@@ -987,7 +987,7 @@ function IntegrationsCard() {
   async function remove(integration: Integration) {
     setRemoving(null)
     const { error } = await api.DELETE(
-      "/api/assistant/integrations/{integration_id}",
+      "/api/ai/integrations/{integration_id}",
       {
         params: { path: { integration_id: integration.id } },
       }

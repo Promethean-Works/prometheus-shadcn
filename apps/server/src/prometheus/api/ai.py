@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from sqlmodel import select
 
 from prometheus.auth.deps import AdminUser, Authed, DbSession
-from prometheus.db.models import AiConversation, AiProvider
+from prometheus.db.models import AiConversation, AiIntegration, AiProvider
 
 router = APIRouter(prefix="/ai", tags=["ai"])
 
@@ -133,6 +133,302 @@ def delete_ai_provider(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Provider not found")
     db.delete(row)
     db.commit()
+
+
+# --------------------------------------------------------------------------- Provider kinds
+
+_PROVIDER_KINDS: dict[str, dict] = {
+    "anthropic": {
+        "label": "Anthropic",
+        "group": "cloud",
+        "fields": [
+            {"key": "api_key", "label": "API key", "required": True, "secret": True,
+             "placeholder": "sk-ant-…", "help": "Anthropic API key."},
+            {"key": "base_url", "label": "Base URL", "required": False, "secret": False,
+             "placeholder": "https://api.anthropic.com", "help": "Optional custom endpoint."},
+        ],
+    },
+    "openai": {
+        "label": "OpenAI",
+        "group": "cloud",
+        "fields": [
+            {"key": "api_key", "label": "API key", "required": True, "secret": True,
+             "placeholder": "sk-…", "help": "OpenAI API key."},
+            {"key": "base_url", "label": "Base URL", "required": False, "secret": False,
+             "placeholder": "https://api.openai.com/v1", "help": "Optional custom endpoint."},
+        ],
+    },
+    "ollama": {
+        "label": "Ollama",
+        "group": "local",
+        "fields": [
+            {"key": "base_url", "label": "Base URL", "required": True, "secret": False,
+             "placeholder": "http://localhost:11434", "help": "Ollama server endpoint."},
+        ],
+    },
+    "openai-compatible": {
+        "label": "OpenAI-compatible",
+        "group": "custom",
+        "fields": [
+            {"key": "api_key", "label": "API key", "required": False, "secret": True,
+             "placeholder": "sk-…", "help": "API key, if the endpoint requires one."},
+            {"key": "base_url", "label": "Base URL", "required": True, "secret": False,
+             "placeholder": "http://localhost:8000/v1", "help": "OpenAI-compatible endpoint."},
+        ],
+    },
+}
+
+_PROVIDER_MODELS: dict[str, list[dict]] = {
+    "anthropic": [
+        {"id": "claude-3-5-sonnet-20241022", "name": "Claude 3.5 Sonnet", "tools": True},
+        {"id": "claude-3-haiku-20240307", "name": "Claude 3 Haiku", "tools": True},
+    ],
+    "openai": [
+        {"id": "gpt-4o", "name": "GPT-4o", "tools": True},
+        {"id": "gpt-4o-mini", "name": "GPT-4o mini", "tools": True},
+    ],
+    "ollama": [],
+    "openai-compatible": [],
+}
+
+
+class ProviderField(BaseModel):
+    key: str
+    label: str
+    required: bool
+    secret: bool
+    placeholder: str | None = None
+    default: str | None = None
+    help: str | None = None
+
+
+class ProviderKindOut(BaseModel):
+    id: str
+    label: str
+    group: str
+    fields: list[ProviderField]
+
+
+class ProviderModelsOut(BaseModel):
+    provider_id: str
+    provider_name: str
+    models: list[dict]
+
+
+@router.get("/kinds", operation_id="listAiProviderKinds")
+def list_ai_provider_kinds(_user: AdminUser) -> list[ProviderKindOut]:
+    """List available provider kinds for the add/edit form."""
+    out = []
+    for kind_id, info in _PROVIDER_KINDS.items():
+        out.append(
+            ProviderKindOut(
+                id=kind_id,
+                label=info["label"],
+                group=info["group"],
+                fields=[ProviderField(**f) for f in info["fields"]],
+            )
+        )
+    return out
+
+
+@router.get("/models", operation_id="listAiProviderModels")
+def list_ai_provider_models(
+    user: AdminUser, db: DbSession
+) -> list[ProviderModelsOut]:
+    """Every configured provider's models, for the model pickers."""
+    rows = db.exec(select(AiProvider).order_by(AiProvider.id)).all()
+    out = []
+    for r in rows:
+        catalog = _PROVIDER_MODELS.get(r.kind, [])
+        out.append(
+            ProviderModelsOut(
+                provider_id=r.id,
+                provider_name=r.name,
+                models=catalog,
+            )
+        )
+    return out
+
+
+# --------------------------------------------------------------------------- Integrations
+
+
+class IntegrationTransport(BaseModel):
+    type: str
+    command: str | None = None
+    args: list[str] | None = None
+    url: str | None = None
+
+
+class IntegrationIn(BaseModel):
+    id: str = Field(max_length=32, pattern=r"^[a-z0-9_-]+$")
+    kind: str = Field(max_length=32)
+    name: str = Field(max_length=64)
+    transport: IntegrationTransport
+    token_env: str | None = None
+    token_header: str | None = None
+    token: str | None = None
+
+
+class IntegrationOut(BaseModel):
+    id: str
+    kind: str
+    name: str
+    transport: IntegrationTransport
+    token_env: str | None = None
+    token_header: str | None = None
+    secrets_set: list[str] = []
+
+
+_INTEGRATION_KINDS: dict[str, dict] = {
+    "mcp-filesystem": {
+        "label": "Filesystem",
+        "description": "Read and search local files and directories.",
+    },
+    "mcp-memory": {
+        "label": "Memory",
+        "description": "Store and retrieve notes across conversations.",
+    },
+    "mcp-git": {
+        "label": "Git",
+        "description": "Inspect local git repositories and history.",
+    },
+}
+
+
+class IntegrationKindOut(BaseModel):
+    id: str
+    label: str
+    description: str
+
+
+@router.get("/integrations/kinds", operation_id="listAiIntegrationKinds")
+def list_ai_integration_kinds(_user: AdminUser) -> list[IntegrationKindOut]:
+    """List available integration kinds for the add form."""
+    return [
+        IntegrationKindOut(id=k, label=v["label"], description=v["description"])
+        for k, v in _INTEGRATION_KINDS.items()
+    ]
+
+
+@router.get("/integrations", operation_id="listAiIntegrations")
+def list_ai_integrations(user: AdminUser, db: DbSession) -> list[IntegrationOut]:
+    """List hosted integrations (admin only)."""
+    rows = db.exec(select(AiIntegration).order_by(AiIntegration.id)).all()
+    out = []
+    for r in rows:
+        transport = IntegrationTransport.model_validate_json(r.transport or "{}")
+        out.append(
+            IntegrationOut(
+                id=r.id,
+                kind=r.kind,
+                name=r.name,
+                transport=transport,
+                token_env=r.token_env,
+                token_header=r.token_header,
+                secrets_set=[],
+            )
+        )
+    return out
+
+
+@router.post(
+    "/integrations",
+    operation_id="createAiIntegration",
+    status_code=status.HTTP_201_CREATED,
+)
+def create_ai_integration(
+    body: IntegrationIn, user: AdminUser, db: DbSession
+) -> IntegrationOut:
+    """Create a hosted integration (admin only)."""
+    existing = db.exec(
+        select(AiIntegration).where(AiIntegration.id == body.id)
+    ).first()
+    if existing is not None:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Integration already exists")
+    integration = AiIntegration(
+        id=body.id,
+        kind=body.kind,
+        name=body.name,
+        transport=body.transport.model_dump_json(),
+        token_env=body.token_env,
+        token_header=body.token_header,
+        secrets=body.token,
+    )
+    db.add(integration)
+    db.commit()
+    db.refresh(integration)
+    return _integration_out(integration, db)
+
+
+@router.get(
+    "/integrations/{integration_id}",
+    operation_id="getAiIntegration",
+)
+def get_ai_integration(
+    integration_id: str, user: AdminUser, db: DbSession
+) -> IntegrationOut:
+    """Get a hosted integration (admin only)."""
+    row = db.get(AiIntegration, integration_id)
+    if row is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Integration not found")
+    return _integration_out(row, db)
+
+
+@router.put(
+    "/integrations/{integration_id}",
+    operation_id="updateAiIntegration",
+)
+def update_ai_integration(
+    integration_id: str,
+    body: IntegrationIn,
+    user: AdminUser,
+    db: DbSession,
+) -> IntegrationOut:
+    """Update a hosted integration (admin only)."""
+    row = db.get(AiIntegration, integration_id)
+    if row is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Integration not found")
+    row.kind = body.kind
+    row.name = body.name
+    row.transport = body.transport.model_dump_json()
+    row.token_env = body.token_env
+    row.token_header = body.token_header
+    if body.token is not None:
+        row.secrets = body.token
+    db.add(row)
+    db.commit()
+    db.refresh(row)
+    return _integration_out(row, db)
+
+
+@router.delete(
+    "/integrations/{integration_id}",
+    operation_id="deleteAiIntegration",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def delete_ai_integration(
+    integration_id: str, user: AdminUser, db: DbSession
+) -> None:
+    """Delete a hosted integration (admin only)."""
+    row = db.get(AiIntegration, integration_id)
+    if row is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Integration not found")
+    db.delete(row)
+    db.commit()
+
+
+def _integration_out(row: AiIntegration, db: DbSession) -> IntegrationOut:
+    transport = IntegrationTransport.model_validate_json(row.transport or "{}")
+    return IntegrationOut(
+        id=row.id,
+        kind=row.kind,
+        name=row.name,
+        transport=transport,
+        token_env=row.token_env,
+        token_header=row.token_header,
+        secrets_set=[],
+    )
 
 
 @router.get("/conversations", operation_id="listAiConversations")

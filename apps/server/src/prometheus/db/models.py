@@ -87,3 +87,23 @@ class AiConversation(SQLModel, table=True):
         sa_type=DateTime(timezone=True),
         index=True,
     )
+
+
+class AiIntegration(SQLModel, table=True):
+    """A hosted tool integration the assistant can call (server-wide)."""
+
+    __tablename__ = "ai_integrations"
+
+    id: str = Field(primary_key=True, max_length=32)
+    kind: str = Field(max_length=32)
+    """Integration kind id, e.g. "mcp-filesystem"."""
+    name: str = Field(max_length=64)
+    transport: str = Field(default="{}")
+    """JSON transport config: {"type": "stdio"|"http", "command": "…", "url": "…"}."""
+    token_env: str | None = None
+    """Env var name the integration reads its token from (stdio)."""
+    token_header: str | None = None
+    """HTTP header name the integration sends its token in (http)."""
+    secrets: str | None = None
+    """Secret token (API key) as JSON, encrypted with prometheus.crypto.SecretBox."""
+    created_at: datetime = Field(default_factory=utcnow, sa_type=DateTime(timezone=True))

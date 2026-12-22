@@ -20,5 +20,28 @@ import terminal from "./terminal.json"
 import tunnel from "./tunnel.json"
 import users from "./users.json"
 
+const resources = {
+  common,
+  nav,
+  auth,
+  ai,
+  apps,
+  assistant,
+  automation,
+  backup,
+  cloud,
+  containers,
+  dashboard,
+  feedback,
+  files,
+  onboarding,
+  packages,
+  settings,
+  share,
+  store,
+  terminal,
+  tunnel,
+  users,
+}
 
 export default resources

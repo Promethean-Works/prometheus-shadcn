@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { AuthProvider } from "@/components/auth-provider"
 import "@workspace/ui/globals.css"
 import { I18nProvider } from "@/components/i18n-provider"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -33,8 +34,10 @@ export default function RootLayout({
       <body>
         <I18nProvider>
           <ThemeProvider>
-            <TooltipProvider>{children}</TooltipProvider>
-            <Toaster />
+            <AuthProvider>
+              <TooltipProvider>{children}</TooltipProvider>
+              <Toaster />
+            </AuthProvider>
           </ThemeProvider>
         </I18nProvider>
       </body>

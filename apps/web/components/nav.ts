@@ -1,20 +1,5 @@
 import type { LucideIcon } from "lucide-react"
-import {
-  LayoutDashboardIcon,
-  LayoutGridIcon,
-  LayoutListIcon,
-  Settings2Icon,
-  StoreIcon,
-  PackageIcon,
-  ClockIcon,
-  FolderIcon,
-  Share2Icon,
-  CloudIcon,
-  BoxIcon,
-  SquareTerminalIcon,
-  SparklesIcon,
-  CircleHelpIcon,
-} from "lucide-react"
+import { LayoutDashboardIcon, Settings2Icon, CircleHelpIcon } from "lucide-react"
 
 export type NavItem = {
   /** Key in the `nav` locale namespace. */
@@ -28,17 +13,6 @@ export type NavItem = {
 
 export const navMain: NavItem[] = [
   { titleKey: "dashboard", url: "/", icon: LayoutDashboardIcon },
-  { titleKey: "apps", url: "/apps/", icon: LayoutGridIcon },
-  { titleKey: "store", url: "/store/", icon: StoreIcon },
-  { titleKey: "packages", url: "/packages/", icon: PackageIcon, adminOnly: true },
-  { titleKey: "automation", url: "/automation/", icon: ClockIcon, adminOnly: true },
-  { titleKey: "files", url: "/files/", icon: FolderIcon },
-  { titleKey: "networkShares", url: "/files/network/", icon: Share2Icon, adminOnly: true },
-  { titleKey: "cloud", url: "/cloud/", icon: CloudIcon, adminOnly: true },
-  { titleKey: "containers", url: "/containers/", icon: BoxIcon, adminOnly: true },
-  { titleKey: "terminal", url: "/terminal/", icon: SquareTerminalIcon, adminOnly: true },
-  { titleKey: "assistant", url: "/assistant/", icon: SparklesIcon, adminOnly: true },
-  { titleKey: "backups", url: "/backups/", icon: LayoutListIcon, adminOnly: true },
 ]
 
 function matches(item: NavItem, pathname: string): boolean {

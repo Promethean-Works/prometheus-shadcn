@@ -1,6 +1,5 @@
 import { AppearanceProvider } from "@/components/settings/appearance-provider"
 import { AppSidebar } from "@/components/app-sidebar"
-import { AuthProvider } from "@/components/auth-provider"
 import { CapabilitiesProvider } from "@/components/capabilities-provider"
 import { SiteHeader } from "@/components/site-header"
 import { SidebarInset, SidebarProvider } from "@workspace/ui/components/sidebar"
@@ -9,7 +8,7 @@ import { SidebarInset, SidebarProvider } from "@workspace/ui/components/sidebar"
 // layout; /setup and /login are in app/(auth).
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <AuthProvider>
+    <AppearanceProvider>
       <CapabilitiesProvider>
         <SidebarProvider
           style={
@@ -26,8 +25,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               {children}
             </div>
           </SidebarInset>
-        </SidebarProvider>
-      </CapabilitiesProvider>
-    </AuthProvider>
+          </SidebarProvider>
+        </CapabilitiesProvider>
+      </AppearanceProvider>
   )
 }

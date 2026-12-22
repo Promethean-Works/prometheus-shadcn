@@ -67,6 +67,7 @@
     "noticeOff": "अपडेट सूचना बंद है",
     "lastChecked": "पिछली जाँच",
     "never": "कभी नहीं",
+    "updateAvailable": "अपडेट उपलब्ध है",
     "upToDate": "Athena अप टू डेट है।",
     "checkNow": "अभी जांचें",
     "checked": "अपडेट जांचे गए",
@@ -415,6 +416,7 @@
     "https": "HTTPS",
     "ai": "AI",
     "label": "सेटिंग्स",
-    "users": "उपयोगकर्ता"
+    "users": "उपयोगकर्ता",
+    "updates": "अपडेट"
   }
 }

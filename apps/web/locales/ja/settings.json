@@ -67,6 +67,7 @@
     "noticeOff": "アップデート通知はオフです",
     "lastChecked": "最終確認",
     "never": "未確認",
+    "updateAvailable": "アップデートがあります",
     "upToDate": "Athena は最新です。",
     "checkNow": "今すぐ確認",
     "checked": "アップデートを確認しました",
@@ -415,6 +416,7 @@
     "https": "HTTPS",
     "ai": "AI",
     "label": "設定",
-    "users": "ユーザー"
+    "users": "ユーザー",
+    "updates": "アップデート"
   }
 }

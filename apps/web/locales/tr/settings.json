@@ -67,6 +67,7 @@
     "noticeOff": "Güncelleme bildirimi kapalı",
     "lastChecked": "Son denetim",
     "never": "Hiç",
+    "updateAvailable": "Güncelleme mevcut",
     "upToDate": "Athena güncel.",
     "checkNow": "Şimdi kontrol et",
     "checked": "Güncellemeler kontrol edildi",
@@ -415,6 +416,7 @@
     "https": "HTTPS",
     "ai": "Yapay zekâ",
     "label": "Ayarlar",
-    "users": "Kullanıcılar"
+    "users": "Kullanıcılar",
+    "updates": "Güncellemeler"
   }
 }

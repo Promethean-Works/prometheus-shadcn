@@ -67,6 +67,7 @@
     "noticeOff": "Uppdateringsaviseringen är avstängd",
     "lastChecked": "Senast kontrollerad",
     "never": "Aldrig",
+    "updateAvailable": "Uppdatering tillgänglig",
     "upToDate": "Athena är uppdaterad.",
     "checkNow": "Kontrollera nu",
     "checked": "Uppdateringar kontrollerade",
@@ -415,6 +416,7 @@
     "https": "HTTPS",
     "ai": "AI",
     "label": "Inställningar",
-    "users": "Användare"
+    "users": "Användare",
+    "updates": "Uppdateringar"
   }
 }

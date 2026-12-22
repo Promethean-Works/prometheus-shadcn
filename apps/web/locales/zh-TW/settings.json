@@ -67,6 +67,7 @@
     "noticeOff": "更新通知已關閉",
     "lastChecked": "上次檢查",
     "never": "從未",
+    "updateAvailable": "有可用更新",
     "upToDate": "Athena 已是最新版本。",
     "checkNow": "立即檢查",
     "checked": "已檢查更新",
@@ -415,6 +416,7 @@
     "https": "HTTPS",
     "ai": "AI",
     "label": "設定",
-    "users": "使用者"
+    "users": "使用者",
+    "updates": "更新"
   }
 }

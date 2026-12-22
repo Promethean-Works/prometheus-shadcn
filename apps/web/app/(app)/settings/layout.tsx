@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useTranslation } from "react-i18next"
 import {
+  ArrowRightIcon,
   PaletteIcon,
   ServerCogIcon,
   CpuIcon,
@@ -24,6 +25,7 @@ const SECTIONS: {
 }[] = [
   { key: "appearance", url: "/settings/appearance/", icon: PaletteIcon },
   { key: "ai", url: "/settings/ai/", icon: CpuIcon, adminOnly: true },
+  { key: "updates", url: "/settings/updates/", icon: ArrowRightIcon, adminOnly: true },
 ]
 
 export default function SettingsLayout({

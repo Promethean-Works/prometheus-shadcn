@@ -69,6 +69,7 @@
     "noticeOff": "Upozornění na aktualizace je vypnuto",
     "lastChecked": "Naposledy zkontrolováno",
     "never": "Nikdy",
+    "updateAvailable": "Aktualizace k dispozici",
     "upToDate": "Athena je aktuální.",
     "checkNow": "Zkontrolovat teď",
     "checked": "Zkontrolováno",
@@ -421,6 +422,7 @@
     "https": "HTTPS",
     "ai": "AI",
     "label": "Nastavení",
-    "users": "Uživatelé"
+    "users": "Uživatelé",
+    "updates": "Aktualizace"
   }
 }

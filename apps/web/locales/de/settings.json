@@ -67,6 +67,7 @@
     "noticeOff": "Der Update-Hinweis ist aus",
     "lastChecked": "Zuletzt geprüft",
     "never": "Nie",
+    "updateAvailable": "Update verfügbar",
     "upToDate": "Athena ist auf dem neuesten Stand.",
     "checkNow": "Jetzt prüfen",
     "checked": "Auf Updates geprüft",
@@ -415,6 +416,7 @@
     "https": "HTTPS",
     "ai": "KI",
     "label": "Einstellungen",
-    "users": "Benutzer"
+    "users": "Benutzer",
+    "updates": "Updates"
   }
 }

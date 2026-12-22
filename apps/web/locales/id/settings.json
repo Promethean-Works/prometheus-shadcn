@@ -67,6 +67,7 @@
     "noticeOff": "Pemberitahuan pembaruan nonaktif",
     "lastChecked": "Terakhir diperiksa",
     "never": "Tidak pernah",
+    "updateAvailable": "Pembaruan tersedia",
     "upToDate": "Athena sudah terbaru.",
     "checkNow": "Periksa sekarang",
     "checked": "Pembaruan diperiksa",
@@ -415,6 +416,7 @@
     "https": "HTTPS",
     "ai": "AI",
     "label": "Pengaturan",
-    "users": "Pengguna"
+    "users": "Pengguna",
+    "updates": "Pembaruan"
   }
 }

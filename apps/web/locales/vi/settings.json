@@ -67,6 +67,7 @@
     "noticeOff": "Thông báo cập nhật đang tắt",
     "lastChecked": "Kiểm tra lần cuối",
     "never": "Chưa bao giờ",
+    "updateAvailable": "Có bản cập nhật",
     "upToDate": "Athena đã được cập nhật.",
     "checkNow": "Kiểm tra ngay",
     "checked": "Đã kiểm tra cập nhật",
@@ -415,6 +416,7 @@
     "https": "HTTPS",
     "ai": "AI",
     "label": "Cài đặt",
-    "users": "Người dùng"
+    "users": "Người dùng",
+    "updates": "Cập nhật"
   }
 }

@@ -143,6 +143,19 @@ export type CapabilityManifest = {
   capabilities: Capability[]
 }
 
+/** Update status returned by /api/settings/update. */
+export type UpdateStatus = {
+  enabled: boolean
+  installed: string
+  latest: string | null
+  last_checked: string | null
+}
+
+/** Update notice toggle sent to /api/settings/update. */
+export type UpdateToggle = {
+  enabled: boolean
+}
+
 export type Schemas = {
   AiSettings: AiSettings
   ProviderKind: ProviderKind
@@ -155,6 +168,8 @@ export type Schemas = {
   UserRow: UserRow
   Capability: Capability
   CapabilityManifest: CapabilityManifest
+  UpdateStatus: UpdateStatus
+  UpdateToggle: UpdateToggle
 }
 
 let csrfToken: string | null = null

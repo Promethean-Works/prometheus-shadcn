@@ -67,6 +67,7 @@
     "noticeOff": "De updatemelding staat uit",
     "lastChecked": "Laatst gecontroleerd",
     "never": "Nooit",
+    "updateAvailable": "Update beschikbaar",
     "upToDate": "Athena is up-to-date.",
     "checkNow": "Nu controleren",
     "checked": "Op updates gecontroleerd",
@@ -415,6 +416,7 @@
     "https": "HTTPS",
     "ai": "AI",
     "label": "Instellingen",
-    "users": "Gebruikers"
+    "users": "Gebruikers",
+    "updates": "Updates"
   }
 }

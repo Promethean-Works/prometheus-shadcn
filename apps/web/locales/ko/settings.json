@@ -67,6 +67,7 @@
     "noticeOff": "업데이트 알림이 꺼져 있어요",
     "lastChecked": "마지막 확인",
     "never": "없음",
+    "updateAvailable": "업데이트 가능",
     "upToDate": "Athena가 최신 버전이에요.",
     "checkNow": "지금 확인",
     "checked": "업데이트 확인 완료",
@@ -415,6 +416,7 @@
     "https": "HTTPS",
     "ai": "AI",
     "label": "설정",
-    "users": "사용자"
+    "users": "사용자",
+    "updates": "업데이트"
   }
 }

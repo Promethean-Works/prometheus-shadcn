@@ -69,6 +69,7 @@
     "noticeOff": "Powiadomienie o aktualizacji jest wyłączone",
     "lastChecked": "Ostatnio sprawdzono",
     "never": "Nigdy",
+    "updateAvailable": "Dostępna aktualizacja",
     "upToDate": "Athena jest aktualna.",
     "checkNow": "Sprawdź teraz",
     "checked": "Sprawdzono aktualizacje",
@@ -421,6 +422,7 @@
     "https": "HTTPS",
     "ai": "AI",
     "label": "Ustawienia",
-    "users": "Użytkownicy"
+    "users": "Użytkownicy",
+    "updates": "Aktualizacje"
   }
 }

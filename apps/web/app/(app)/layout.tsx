@@ -10,7 +10,8 @@ import { SidebarInset, SidebarProvider } from "@workspace/ui/components/sidebar"
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <AuthProvider>
-      <CapabilitiesProvider>
+      <AppearanceProvider>
+        <CapabilitiesProvider>
         <SidebarProvider
           style={
             {
@@ -26,8 +27,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               {children}
             </div>
           </SidebarInset>
-        </SidebarProvider>
-      </CapabilitiesProvider>
+          </SidebarProvider>
+        </CapabilitiesProvider>
+      </AppearanceProvider>
     </AuthProvider>
   )
 }

@@ -13,13 +13,13 @@
   "backups": "Backups",
   "settings": "Settings",
   "help": "Help",
-  "roleAdmin": "Admin",
+  "roleAdmin": "Administrator",
   "roleUser": "User",
   "tunnelAddress": "Tunnel address",
-  "restartAthena": "Restart",
+  "restartAthena": "Restart Athena",
   "logOut": "Log out",
   "adminOnly": {
-    "title": "Admin only",
-    "description": "This page is only available to administrators."
+    "title": "Only for administrators",
+    "description": "Ask an administrator if you need this."
   }
 }

@@ -1,0 +1,96 @@
+{
+  "view": {
+    "noManagers": "Aucun gestionnaire de paquets trouvé",
+    "noManagersHint": "Athena n'a trouvé aucun gestionnaire de paquets pris en charge sur cet hôte."
+  },
+  "listError": "Impossible de lire la liste des paquets",
+  "cancel": "Annuler",
+  "toast": {
+    "installFailed": "Impossible d'installer {{name}}",
+    "uninstallFailed": "Impossible de désinstaller {{name}}",
+    "upgradeFailed": "Impossible de mettre à niveau {{name}}",
+    "upgradeAllFailed": "Impossible de mettre à niveau les paquets",
+    "refreshFailed": "Impossible d'actualiser les listes de paquets"
+  },
+  "unavailable": "{{name}} est inutilisable pour le moment",
+  "unavailableHint": "Il n'est pas prêt sur cet hôte.",
+  "refreshLists": "Actualiser les listes",
+  "upgradeAll": "Tout mettre à niveau",
+  "tabs": {
+    "installed": "Installés",
+    "updates": "Mises à jour",
+    "search": "Recherche",
+    "sources": "Sources"
+  },
+  "installed": {
+    "filter": "Filtrer les paquets installés",
+    "noMatch": "Aucun paquet installé ne correspond.",
+    "empty": "Rien d'installé.",
+    "upgradeLabel": "Mettre à niveau {{name}}",
+    "upgrade": "Mettre à niveau",
+    "uninstallLabel": "Désinstaller {{name}}",
+    "uninstall": "Désinstaller",
+    "shortened": "{{manager}} a abrégé cet identifiant, il ne peut donc pas être désinstallé d'ici",
+    "showing": "{{shown}} sur {{total}} affichés. Filtrez pour affiner."
+  },
+  "table": {
+    "package": "Paquet",
+    "version": "Version",
+    "description": "Description"
+  },
+  "updates": {
+    "upToDate": "Tout est à jour",
+    "upToDateRefresh": "D'après la dernière actualisation des listes. Actualisez-les pour vérifier à nouveau.",
+    "nothing": "Rien à mettre à niveau.",
+    "installedColumn": "Installée",
+    "availableColumn": "Disponible"
+  },
+  "search": {
+    "label": "Rechercher dans {{manager}}",
+    "noMatch": "Aucun paquet ne correspond à « {{query}} ».",
+    "install": "Installer"
+  },
+  "confirm": {
+    "uninstallTitle": "Désinstaller {{name}} ?",
+    "uninstallDescription": "Il est retiré de ce serveur. Les paquets qui en dépendent peuvent l'être aussi.",
+    "upgradeAllTitle": "Mettre à niveau tous les paquets {{manager}} ?",
+    "upgradeAllDescription_one": "{{count}} paquet sera mis à niveau. Cela peut prendre un moment.",
+    "upgradeAllDescription_other": "{{count}} paquets seront mis à niveau. Cela peut prendre un moment."
+  },
+  "details": {
+    "button": "Détails",
+    "buttonLabel": "Détails de {{name}}",
+    "error": "Impossible de charger les détails",
+    "updateAvailable": "Mise à jour disponible",
+    "installedVersion": "Version installée",
+    "homepage": "Page d'accueil",
+    "license": "Licence",
+    "maintainer": "Mainteneur",
+    "source": "Source",
+    "size": "Taille",
+    "dependencies": "Dépendances"
+  },
+  "add": {
+    "button": "Ajouter un gestionnaire de paquets",
+    "title": "Ajouter un gestionnaire de paquets",
+    "description": "Gestionnaires de paquets pris en charge par cet ordinateur et pas encore installés. Athena télécharge l'installateur officiel chez l'éditeur et l'exécute sur ce serveur.",
+    "none": "Il n'y a rien à ajouter sur cet ordinateur.",
+    "install": "Installer",
+    "needsPassword": "Demande le mot de passe de votre ordinateur.",
+    "unmetNote": "Remplissez les conditions affichées pour activer Installer.",
+    "confirmTitle": "Installer {{name}} ?",
+    "confirmDescription": "Athena va télécharger l'installateur officiel depuis {{site}} et l'exécuter sur ce serveur. Cela modifie l'ordinateur.",
+    "failed": "Impossible d'installer {{name}}"
+  },
+  "sources": {
+    "add": "Ajouter une source",
+    "addTitle": "Ajouter une source",
+    "addDescription": "Nom (et URL facultative) de la source à ajouter.",
+    "addFailed": "Impossible d'ajouter la source",
+    "removeFailed": "Impossible de supprimer la source",
+    "name": "Nom",
+    "url": "URL",
+    "empty": "Aucune source pour le moment.",
+    "remove": "Supprimer {name}"
+  }
+}

@@ -7,6 +7,8 @@ import {
 
 import manifest from "@workspace/ui/themes.json"
 
+import { isLanguageCode, setLanguage } from "@/lib/i18n"
+
 /**
  * Runtime appearance. The options come from
  * packages/ui/src/styles/themes.json, which `pnpm gen:theme` writes from the shadcn
@@ -80,7 +82,9 @@ export function normalize(
   const mode: Mode = ["light", "dark", "system"].includes(a.mode)
     ? a.mode
     : "system"
-  const base = baseIds.has(a.base_color) ? a.base_color : DEFAULT_APPEARANCE.base_color
+  const base = baseIds.has(a.base_color)
+    ? a.base_color
+    : DEFAULT_APPEARANCE.base_color
   const theme = coloredThemes.has(a.theme) || a.theme === base ? a.theme : base
   const chart =
     a.chart_color === "neutral" ||
@@ -99,7 +103,7 @@ export function normalize(
         ? a.font_heading
         : "inherit",
     radius: radiusIds.has(a.radius) ? a.radius : DEFAULT_APPEARANCE.radius,
-    language: /^[a-z]{2,3}(-[A-Z]{2})?$/.test(a.language) ? a.language : "auto",
+    language: isLanguageCode(a.language) ? a.language : "auto",
   }
 }
 
@@ -156,6 +160,7 @@ export function applyAppearance(a: Appearance): void {
     if (value === null) root.removeAttribute(name)
     else root.setAttribute(name, value)
   }
+  void setLanguage(a.language)
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(a))
   } catch {

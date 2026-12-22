@@ -1,0 +1,25 @@
+{
+  "dashboard": "Dashboard",
+  "apps": "Apps",
+  "store": "Store",
+  "packages": "Pakketten",
+  "automation": "Automatisering",
+  "files": "Bestanden",
+  "networkShares": "Netwerkshares",
+  "cloud": "Cloud",
+  "containers": "Containers",
+  "terminal": "Terminal",
+  "assistant": "Assistent",
+  "backups": "Back-ups",
+  "settings": "Instellingen",
+  "help": "Help",
+  "roleAdmin": "Beheerder",
+  "roleUser": "Gebruiker",
+  "tunnelAddress": "Tunneladres",
+  "restartAthena": "Athena opnieuw starten",
+  "logOut": "Uitloggen",
+  "adminOnly": {
+    "title": "Alleen voor beheerders",
+    "description": "Vraag het een beheerder als je dit nodig hebt."
+  }
+}

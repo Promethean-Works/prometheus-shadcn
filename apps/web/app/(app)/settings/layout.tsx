@@ -7,6 +7,9 @@ import {
   PaletteIcon,
   ServerCogIcon,
   CpuIcon,
+  UserIcon,
+  UsersIcon,
+  LockIcon,
   type LucideIcon,
 } from "lucide-react"
 

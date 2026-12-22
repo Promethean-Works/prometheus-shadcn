@@ -1,9 +1,22 @@
 {
   },
   },
+  "copyField": {
+    "copy": "Copy {{label}}",
+    "copied": "{{label}} copied",
+    "failed": "Couldn't copy"
+  },
+  "settingsFile": {
+    "title": "Settings file",
+    "description": "The settings on these pages are saved in one file on the server. If a change keeps Athena from starting or locks you out, fix it there in any text editor, then restart Athena.",
+    "loadFailed": "Couldn't load where the file is: {{error}}",
+    "file": "File",
+    "help": "<code>athena config check</code> on the server shows what's wrong with it, with line numbers. The version before the last save is kept next to it as <code>athena.json.bak</code>."
+  },
   "system": {
     "title": "System",
     "saveFailed": "Couldn't save",
+    "adminOnly": "Only admins can change this.",
     "terminal": {
     }
   },

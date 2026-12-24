@@ -23,7 +23,10 @@
     "removeAria": "Usuń {{name}}",
     "couldntRemove": "Nie udało się usunąć",
     "removeTitle": "Usunąć {{name}}?",
-    "removeDescription": "Jego klucz zostanie usunięty z tego serwera. Czaty, które używały jego modeli, pozostaną i poproszą o inny model."
+    "removeDescription": "Jego klucz zostanie usunięty z tego serwera. Czaty, które używały jego modeli, pozostaną i poproszą o inny model.",
+    "test": "Testuj",
+    "testAria": "Testuj {{name}}",
+    "testOk": "{{name}} odpowiada. Znalezione modele: {{count}}"
   },
   "toggle": {
     "on": "Włączono {{name}}",

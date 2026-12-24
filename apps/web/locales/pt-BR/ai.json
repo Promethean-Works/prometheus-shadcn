@@ -23,7 +23,10 @@
     "removeAria": "Remover {{name}}",
     "couldntRemove": "Não foi possível remover",
     "removeTitle": "Remover {{name}}?",
-    "removeDescription": "A chave dele é apagada deste servidor. Os chats que usaram os modelos dele continuam e pedem outro modelo."
+    "removeDescription": "A chave dele é apagada deste servidor. Os chats que usaram os modelos dele continuam e pedem outro modelo.",
+    "test": "Testar",
+    "testAria": "Testar {{name}}",
+    "testOk": "{{name}} responde. Modelos encontrados: {{count}}"
   },
   "toggle": {
     "on": "{{name}}: ativado",

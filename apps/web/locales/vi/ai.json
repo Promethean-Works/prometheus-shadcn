@@ -23,7 +23,10 @@
     "removeAria": "Gỡ {{name}}",
     "couldntRemove": "Không thể gỡ",
     "removeTitle": "Gỡ {{name}}?",
-    "removeDescription": "Khóa của nó bị xóa khỏi máy chủ này. Các cuộc trò chuyện từng dùng mô hình của nó vẫn còn, và sẽ yêu cầu chọn mô hình khác."
+    "removeDescription": "Khóa của nó bị xóa khỏi máy chủ này. Các cuộc trò chuyện từng dùng mô hình của nó vẫn còn, và sẽ yêu cầu chọn mô hình khác.",
+    "test": "Kiểm tra",
+    "testAria": "Kiểm tra {{name}}",
+    "testOk": "{{name}} đã phản hồi. Số mô hình tìm thấy: {{count}}"
   },
   "toggle": {
     "on": "Đã bật {{name}}",

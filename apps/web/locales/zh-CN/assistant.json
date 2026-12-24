@@ -8,5 +8,27 @@
     "addProvider": "请先在“设置 → AI”中添加提供商。",
     "noTools": "不支持工具",
     "use": "使用“{{model}}”"
+  },
+  "chats": "对话",
+  "newChat": "新对话",
+  "empty": "询问有关此应用的问题，或让助手在其中执行操作。",
+  "message": "消息",
+  "send": "发送",
+  "stop": "停止",
+  "replying": "正在撰写回复…",
+  "delete": "删除",
+  "deleteChat": "删除“{{title}}”",
+  "deleteDescription": "对话及其消息将被删除，且无法撤销。",
+  "loadFailed": "无法加载",
+  "sendFailed": "无法发送",
+  "tool": {
+    "approve": "批准",
+    "deny": "拒绝",
+    "waiting": "需要批准",
+    "running": "运行中",
+    "done": "完成",
+    "denied": "已拒绝",
+    "arguments": "参数",
+    "result": "结果"
   }
 }

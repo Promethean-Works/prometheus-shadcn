@@ -3,6 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 
+import { useAuth } from "@/components/auth-provider"
 import { Logo } from "@/components/logo"
 import { APP } from "@/lib/app"
 import { navMain, navSecondary } from "@/components/nav"
@@ -20,6 +21,7 @@ import {
 } from "@workspace/ui/components/sidebar"
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { user } = useAuth()
   return (
     <Sidebar collapsible="offcanvas" {...props}>
       <SidebarHeader>
@@ -38,7 +40,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={navMain} />
+        <NavMain
+          items={navMain.filter((item) => !item.adminOnly || user.is_admin)}
+        />
         <NavSecondary items={navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>

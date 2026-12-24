@@ -208,6 +208,21 @@ function ProvidersCard({ onChanged }: { onChanged: () => void }) {
     onChanged()
   }
 
+  async function test(p: Provider) {
+    const { data, error } = await api.POST(
+      "/api/ai/providers/{provider_id}/test",
+      { params: { path: { provider_id: p.id } } }
+    )
+    toast.add(
+      data
+        ? {
+            type: "success",
+            title: t("providers.testOk", { name: p.name, count: data.models }),
+          }
+        : { type: "error", title: errorMessage(error) }
+    )
+  }
+
   async function saved() {
     setEditing(null)
     await load()
@@ -265,6 +280,14 @@ function ProvidersCard({ onChanged }: { onChanged: () => void }) {
                   </ItemDescription>
                 </ItemContent>
                 <ItemActions>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    aria-label={t("providers.testAria", { name: p.name })}
+                    onClick={() => void test(p)}
+                  >
+                    {t("providers.test")}
+                  </Button>
                   <Button
                     variant="ghost"
                     size="icon-sm"

@@ -23,7 +23,10 @@
     "removeAria": "{{name}} 삭제",
     "couldntRemove": "삭제할 수 없어요",
     "removeTitle": "{{name}}을(를) 삭제할까요?",
-    "removeDescription": "이 서버에서 키가 삭제돼요. 해당 모델을 쓴 대화는 남아 있고 다른 모델을 요청해요."
+    "removeDescription": "이 서버에서 키가 삭제돼요. 해당 모델을 쓴 대화는 남아 있고 다른 모델을 요청해요.",
+    "test": "테스트",
+    "testAria": "{{name}} 테스트",
+    "testOk": "{{name}}이(가) 응답해요. 찾은 모델: {{count}}"
   },
   "toggle": {
     "on": "{{name}}을(를) 켰어요",

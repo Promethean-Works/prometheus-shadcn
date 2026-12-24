@@ -23,7 +23,10 @@
     "removeAria": "{{name}} verwijderen",
     "couldntRemove": "Verwijderen mislukt",
     "removeTitle": "{{name}} verwijderen?",
-    "removeDescription": "De sleutel wordt van deze server verwijderd. Chats die zijn modellen gebruikten blijven bestaan en vragen om een ander model."
+    "removeDescription": "De sleutel wordt van deze server verwijderd. Chats die zijn modellen gebruikten blijven bestaan en vragen om een ander model.",
+    "test": "Testen",
+    "testAria": "{{name}} testen",
+    "testOk": "{{name}} antwoordt. Gevonden modellen: {{count}}"
   },
   "toggle": {
     "on": "{{name}} ingeschakeld",

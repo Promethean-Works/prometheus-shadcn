@@ -11,23 +11,27 @@ import {
 } from "@workspace/ui/components/card"
 import { Switch } from "@workspace/ui/components/switch"
 import { toast } from "@workspace/ui/components/toast"
-import { useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
 export default function SystemSettingsPage() {
   const { t } = useTranslation("settings")
   const [settings, setSettings] = useState<SystemSettings | null>(null)
   const [saving, setSaving] = useState(false)
 
-  async function load() {
+  const load = useCallback(async () => {
     const { data, error } = await api.GET<SystemSettings>("/api/settings/system")
     if (data) setSettings(data)
-    else toast.add({ title: errorMessage(error, t("system.saveFailed")), type: "error" })
-  }
+    else toast.add({ title: errorMessage(error), type: "error" })
+  }, [])
+
+  useEffect(() => {
+    void load()
+  }, [load])
 
   async function update(next: Partial<SystemSettings>, title: string) {
     if (!settings) return
     setSaving(true)
-    const { data, error } = await api.POST<SystemSettings>("/api/settings/system", {
+    const { data, error } = await api.PUT<SystemSettings>("/api/settings/system", {
       body: { ...settings, ...next },
     })
     setSaving(false)
@@ -52,8 +56,9 @@ export default function SystemSettingsPage() {
           ) : (
             <>
               <div className="space-y-2">
-                <label className="text-sm font-medium">{t("system.terminal.label")}</label>
+                <label htmlFor="terminal-enabled" className="text-sm font-medium">{t("system.terminal.label")}</label>
                 <Switch
+                  id="terminal-enabled"
                   checked={settings.terminal_enabled}
                   onCheckedChange={(v) =>
                     update({ terminal_enabled: v }, "Terminal updated")

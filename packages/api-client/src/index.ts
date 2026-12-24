@@ -250,7 +250,7 @@ async function request<T = unknown>(
     response = await fetch(resolved, {
       method,
       headers,
-      body: body ? JSON.stringify(body) : undefined,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
     })
   } catch (error) {
     return { data: null, error }
@@ -270,8 +270,9 @@ async function request<T = unknown>(
     }
   }
 
+  // The body of a failed request is its error (FastAPI's `detail`), never its data.
   if (!response.ok) {
-    return { data, error: response.statusText }
+    return { data: null, error: data ?? (response.statusText || `HTTP ${response.status}`) }
   }
 
   return { data, error: null }

@@ -1,9 +1,10 @@
+import type { ParseKeys } from "i18next"
 import type { LucideIcon } from "lucide-react"
 import { LayoutDashboardIcon, Settings2Icon, CircleHelpIcon } from "lucide-react"
 
 export type NavItem = {
   /** Key in the `nav` locale namespace. */
-  titleKey: string
+  titleKey: ParseKeys<"nav">
   url: string
   icon: LucideIcon
   /** Hidden from users who aren't admins. Undefined means always shown. */
@@ -45,6 +46,6 @@ export function isAdminPath(pathname: string): boolean {
   return navMain.some((item) => item.adminOnly && matches(item, pathname))
 }
 
-export function titleKeyForPath(pathname: string): string | null {
+export function titleKeyForPath(pathname: string): ParseKeys<"nav"> | null {
   return best(pathname)?.titleKey ?? null
 }

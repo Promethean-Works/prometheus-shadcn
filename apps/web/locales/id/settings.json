@@ -37,7 +37,7 @@
   },
   "updates": {
     "title": "Pembaruan",
-    "description": "{{app}} memeriksa rilis baru sekali sehari (sakelar di atas). Memperbarui akan memulai ulang {{app}}.",
+    "description": "{{app}} memeriksa rilis baru sekali sehari (sakelar di atas).",
     "readFailed": "Tidak dapat membaca status pembaruan.",
     "installed": "Terpasang",
     "latest": "Terbaru",

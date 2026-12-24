@@ -57,3 +57,18 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run pytest -q
+
+  image:
+    name: Container image (build, start)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t app .
+      - name: It starts and serves the API and the UI
+        run: |
+          docker run -d --name app -p 8420:8420 app
+          curl -fsS --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:8420/api/auth/status ||
+            { docker logs app; exit 1; }
+          curl -fsS http://127.0.0.1:8420/ | grep -qi '<html'

@@ -2072,7 +2072,7 @@
           "settings"
         ],
         "summary": "Set Update Notice",
-        "description": "Turn the update notice on or off (admins only).",
+        "description": "Turn the daily update check on or off (admins only).",
         "operationId": "setUpdateNotice",
         "requestBody": {
           "content": {
@@ -2123,74 +2123,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/UpdateStatus"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/settings/update/self/status": {
-      "get": {
-        "tags": [
-          "settings"
-        ],
-        "summary": "Get Self Update Status",
-        "description": "Return the current self-update status (admins can read it).",
-        "operationId": "getSelfUpdateStatus",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SelfUpdateStatus"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/settings/update/self": {
-      "post": {
-        "tags": [
-          "settings"
-        ],
-        "summary": "Self Update",
-        "description": "Download and install the latest release (admins only).\n\nReturns immediately; the install runs in the background.  Poll\n/api/settings/update/self/status for progress.  After a successful install\nThe server restarts itself to run the new version.",
-        "operationId": "selfUpdate",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SelfUpdateResult"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/settings/update/restart": {
-      "post": {
-        "tags": [
-          "settings"
-        ],
-        "summary": "Restart App",
-        "description": "Restart the server process (admins only).\n\nRe-execs the server so newly installed code takes effect.  The response may\nnot arrive before the process is replaced, so callers should treat a\nconnection drop as success.",
-        "operationId": "restartApp",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Restartapp"
                 }
               }
             }
@@ -3632,87 +3564,6 @@
         ],
         "title": "ProviderUpdate"
       },
-      "SelfUpdateResult": {
-        "properties": {
-          "started": {
-            "type": "boolean",
-            "title": "Started"
-          },
-          "version": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Version"
-          },
-          "error": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Error"
-          }
-        },
-        "type": "object",
-        "required": [
-          "started"
-        ],
-        "title": "SelfUpdateResult"
-      },
-      "SelfUpdateStatus": {
-        "properties": {
-          "status": {
-            "type": "string",
-            "title": "Status"
-          },
-          "version": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Version"
-          },
-          "error": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Error"
-          },
-          "detail": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Detail"
-          }
-        },
-        "type": "object",
-        "required": [
-          "status"
-        ],
-        "title": "SelfUpdateStatus"
-      },
       "SetupRequest": {
         "properties": {
           "username": {
@@ -3966,6 +3817,11 @@
               }
             ],
             "title": "Last Checked"
+          },
+          "update_available": {
+            "type": "boolean",
+            "title": "Update Available",
+            "default": false
           }
         },
         "type": "object",
@@ -3980,7 +3836,7 @@
           "enabled": {
             "type": "boolean",
             "title": "Enabled",
-            "description": "Turn the daily update notice on or off."
+            "description": "Turn the daily update check on or off."
           }
         },
         "type": "object",

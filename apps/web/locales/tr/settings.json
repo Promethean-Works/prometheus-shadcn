@@ -37,7 +37,7 @@
   },
   "updates": {
     "title": "Güncellemeler",
-    "description": "{{app}} günde bir kez yeni sürüm olup olmadığını denetler (yukarıdaki anahtar). Güncelleme {{app}} uygulamasını yeniden başlatır.",
+    "description": "{{app}} günde bir kez yeni sürüm olup olmadığını denetler (yukarıdaki anahtar).",
     "readFailed": "Güncelleme durumu okunamadı.",
     "installed": "Kurulu",
     "latest": "En son",

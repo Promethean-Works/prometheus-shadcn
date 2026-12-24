@@ -38,7 +38,7 @@
   },
   "updates": {
     "title": "Actualizări",
-    "description": "{{app}} caută o versiune nouă o dată pe zi (comutatorul de mai sus). Actualizarea repornește {{app}}.",
+    "description": "{{app}} caută o versiune nouă o dată pe zi (comutatorul de mai sus).",
     "readFailed": "Nu s-a putut citi starea actualizării.",
     "installed": "Instalată",
     "latest": "Cea mai recentă",

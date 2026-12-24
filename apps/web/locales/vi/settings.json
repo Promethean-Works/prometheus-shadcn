@@ -37,7 +37,7 @@
   },
   "updates": {
     "title": "Cập nhật",
-    "description": "{{app}} kiểm tra bản phát hành mới mỗi ngày một lần (công tắc ở trên). Cập nhật sẽ khởi động lại {{app}}.",
+    "description": "{{app}} kiểm tra bản phát hành mới mỗi ngày một lần (công tắc ở trên).",
     "readFailed": "Không thể đọc trạng thái cập nhật.",
     "installed": "Đã cài đặt",
     "latest": "Mới nhất",

@@ -46,6 +46,25 @@ folder, database, cookie and environment variables; `{{app}}` in a translation b
 name. The Python package stays `prometheus`, so template changes are easy to bring over.
 Then replace the logo in `apps/web/components/logo.tsx` and `apps/web/app/icon.svg`.
 
+## Run in a container
+
+```sh
+docker compose up -d --build
+```
+
+Open http://localhost:8420 and create the first account. The database and `secret.key` live in
+the `data` volume. The port is published on this machine only; to serve other machines, put a
+TLS proxy in front and set `FORWARDED_ALLOW_IPS` to its address, so cookies are marked secure.
+The `sandbox` feature needs a container engine, which the image doesn't have.
+
+## Release and update
+
+Push a tag such as `v0.2.0`: the release workflow publishes the image to `ghcr.io/<repo>` and
+creates the GitHub release. Installs then update with
+`docker compose pull && docker compose up -d`; with the `updates` feature on, the app says when
+a release is out and shows that command. A private repo's releases aren't visible to that check,
+and its image needs `docker login ghcr.io`.
+
 ## Features
 
 `apps/server/src/prometheus/app.json` lists the optional features that are on. A feature is a
@@ -54,7 +73,7 @@ module in `apps/server/src/prometheus/features` (its routes and assistant tools)
 anything must set `requires_approval=True`.
 
 The optional features are `assistant` (chat with your own model provider, admins only),
-`updates` (self-update), `mcp_server` (lets other AI tools use the app), `automation`
+`updates` (new-release notices), `mcp_server` (lets other AI tools use the app), `automation`
 (schedules and webhooks), `onboarding` (a first-run guide), `shell`, `coding` (file tools in a
 workspace folder) and `sandbox` (commands in a Docker or Podman container). The last three
 let the assistant act on the server and are off unless named.

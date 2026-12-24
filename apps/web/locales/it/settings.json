@@ -38,7 +38,7 @@
   },
   "updates": {
     "title": "Aggiornamenti",
-    "description": "{{app}} controlla una volta al giorno se c'è una nuova versione (l'interruttore sopra). L'aggiornamento riavvia {{app}}.",
+    "description": "{{app}} controlla una volta al giorno se c'è una nuova versione (l'interruttore sopra).",
     "readFailed": "Impossibile leggere lo stato degli aggiornamenti.",
     "installed": "Installata",
     "latest": "Ultima",

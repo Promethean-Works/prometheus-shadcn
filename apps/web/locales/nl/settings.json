@@ -37,7 +37,7 @@
   },
   "updates": {
     "title": "Updates",
-    "description": "{{app}} controleert eenmaal per dag op een nieuwe versie (de schakelaar hierboven). Bij het bijwerken wordt {{app}} opnieuw gestart.",
+    "description": "{{app}} controleert eenmaal per dag op een nieuwe versie (de schakelaar hierboven).",
     "readFailed": "De updatestatus kon niet worden gelezen.",
     "installed": "Geïnstalleerd",
     "latest": "Nieuwste",

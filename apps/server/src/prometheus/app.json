@@ -5,6 +5,7 @@
   "repo": "Promethean-Works/prometheus-shadcn",
   "features": [
     "assistant",
-    "updates"
+    "updates",
+    "mcp_server"
   ]
 }

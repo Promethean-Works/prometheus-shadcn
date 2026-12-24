@@ -120,7 +120,8 @@
     "label": "설정",
     "users": "사용자",
     "updates": "업데이트",
-    "audit": "감사 로그"
+    "audit": "감사 로그",
+    "mcp": "MCP"
   },
   "audit": {
     "title": "감사 로그",
@@ -131,5 +132,20 @@
     "who": "사용자",
     "action": "작업",
     "target": "대상"
+  },
+  "mcp": {
+    "title": "MCP 액세스",
+    "description": "다른 AI 도구가 액세스 토큰으로 MCP를 통해 이 앱을 쓸 수 있어요. 주소:",
+    "name": "토큰 이름",
+    "allowChanges": "변경 허용",
+    "allowChangesHelp": "무언가를 바꾸는 도구도 묻지 않고 실행돼요.",
+    "create": "토큰 만들기",
+    "copyNow": "지금 토큰을 복사하세요. 다시 보여 주지 않아요.",
+    "canChange": "변경 가능",
+    "readOnly": "읽기 전용",
+    "neverUsed": "사용한 적 없음",
+    "lastUsed": "마지막 사용 {{when}}",
+    "remove": "토큰 {{name}} 삭제",
+    "adminOnly": "관리자만 액세스 토큰을 관리할 수 있어요."
   }
 }

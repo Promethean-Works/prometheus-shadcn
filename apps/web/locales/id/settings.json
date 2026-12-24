@@ -120,7 +120,8 @@
     "label": "Pengaturan",
     "users": "Pengguna",
     "updates": "Pembaruan",
-    "audit": "Log audit"
+    "audit": "Log audit",
+    "mcp": "MCP"
   },
   "audit": {
     "title": "Log audit",
@@ -131,5 +132,20 @@
     "who": "Siapa",
     "action": "Tindakan",
     "target": "Sasaran"
+  },
+  "mcp": {
+    "title": "Akses MCP",
+    "description": "Alat AI lain dapat memakai aplikasi ini lewat MCP dengan token akses, di",
+    "name": "Nama token",
+    "allowChanges": "Izinkan perubahan",
+    "allowChangesHelp": "Alat yang mengubah sesuatu berjalan tanpa bertanya dulu.",
+    "create": "Buat token",
+    "copyNow": "Salin token ini sekarang. Tidak akan ditampilkan lagi.",
+    "canChange": "Bisa mengubah",
+    "readOnly": "Hanya baca",
+    "neverUsed": "Belum pernah dipakai",
+    "lastUsed": "Terakhir dipakai {{when}}",
+    "remove": "Hapus token {{name}}",
+    "adminOnly": "Hanya admin yang dapat mengelola token akses."
   }
 }

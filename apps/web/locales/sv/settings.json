@@ -120,7 +120,8 @@
     "label": "Inställningar",
     "users": "Användare",
     "updates": "Uppdateringar",
-    "audit": "Granskning"
+    "audit": "Granskning",
+    "mcp": "MCP"
   },
   "audit": {
     "title": "Granskningslogg",
@@ -131,5 +132,20 @@
     "who": "Vem",
     "action": "Åtgärd",
     "target": "Mål"
+  },
+  "mcp": {
+    "title": "MCP-åtkomst",
+    "description": "Andra AI-verktyg kan använda den här appen via MCP med en åtkomsttoken, på",
+    "name": "Tokenens namn",
+    "allowChanges": "Tillåt ändringar",
+    "allowChangesHelp": "Verktyg som ändrar något körs utan att fråga först.",
+    "create": "Skapa token",
+    "copyNow": "Kopiera tokenen nu. Den visas inte igen.",
+    "canChange": "Kan ändra",
+    "readOnly": "Endast läsning",
+    "neverUsed": "Aldrig använd",
+    "lastUsed": "Senast använd {{when}}",
+    "remove": "Ta bort token {{name}}",
+    "adminOnly": "Endast administratörer kan hantera åtkomsttoken."
   }
 }

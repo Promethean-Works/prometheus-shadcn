@@ -120,7 +120,8 @@
     "label": "Instellingen",
     "users": "Gebruikers",
     "updates": "Updates",
-    "audit": "Auditlog"
+    "audit": "Auditlog",
+    "mcp": "MCP"
   },
   "audit": {
     "title": "Auditlog",
@@ -131,5 +132,20 @@
     "who": "Wie",
     "action": "Actie",
     "target": "Doel"
+  },
+  "mcp": {
+    "title": "MCP-toegang",
+    "description": "Andere AI-tools kunnen deze app via MCP gebruiken met een toegangstoken, op",
+    "name": "Naam van het token",
+    "allowChanges": "Wijzigingen toestaan",
+    "allowChangesHelp": "Tools die iets wijzigen draaien zonder het eerst te vragen.",
+    "create": "Token maken",
+    "copyNow": "Kopieer dit token nu. Het wordt niet opnieuw getoond.",
+    "canChange": "Mag wijzigen",
+    "readOnly": "Alleen lezen",
+    "neverUsed": "Nooit gebruikt",
+    "lastUsed": "Laatst gebruikt {{when}}",
+    "remove": "Token {{name}} verwijderen",
+    "adminOnly": "Alleen beheerders kunnen toegangstokens beheren."
   }
 }

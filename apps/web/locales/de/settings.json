@@ -120,7 +120,8 @@
     "label": "Einstellungen",
     "users": "Benutzer",
     "updates": "Updates",
-    "audit": "Protokoll"
+    "audit": "Protokoll",
+    "mcp": "MCP"
   },
   "audit": {
     "title": "Audit-Protokoll",
@@ -131,5 +132,20 @@
     "who": "Wer",
     "action": "Aktion",
     "target": "Ziel"
+  },
+  "mcp": {
+    "title": "MCP-Zugriff",
+    "description": "Andere KI-Werkzeuge können diese App mit einem Zugriffstoken über MCP nutzen, unter",
+    "name": "Name des Tokens",
+    "allowChanges": "Änderungen erlauben",
+    "allowChangesHelp": "Werkzeuge, die etwas ändern, laufen ohne Rückfrage.",
+    "create": "Token erstellen",
+    "copyNow": "Kopiere das Token jetzt. Es wird nicht erneut angezeigt.",
+    "canChange": "Darf ändern",
+    "readOnly": "Nur lesen",
+    "neverUsed": "Nie benutzt",
+    "lastUsed": "Zuletzt benutzt {{when}}",
+    "remove": "Token {{name}} löschen",
+    "adminOnly": "Nur Admins können Zugriffstokens verwalten."
   }
 }

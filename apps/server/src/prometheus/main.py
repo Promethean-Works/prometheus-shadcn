@@ -11,6 +11,7 @@ from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlmodel import Session
+from starlette.routing import Route
 
 from prometheus import __version__, features
 from prometheus.ai_secrets import encrypt_plaintext_secrets
@@ -35,7 +36,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.login_throttle = LoginThrottle()
     app.state.jobs = JobManager()
     app.state.turns = Turns()
-    yield
+    async with contextlib.AsyncExitStack() as stack:
+        for feature in app.state.features:
+            if feature.lifespan:
+                await stack.enter_async_context(feature.lifespan(app))
+        yield
     await app.state.turns.shutdown()
     await app.state.jobs.shutdown()
 
@@ -75,7 +80,12 @@ def create_app(
     app.include_router(jobs.router, prefix="/api", dependencies=[require_user])
     loaded = features.load(APP.features if enabled is None else enabled)
     app.state.tools = [*CORE_TOOLS, *(tool for feature in loaded for tool in feature.tools)]
+    app.state.features = loaded
     for feature in loaded:
+        for router in feature.public_routers:
+            app.include_router(router, prefix="/api")
+        for path, endpoint in feature.endpoints:
+            app.router.routes.append(Route(path, endpoint=endpoint))
         for router in feature.routers:
             app.include_router(router, prefix="/api", dependencies=[require_user])
 

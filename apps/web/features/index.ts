@@ -2,10 +2,11 @@
 import { APP } from "@/lib/app"
 
 import { assistant } from "./assistant"
+import { mcpServer } from "./mcp-server"
 import type { Feature } from "./types"
 import { updates } from "./updates"
 
-const ALL: Feature[] = [assistant, updates]
+const ALL: Feature[] = [assistant, updates, mcpServer]
 
 export const FEATURES = ALL.filter((f) => APP.features.includes(f.id))
 

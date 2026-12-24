@@ -124,7 +124,8 @@
     "label": "Ustawienia",
     "users": "Użytkownicy",
     "updates": "Aktualizacje",
-    "audit": "Dziennik"
+    "audit": "Dziennik",
+    "mcp": "MCP"
   },
   "audit": {
     "title": "Dziennik audytu",
@@ -135,5 +136,20 @@
     "who": "Kto",
     "action": "Działanie",
     "target": "Cel"
+  },
+  "mcp": {
+    "title": "Dostęp MCP",
+    "description": "Inne narzędzia AI mogą korzystać z tej aplikacji przez MCP z tokenem dostępu, pod adresem",
+    "name": "Nazwa tokenu",
+    "allowChanges": "Zezwól na zmiany",
+    "allowChangesHelp": "Narzędzia, które coś zmieniają, działają bez pytania.",
+    "create": "Utwórz token",
+    "copyNow": "Skopiuj token teraz. Nie zostanie pokazany ponownie.",
+    "canChange": "Może wprowadzać zmiany",
+    "readOnly": "Tylko odczyt",
+    "neverUsed": "Nigdy nie użyto",
+    "lastUsed": "Ostatnio użyto {{when}}",
+    "remove": "Usuń token {{name}}",
+    "adminOnly": "Tokenami dostępu zarządzają tylko administratorzy."
   }
 }

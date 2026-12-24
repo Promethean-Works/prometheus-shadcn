@@ -58,6 +58,12 @@ the `data` volume. The port is published on this machine only; to serve other ma
 TLS proxy in front and set `FORWARDED_ALLOW_IPS` to its address, so cookies are marked secure.
 The `sandbox` feature needs a container engine, which the image doesn't have.
 
+If nobody can sign in, set a new password from the machine that runs the container:
+
+```sh
+docker compose exec app python -m prometheus reset-password <username> --data-dir /data
+```
+
 ## Release and update
 
 Push a tag such as `v0.2.0`: the release workflow publishes the image for amd64 and arm64 to `ghcr.io/<repo>` and

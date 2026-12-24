@@ -144,6 +144,12 @@ pnpm dev   # in another terminal, at the repo root: http://localhost:3000
 docker compose up -d --build   # http://localhost:8420
 \`\`\`
 
+Forgotten password, when nobody can sign in:
+
+\`\`\`sh
+docker compose exec app python -m prometheus reset-password <username> --data-dir /data
+\`\`\`
+
 Push a tag such as \`v0.1.0\` to publish the image to \`ghcr.io/${repo.toLowerCase()}\` and create
 the release. After that, \`docker compose pull && docker compose up -d\` updates an install.
 

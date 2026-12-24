@@ -15,6 +15,7 @@ const identity = "apps/server/src/prometheus/app.json"
 // The template's own website, and what only makes sense for the template.
 const skip = [
   "site/",
+  "docs/plans/",
   "scripts/create-app.mjs",
   ".github/workflows/template.yml",
   "README.md",
@@ -158,6 +159,8 @@ the release. After that, \`docker compose pull && docker compose up -d\` updates
 - Name, slug, repo and features: \`${identity}\`
 - Logo: \`apps/web/components/logo.tsx\` and \`apps/web/app/icon.svg\`
 - Dashboard: \`apps/web/app/(app)/page.tsx\` (features add their cards under \`dashboard\`)
+- Database tables: \`apps/server/src/prometheus/db/app_models.py\`, with migrations in
+  \`db/app_migrations\` (see its README)
 - A new feature: a module in \`apps/server/src/prometheus/features\` and one in \`apps/web/features\`
 `
 )

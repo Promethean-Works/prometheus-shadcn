@@ -5,7 +5,9 @@ isn't used."""
 from alembic import context
 from sqlmodel import SQLModel
 
-import prometheus.db.models  # noqa: F401  (registers tables on SQLModel.metadata)
+# Both register tables on SQLModel.metadata.
+import prometheus.db.app_models
+import prometheus.db.models  # noqa: F401
 
 context.configure(
     connection=context.config.attributes["connection"],

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import logging
+import os
 import sys
 from collections.abc import Iterator
 from pathlib import Path
@@ -18,11 +19,16 @@ from prometheus.config import Settings
 log = logging.getLogger(__name__)
 
 MIGRATIONS = Path(__file__).parent / "migrations"
+# An app's own migrations: a second Alembic branch, so they never collide with the template's.
+APP_MIGRATIONS = Path(__file__).parent / "app_migrations"
 
 
 def alembic_config(url: str) -> Config:
     cfg = Config()
     cfg.set_main_option("script_location", str(MIGRATIONS))
+    cfg.set_main_option("path_separator", "os")
+    locations = os.pathsep.join(map(str, (MIGRATIONS / "versions", APP_MIGRATIONS)))
+    cfg.set_main_option("version_locations", locations.replace("%", "%%"))
     cfg.set_main_option("sqlalchemy.url", url)
     return cfg
 
@@ -73,7 +79,7 @@ class Database:
         with self.engine.begin() as conn:
             cfg = alembic_config(self.url)
             cfg.attributes["connection"] = conn
-            command.upgrade(cfg, "head")
+            command.upgrade(cfg, "heads")
         log.info("database ready at %s", self.url)
 
     def session(self) -> Iterator[Session]:

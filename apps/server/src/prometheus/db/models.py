@@ -1,5 +1,5 @@
-"""Database tables. Every change here needs an Alembic migration in db/migrations/versions;
-tests/test_db.py fails if the models and migrations drift apart."""
+"""The template's database tables; an app's own go in app_models.py. Every change here needs an
+Alembic migration in db/migrations/versions; tests/test_db.py fails if they drift apart."""
 
 from __future__ import annotations
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>prometheus-shadcn · Base Next.js + shadcn/ui admin template</title>
-<meta name="description" content="prometheus-shadcn is a reusable Next.js 16 + shadcn/ui admin template: runtime theming, self-hosted fonts, i18n and a dashboard shell. Copy it and build your own admin app.">
+<meta name="description" content="prometheus-shadcn is a reusable Next.js 16 + shadcn/ui admin template: runtime theming, self-hosted fonts, i18n and a dashboard shell. Generate your own admin app.">
 <meta property="og:title" content="prometheus-shadcn · Base Next.js + shadcn/ui admin template">
 <meta property="og:description" content="A reusable admin template for Promethean Works projects. Next.js 16, React 19, shadcn/ui on Base UI, Tailwind v4, runtime theming and self-hosted fonts.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -25,7 +25,7 @@
 <main id="top">
 <div class="hero"><div class="wrap">
   <h1>A reusable admin template<br><em>for Next.js and shadcn/ui.</em></h1>
-  <p class="lead">prometheus-shadcn is the base for every Promethean Works admin app. Copy it, add your pages, and ship. Runtime theming (base color, theme, fonts, radius), self-hosted fonts, i18n and a dashboard shell included.</p>
+  <p class="lead">prometheus-shadcn is the base for every Promethean Works admin app. Generate an app, add your pages, and ship. Runtime theming (base color, theme, fonts, radius), self-hosted fonts, i18n and a dashboard shell included.</p>
   <div class="cta">
     <a class="btn" href="#install">Install the template</a>
     <a class="btn ghost" href="https://github.com/Promethean-Works/prometheus-shadcn#readme">Read the README</a>
@@ -54,7 +54,7 @@
   <div class="tabs">
     <div>
       <h3>Create a new app</h3>
-      <div class="cmd"><code>cp -r prometheus-shadcn my-app && cd my-app && pnpm install</code></div>
+      <div class="cmd"><code>pnpm create-app ../my-app --name "My App" --slug my-app --repo me/my-app</code></div>
     </div>
     <div>
       <h3>Run it</h3>

@@ -35,13 +35,19 @@ scripts/           theme generation (gen-theme-css.mjs)
 
 ## Creating a new app from this template
 
-Copy this directory, then:
+```sh
+pnpm create-app ../notes --name "Notes" --slug notes --repo acme/notes
+```
 
-1. `pnpm install`
-2. `pnpm dev`
-3. Set the app's name, slug, description and GitHub repo in
-   `apps/server/src/prometheus/app.json`. The slug names the data folder, database, cookie
-   and environment variables; `{{app}}` in a translation becomes the name.
-4. Replace the logo in `apps/web/components/logo.tsx` and `apps/web/app/icon.svg`.
-5. Customize `apps/web/components/nav.ts`, `app/(app)/layout.tsx`, and the locales.
-6. Add shadcn components as needed: `pnpm dlx shadcn@latest add <name> -c apps/web`
+Optional: `--description "..."`, and `--features assistant,updates` to choose the optional
+features (all by default, `--features ""` for none). The slug names the server command, data
+folder, database, cookie and environment variables; `{{app}}` in a translation becomes the
+name. The Python package stays `prometheus`, so template changes are easy to bring over.
+Then replace the logo in `apps/web/components/logo.tsx` and `apps/web/app/icon.svg`.
+
+## Features
+
+`apps/server/src/prometheus/app.json` lists the optional features that are on. A feature is a
+module in `apps/server/src/prometheus/features` (its routes and assistant tools) plus one in
+`apps/web/features` (its navigation and settings pages). An assistant tool that changes
+anything must set `requires_approval=True`.

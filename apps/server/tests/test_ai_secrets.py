@@ -4,6 +4,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from prometheus.config import Settings
+from prometheus.identity import APP
 from prometheus.main import create_app
 
 KEY = "sk-test-not-a-real-key"
@@ -11,7 +12,7 @@ BASE = "https://example.test/v1"
 
 
 def stored(tmp_path: Path, table: str) -> str | None:
-    with sqlite3.connect(tmp_path / "data" / "prometheus.db") as db:
+    with sqlite3.connect(tmp_path / "data" / f"{APP.slug}.db") as db:
         return db.execute(f"select secrets from {table}").fetchone()[0]
 
 
@@ -71,7 +72,7 @@ def test_integration_token_is_encrypted_and_kept(admin: TestClient, tmp_path: Pa
 
 def test_plaintext_secrets_are_encrypted_on_start(admin: TestClient, tmp_path: Path) -> None:
     add_provider(admin)
-    with sqlite3.connect(tmp_path / "data" / "prometheus.db") as db:
+    with sqlite3.connect(tmp_path / "data" / f"{APP.slug}.db") as db:
         db.execute("update ai_providers set secrets = ?", (KEY,))
     create_app(Settings(data_dir=tmp_path / "data"))
     sealed = stored(tmp_path, "ai_providers")

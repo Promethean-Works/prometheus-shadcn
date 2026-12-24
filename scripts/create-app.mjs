@@ -101,7 +101,11 @@ editJson("package.json", (pkg) => {
   delete pkg.scripts["create-app"]
   pkg.scripts["gen:api"] = commands(pkg.scripts["gen:api"])
 })
-editJson("packages/api-client/openapi.json", (spec) => (spec.info.title = name.trim()))
+// Edited as text: rewriting the JSON would turn numbers like 10000.0 into 10000, and the
+// generated client would look out of date.
+edit("packages/api-client/openapi.json", (text) =>
+  text.replace(/("info": \{\s*"title": )"[^"]*"/, (_, start) => start + JSON.stringify(name.trim()))
+)
 edit("apps/server/pyproject.toml", (text) =>
   text
     .replace('name = "prometheus-server"', `name = "${slug}-server"`)

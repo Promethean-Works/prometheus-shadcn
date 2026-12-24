@@ -42,21 +42,16 @@
     "advisorModelSaved": "Zapisano model doradcy",
     "advisorOff": "Wyłącz",
     "advisorTurnedOff": "Wyłączono doradcę",
-    "advisorHelp": "Opcjonalnie. Mocniejszy model, o którego drugą opinię asystent może poprosić, raz na krok. Jego dostawca widzi pytanie napisane przez asystenta, nie cały czat, a koszt wlicza się do limitu wydatków.",
-    "refine": "Sprawdzaj odpowiedzi",
-    "refineHelp": "Przed zakończeniem asystent przegląda swoją odpowiedź i pisze ją ponownie, poprawioną. Co najmniej jedno dodatkowe zapytanie do modelu na odpowiedź, więc wolniej i drożej; pierwsza wersja pozostaje zwinięta w odpowiedzi.",
-    "refineOn": "Odpowiedzi są sprawdzane",
-    "refineOff": "Odpowiedzi nie są już sprawdzane"
+    "advisorHelp": "Opcjonalnie. Mocniejszy model, który asystent może raz na odpowiedź poprosić o drugą opinię. Jego dostawca widzi pytanie napisane przez asystenta, a nie cały czat."
   },
   "tools": {
     "title": "Pamięć i wyszukiwanie",
     "description": "Co asystent może zachować między czatami i sprawdzać samodzielnie.",
     "memory": "Pamiętaj między czatami",
     "memoryName": "Pamięć",
-    "memoryHelp": "Zachowuje notatki, które czytają późniejsze czaty, np. jak skonfigurowany jest ten serwer. Każdy administrator ma własne. Wyłączenie zachowuje notatki; asystent po prostu przestaje z nich korzystać. Notatki wyglądające na ukryte instrukcje są odrzucane i zapisywane w dzienniku audytu.",
+    "memoryHelp": "Zachowuje notatki, które czytają późniejsze czaty, np. jak skonfigurowany jest ten serwer. Każdy administrator ma własne. Wyłączenie zachowuje notatki; asystent po prostu przestaje z nich korzystać.",
     "web": "Wyszukiwanie w sieci",
-    "webHelp": "Przeszukuje sieć przez <exa>Exa</exa> i czyta znalezione strony. Serwer potrzebuje zmiennej środowiskowej <code>EXA_API_KEY</code>, aby wyszukiwanie działało.",
-    "skills": "Umiejętności to instrukcje, które asystent wczytuje, gdy zadanie ich wymaga. Dodaj jedną jako folder z plikiem <code>SKILL.md</code> w <code>assistant/skills</code> wewnątrz folderu danych {{app}}."
+    "webHelp": "Pozwala modelowi używać wyszukiwarki jego dostawcy. Działa z Anthropic i OpenAI."
   },
   "integrations": {
     "title": "Hostowane integracje",

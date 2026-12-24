@@ -42,21 +42,16 @@
     "advisorModelSaved": "Rådgivarmodellen sparades",
     "advisorOff": "Stäng av",
     "advisorTurnedOff": "Rådgivaren stängdes av",
-    "advisorHelp": "Valfritt. En starkare modell som assistenten kan be om en andra åsikt, en gång per steg. Dess leverantör ser frågan assistenten skriver, inte hela chatten, och kostnaden räknas mot kostnadsgränsen.",
-    "refine": "Dubbelkolla svar",
-    "refineHelp": "Innan assistenten är klar granskar den sitt svar och skriver det igen, rättat. Minst en modellförfrågan till per svar, så det går långsammare och kostar mer; det första utkastet ligger hopfällt i svaret.",
-    "refineOn": "Svar dubbelkollas",
-    "refineOff": "Svar dubbelkollas inte längre"
+    "advisorHelp": "Valfritt. En starkare modell som assistenten kan be om ett andra utlåtande, en gång per svar. Dess leverantör ser frågan som assistenten skriver, inte hela chatten."
   },
   "tools": {
     "title": "Minne och research",
     "description": "Det assistenten kan komma ihåg mellan chattar och slå upp på egen hand.",
     "memory": "Kom ihåg mellan chattar",
     "memoryName": "Minne",
-    "memoryHelp": "Sparar anteckningar som senare chattar läser, till exempel hur den här servern är konfigurerad. Varje administratör har sina egna. Om du stänger av det finns anteckningarna kvar; assistenten slutar bara använda dem. Anteckningar som ser ut som dolda instruktioner avvisas och skrivs till granskningsloggen.",
+    "memoryHelp": "Sparar anteckningar som senare chattar läser, till exempel hur den här servern är konfigurerad. Varje administratör har sina egna. Om du stänger av det finns anteckningarna kvar; assistenten slutar bara använda dem.",
     "web": "Webbsökning",
-    "webHelp": "Söker på webben med <exa>Exa</exa> och läser sidorna den hittar. Servern behöver en miljövariabel <code>EXA_API_KEY</code> innan någon sökning fungerar.",
-    "skills": "Färdigheter är instruktioner som assistenten läser in när en uppgift kräver dem. Lägg till en som en mapp med en <code>SKILL.md</code>-fil i <code>assistant/skills</code> i {{app}}s datamapp."
+    "webHelp": "Låter modellen använda leverantörens egen webbsökning. Fungerar med Anthropic och OpenAI."
   },
   "integrations": {
     "title": "Värdbaserade integrationer",

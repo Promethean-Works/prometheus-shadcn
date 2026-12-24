@@ -20,11 +20,6 @@ USER_OPERATIONS = {
     "getVersion",
     "getUpdateStatus",
     "getSelfUpdateStatus",
-    "listAiConversations",
-    "createAiConversation",
-    "getAiConversation",
-    "updateAiConversation",
-    "deleteAiConversation",
 }
 
 

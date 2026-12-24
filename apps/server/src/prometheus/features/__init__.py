@@ -13,12 +13,17 @@ from importlib import import_module
 from pkgutil import iter_modules
 
 from fastapi import APIRouter
+from pydantic_ai import Tool
+
+from prometheus.tooling import ToolContext
 
 
 @dataclass(frozen=True)
 class Feature:
     routers: tuple[APIRouter, ...] = ()
     """Mounted under /api, for signed-in users; a route may ask for more."""
+    tools: tuple[Tool[ToolContext], ...] = ()
+    """What the assistant can do with this feature (see prometheus.tooling)."""
 
 
 def available() -> list[str]:

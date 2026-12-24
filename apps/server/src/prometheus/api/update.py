@@ -10,7 +10,7 @@ import tempfile
 import threading
 from datetime import UTC, datetime
 
-import httpx
+import httpx2
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlmodel import select
@@ -161,7 +161,7 @@ def _perform_self_update(tag: str) -> None:
 
         # Download the release source archive to a temp file.
         with (
-            httpx.Client(timeout=120.0, follow_redirects=True) as client,
+            httpx2.Client(timeout=120.0, follow_redirects=True) as client,
             client.stream("GET", source_url) as response,
         ):
             response.raise_for_status()
@@ -214,22 +214,29 @@ def _perform_self_update(tag: str) -> None:
         log.exception("self-update to %s failed", tag)
 
 
-@router.get("/update", operation_id="getUpdateStatus")
-def get_update_status(user: Authed, db: DbSession) -> UpdateStatus:
-    """Return the cached update status for the host."""
-    enabled = _get_setting(db, ENABLED_KEY) == "true"
+def current_status(db: DbSession) -> UpdateStatus:
     return UpdateStatus(
-        enabled=enabled,
+        enabled=_get_setting(db, ENABLED_KEY) == "true",
         installed=__version__,
         latest=_get_setting(db, LATEST_KEY),
         last_checked=_get_setting(db, LAST_CHECKED_KEY),
     )
 
 
+def save_enabled(db: DbSession, enabled: bool) -> None:
+    _set_setting(db, ENABLED_KEY, "true" if enabled else "false")
+
+
+@router.get("/update", operation_id="getUpdateStatus")
+def get_update_status(user: Authed, db: DbSession) -> UpdateStatus:
+    """Return the cached update status for the host."""
+    return current_status(db)
+
+
 @router.put("/update", operation_id="setUpdateNotice", dependencies=[require_admin])
 def set_update_notice(body: UpdateToggle, me: AdminUser, db: DbSession) -> UpdateToggle:
     """Turn the update notice on or off (admins only)."""
-    _set_setting(db, ENABLED_KEY, "true" if body.enabled else "false")
+    save_enabled(db, body.enabled)
     audit.record(db, me.user.username, "settings.update_notice")
     return body
 
@@ -237,10 +244,8 @@ def set_update_notice(body: UpdateToggle, me: AdminUser, db: DbSession) -> Updat
 @router.post("/update/check", operation_id="checkForUpdate", dependencies=[require_admin])
 def check_for_update(db: DbSession) -> UpdateStatus:
     """Ask GitHub for the latest release and cache it (admins only)."""
-    import httpx
-
     try:
-        with httpx.Client(timeout=10.0) as client:
+        with httpx2.Client(timeout=10.0) as client:
             response = client.get(
                 GITHUB_API, headers={"Accept": "application/vnd.github+json"}
             )
@@ -314,7 +319,7 @@ def self_update(me: AdminUser, db: DbSession) -> SelfUpdateResult:
     installed = __version__
     if not latest or latest == installed:
         try:
-            with httpx.Client(timeout=10.0) as client:
+            with httpx2.Client(timeout=10.0) as client:
                 response = client.get(
                     GITHUB_API, headers={"Accept": "application/vnd.github+json"}
                 )

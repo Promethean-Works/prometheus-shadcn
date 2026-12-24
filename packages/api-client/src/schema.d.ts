@@ -448,6 +448,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/ai/providers/{provider_id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Test Ai Provider
+         * @description Check that the provider answers with these settings.
+         */
+        post: operations["testAiProvider"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/ai/integrations/kinds": {
         parameters: {
             query?: never;
@@ -558,7 +578,7 @@ export interface paths {
         get: operations["getAiConversation"];
         /**
          * Update Ai Conversation
-         * @description Update an AI conversation (title/model/history) for the signed-in user.
+         * @description Update an AI conversation (title and model) for the signed-in user.
          */
         put: operations["updateAiConversation"];
         post?: never;
@@ -567,6 +587,83 @@ export interface paths {
          * @description Delete one of the signed-in user's AI conversations.
          */
         delete: operations["deleteAiConversation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/conversations/{conversation_id}/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Chat */
+        get: operations["getChat"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/conversations/{conversation_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send Message
+         * @description Events: `text` (more of the reply), `tool`, `tool_result`, `error` and `done`.
+         */
+        post: operations["sendChatMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/conversations/{conversation_id}/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Decide Approvals
+         * @description Approve or deny the waiting tool calls; the reply then goes on.
+         */
+        post: operations["decideChatApprovals"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/conversations/{conversation_id}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Stop Chat
+         * @description Stop the reply being written, keeping what it has so far.
+         */
+        post: operations["stopChat"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -699,8 +796,6 @@ export interface components {
             provider_id?: string | null;
             /** Model */
             model?: string | null;
-            /** History */
-            history?: string | null;
         };
         /** AiConversationOut */
         AiConversationOut: {
@@ -712,8 +807,6 @@ export interface components {
             provider_id: string | null;
             /** Model */
             model: string | null;
-            /** History */
-            history: string | null;
             /** Created At */
             created_at: string;
             /** Updated At */
@@ -724,11 +817,6 @@ export interface components {
             default_model?: components["schemas"]["ModelRef"] | null;
             title_model?: components["schemas"]["ModelRef"] | null;
             advisor_model?: components["schemas"]["ModelRef"] | null;
-            /**
-             * Refine Answers
-             * @default false
-             */
-            refine_answers: boolean;
             /**
              * Memory Enabled
              * @default true
@@ -784,6 +872,13 @@ export interface components {
              */
             language: string;
         };
+        /** ApprovalsIn */
+        ApprovalsIn: {
+            /** Decisions */
+            decisions: {
+                [key: string]: boolean;
+            };
+        };
         /** AuditEntryOut */
         AuditEntryOut: {
             /** Id */
@@ -830,6 +925,58 @@ export interface components {
         CapabilityManifest: {
             /** Capabilities */
             capabilities: components["schemas"]["Capability"][];
+        };
+        /** ChatMessage */
+        ChatMessage: {
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "user" | "assistant";
+            /** Parts */
+            parts: components["schemas"]["ChatPart"][];
+        };
+        /** ChatOut */
+        ChatOut: {
+            /** Title */
+            title: string;
+            model: components["schemas"]["ModelRef"] | null;
+            /** Messages */
+            messages: components["schemas"]["ChatMessage"][];
+            /** Running */
+            running: boolean;
+        };
+        /** ChatPart */
+        ChatPart: {
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "text" | "tool";
+            /**
+             * Text
+             * @default
+             */
+            text: string;
+            /**
+             * Id
+             * @default
+             */
+            id: string;
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Args
+             * @default
+             */
+            args: string;
+            /** Result */
+            result?: string | null;
+            /** Status */
+            status?: ("pending" | "done" | "denied") | null;
         };
         /** Credentials */
         Credentials: {
@@ -934,6 +1081,12 @@ export interface components {
             /** Text */
             text: string;
         };
+        /** MessageIn */
+        MessageIn: {
+            /** Text */
+            text: string;
+            model?: components["schemas"]["ModelRef"] | null;
+        };
         /** ModelRef */
         ModelRef: {
             /** Provider Id */
@@ -1022,6 +1175,8 @@ export interface components {
             provider_name: string;
             /** Models */
             models: components["schemas"]["ProviderModel"][];
+            /** Error */
+            error?: string | null;
         };
         /** ProviderOut */
         ProviderOut: {
@@ -1039,6 +1194,11 @@ export interface components {
             secrets_set: string[];
             /** Created At */
             created_at: string;
+        };
+        /** ProviderTest */
+        ProviderTest: {
+            /** Models */
+            models: number;
         };
         /** ProviderUpdate */
         ProviderUpdate: {
@@ -1943,6 +2103,37 @@ export interface operations {
             };
         };
     };
+    testAiProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderTest"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     listAiIntegrationKinds: {
         parameters: {
             query?: never;
@@ -2247,6 +2438,138 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getChat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sendChatMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decideChatApprovals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApprovalsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    stopChat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
             };
             /** @description Validation Error */
             422: {

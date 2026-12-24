@@ -42,21 +42,16 @@
     "advisorModelSaved": "Đã lưu mô hình cố vấn",
     "advisorOff": "Tắt",
     "advisorTurnedOff": "Đã tắt cố vấn",
-    "advisorHelp": "Tùy chọn. Một mô hình mạnh hơn mà trợ lý có thể hỏi ý kiến thứ hai, mỗi bước một lần. Nhà cung cấp của nó thấy câu hỏi do trợ lý viết, không thấy toàn bộ cuộc trò chuyện, và chi phí được tính vào giới hạn chi tiêu.",
-    "refine": "Kiểm tra lại câu trả lời",
-    "refineHelp": "Trước khi kết thúc, trợ lý xem lại câu trả lời và viết lại bản đã sửa. Thêm ít nhất một yêu cầu mô hình cho mỗi phản hồi, nên chậm hơn và tốn kém hơn; bản nháp đầu vẫn được gập trong phản hồi.",
-    "refineOn": "Câu trả lời được kiểm tra lại",
-    "refineOff": "Câu trả lời không còn được kiểm tra lại"
+    "advisorHelp": "Tùy chọn. Một mô hình mạnh hơn mà trợ lý có thể hỏi ý kiến thứ hai, mỗi câu trả lời một lần. Nhà cung cấp của nó chỉ thấy câu hỏi trợ lý viết, không thấy cả cuộc trò chuyện."
   },
   "tools": {
     "title": "Bộ nhớ và nghiên cứu",
     "description": "Những gì trợ lý có thể giữ lại giữa các cuộc trò chuyện và tự tra cứu.",
     "memory": "Ghi nhớ giữa các cuộc trò chuyện",
     "memoryName": "Bộ nhớ",
-    "memoryHelp": "Giữ các ghi chú mà các cuộc trò chuyện sau đọc, chẳng hạn cách máy chủ này được thiết lập. Mỗi quản trị viên có bộ riêng. Tắt đi vẫn giữ ghi chú; trợ lý chỉ ngừng dùng chúng. Ghi chú trông như chỉ dẫn ẩn sẽ bị từ chối và ghi vào nhật ký kiểm tra.",
+    "memoryHelp": "Giữ các ghi chú mà các cuộc trò chuyện sau đọc, chẳng hạn cách máy chủ này được thiết lập. Mỗi quản trị viên có bộ riêng. Tắt đi vẫn giữ ghi chú; trợ lý chỉ ngừng dùng chúng.",
     "web": "Nghiên cứu trên web",
-    "webHelp": "Tìm kiếm trên web bằng <exa>Exa</exa> và đọc các trang tìm được. Máy chủ cần biến môi trường <code>EXA_API_KEY</code> trước khi tìm kiếm hoạt động.",
-    "skills": "Skill là các chỉ dẫn trợ lý tải khi tác vụ cần. Thêm một skill dưới dạng thư mục có tệp <code>SKILL.md</code> trong <code>assistant/skills</code> bên trong thư mục dữ liệu của {{app}}."
+    "webHelp": "Cho phép mô hình dùng tính năng tìm kiếm web của chính nhà cung cấp. Hoạt động với Anthropic và OpenAI."
   },
   "integrations": {
     "title": "Tích hợp được lưu trữ",

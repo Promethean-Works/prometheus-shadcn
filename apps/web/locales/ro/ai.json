@@ -42,21 +42,16 @@
     "advisorModelSaved": "Model consilier salvat",
     "advisorOff": "Dezactivează",
     "advisorTurnedOff": "Consilier dezactivat",
-    "advisorHelp": "Opțional. Un model mai puternic de la care asistentul poate cere o a doua părere, o dată pe pas. Furnizorul lui vede întrebarea scrisă de asistent, nu toată conversația, iar costul intră în limita de cheltuieli.",
-    "refine": "Verifică de două ori răspunsurile",
-    "refineHelp": "Înainte de a termina, asistentul își verifică răspunsul și îl rescrie corectat. Cel puțin o cerere în plus către model per răspuns, deci mai lent și mai costisitor; prima variantă rămâne restrânsă în răspuns.",
-    "refineOn": "Răspunsurile sunt verificate de două ori",
-    "refineOff": "Răspunsurile nu mai sunt verificate de două ori"
+    "advisorHelp": "Opțional. Un model mai puternic căruia asistentul îi poate cere o a doua opinie, o dată per răspuns. Furnizorul lui vede întrebarea scrisă de asistent, nu toată conversația."
   },
   "tools": {
     "title": "Memorie și cercetare",
     "description": "Ce poate asistentul să păstreze între conversații și să caute singur.",
     "memory": "Reține între conversații",
     "memoryName": "Memorie",
-    "memoryHelp": "Păstrează notițe pe care le citesc conversațiile următoare, cum ar fi cum este configurat acest server. Fiecare administrator are propriile notițe. Dezactivarea păstrează notițele; asistentul doar nu le mai folosește. Notițele care par instrucțiuni ascunse sunt refuzate și scrise în jurnalul de audit.",
+    "memoryHelp": "Păstrează notițe pe care le citesc conversațiile următoare, cum ar fi cum este configurat acest server. Fiecare administrator are propriile notițe. Dezactivarea păstrează notițele; asistentul doar nu le mai folosește.",
     "web": "Cercetare pe web",
-    "webHelp": "Caută pe web cu <exa>Exa</exa> și citește paginile găsite. Serverul are nevoie de variabila de mediu <code>EXA_API_KEY</code> pentru ca orice căutare să funcționeze.",
-    "skills": "Abilitățile sunt instrucțiuni pe care asistentul le încarcă atunci când o sarcină are nevoie de ele. Adaugă una ca un dosar cu un fișier <code>SKILL.md</code> în <code>assistant/skills</code>, în dosarul de date al {{app}}."
+    "webHelp": "Permite modelului să folosească căutarea web a furnizorului său. Funcționează cu Anthropic și OpenAI."
   },
   "integrations": {
     "title": "Integrări găzduite",

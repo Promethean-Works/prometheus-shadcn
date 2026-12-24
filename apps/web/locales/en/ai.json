@@ -42,21 +42,16 @@
     "advisorModelSaved": "Advisor model saved",
     "advisorOff": "Turn off",
     "advisorTurnedOff": "Advisor turned off",
-    "advisorHelp": "Optional. A stronger model the assistant can ask for a second opinion, once per step. Its provider sees the question the assistant writes, not the whole chat, and what it costs counts toward the spend limit.",
-    "refine": "Double-check answers",
-    "refineHelp": "Before it finishes, the assistant reviews its answer and writes it again, fixed. At least one more model request per reply, so slower and costlier; the first draft stays folded in the reply.",
-    "refineOn": "Answers are double-checked",
-    "refineOff": "Answers are no longer double-checked"
+    "advisorHelp": "Optional. A stronger model the assistant can ask for a second opinion, once per reply. Its provider sees the question the assistant writes, not the whole chat."
   },
   "tools": {
     "title": "Memory and research",
     "description": "What the assistant can keep between chats and look up on its own.",
     "memory": "Remember across chats",
     "memoryName": "Memory",
-    "memoryHelp": "Keeps notes that later chats read, such as how this server is set up. Each admin has their own. Turning it off keeps the notes; the assistant just stops using them. Notes that look like hidden instructions are refused and written to the audit log.",
+    "memoryHelp": "Keeps notes that later chats read, such as how this server is set up. Each admin has their own. Turning it off keeps the notes; the assistant just stops using them.",
     "web": "Web research",
-    "webHelp": "Searches the web with <exa>Exa</exa> and reads the pages it finds. The server needs an <code>EXA_API_KEY</code> environment variable before any search works.",
-    "skills": "Skills are instructions the assistant loads when a task needs them. Add one as a folder with a <code>SKILL.md</code> file in <code>assistant/skills</code> inside {{app}}'s data folder."
+    "webHelp": "Lets the model use its provider's own web search. Works with Anthropic and OpenAI."
   },
   "integrations": {
     "title": "Hosted integrations",

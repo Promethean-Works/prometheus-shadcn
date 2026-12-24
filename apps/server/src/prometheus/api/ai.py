@@ -1,7 +1,8 @@
-"""AI providers and conversations — generic, per-user assistant storage."""
+"""AI providers, integrations and each admin's list of conversations."""
 
 from __future__ import annotations
 
+import asyncio
 import json
 import secrets
 from typing import Annotated, Literal
@@ -12,7 +13,8 @@ from sqlmodel import Session, select
 
 from prometheus import audit
 from prometheus.ai_secrets import seal, unseal
-from prometheus.auth.deps import AdminUser, Authed, DbSession
+from prometheus.assistant import providers
+from prometheus.auth.deps import AdminUser, DbSession
 from prometheus.crypto import SecretBox
 from prometheus.db.models import AiConversation, AiIntegration, AiProvider
 
@@ -56,7 +58,6 @@ class AiConversationIn(BaseModel):
     title: str = Field(default="New chat", max_length=200)
     provider_id: str | None = Field(default=None, max_length=32)
     model: str | None = Field(default=None, max_length=255)
-    history: str | None = None
 
 
 class AiConversationOut(BaseModel):
@@ -64,7 +65,6 @@ class AiConversationOut(BaseModel):
     title: str
     provider_id: str | None
     model: str | None
-    history: str | None
     created_at: str
     updated_at: str
 
@@ -226,20 +226,6 @@ _PROVIDER_KINDS: dict[str, dict] = {
     },
 }
 
-_PROVIDER_MODELS: dict[str, list[dict]] = {
-    "anthropic": [
-        {"id": "claude-3-5-sonnet-20241022", "name": "Claude 3.5 Sonnet", "tools": True},
-        {"id": "claude-3-haiku-20240307", "name": "Claude 3 Haiku", "tools": True},
-    ],
-    "openai": [
-        {"id": "gpt-4o", "name": "GPT-4o", "tools": True},
-        {"id": "gpt-4o-mini", "name": "GPT-4o mini", "tools": True},
-    ],
-    "ollama": [],
-    "openai-compatible": [],
-}
-
-
 class ProviderField(BaseModel):
     key: str
     label: str
@@ -267,6 +253,12 @@ class ProviderModels(BaseModel):
     provider_id: str
     provider_name: str
     models: list[ProviderModel]
+    error: str | None = None
+    """Why the models couldn't be listed. A model id can still be typed."""
+
+
+class ProviderTest(BaseModel):
+    models: int
 
 
 @router.get("/kinds", operation_id="listAiProviderKinds")
@@ -285,23 +277,42 @@ def list_ai_provider_kinds(_user: AdminUser) -> list[ProviderKind]:
     return out
 
 
+async def _list(row: AiProvider, box: SecretBox) -> list[str]:
+    return await providers.list_models(row.kind, {**_config(row), **unseal(box, row.secrets)})
+
+
 @router.get("/models", operation_id="listAiProviderModels")
-def list_ai_provider_models(
-    user: AdminUser, db: DbSession
+async def list_ai_provider_models(
+    _user: AdminUser, db: DbSession, box: Secrets
 ) -> list[ProviderModels]:
     """Every configured provider's models, for the model pickers."""
-    rows = db.exec(select(AiProvider).order_by(AiProvider.id)).all()
+    rows = db.exec(select(AiProvider).order_by(AiProvider.created_at)).all()
+    listed = await asyncio.gather(*(_list(r, box) for r in rows), return_exceptions=True)
     out = []
-    for r in rows:
-        catalog = _PROVIDER_MODELS.get(r.kind, [])
+    for row, models in zip(rows, listed, strict=True):
+        if isinstance(models, BaseException) and not isinstance(models, providers.ProviderError):
+            raise models
+        failed = isinstance(models, providers.ProviderError)
         out.append(
             ProviderModels(
-                provider_id=r.id,
-                provider_name=r.name,
-                models=[ProviderModel(**m) for m in catalog],
+                provider_id=row.id,
+                provider_name=row.name,
+                models=[] if failed else [ProviderModel(id=m) for m in models],
+                error=str(models) if failed else None,
             )
         )
     return out
+
+
+@router.post("/providers/{provider_id}/test", operation_id="testAiProvider")
+async def test_ai_provider(
+    provider_id: str, _user: AdminUser, db: DbSession, box: Secrets
+) -> ProviderTest:
+    """Check that the provider answers with these settings."""
+    try:
+        return ProviderTest(models=len(await _list(_get_provider(db, provider_id), box)))
+    except providers.ProviderError as exc:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
 
 
 # --------------------------------------------------------------------------- Integrations
@@ -477,7 +488,7 @@ def _integration_out(row: AiIntegration, box: SecretBox) -> IntegrationOut:
 
 
 @router.get("/conversations", operation_id="listAiConversations")
-def list_ai_conversations(user: Authed, db: DbSession) -> list[AiConversationOut]:
+def list_ai_conversations(user: AdminUser, db: DbSession) -> list[AiConversationOut]:
     """List the signed-in user's AI conversations."""
     rows = db.exec(
         select(AiConversation)
@@ -490,7 +501,6 @@ def list_ai_conversations(user: Authed, db: DbSession) -> list[AiConversationOut
             title=r.title,
             provider_id=r.provider_id,
             model=r.model,
-            history=r.history,
             created_at=r.created_at.isoformat(),
             updated_at=r.updated_at.isoformat(),
         )
@@ -505,7 +515,7 @@ def list_ai_conversations(user: Authed, db: DbSession) -> list[AiConversationOut
 )
 def create_ai_conversation(
     body: AiConversationIn,
-    user: Authed,
+    user: AdminUser,
     db: DbSession,
 ) -> AiConversationOut:
     """Create an AI conversation for the signed-in user."""
@@ -515,7 +525,6 @@ def create_ai_conversation(
         title=body.title,
         provider_id=body.provider_id,
         model=body.model,
-        history=body.history,
     )
     db.add(conv)
     db.commit()
@@ -525,7 +534,6 @@ def create_ai_conversation(
         title=conv.title,
         provider_id=conv.provider_id,
         model=conv.model,
-        history=conv.history,
         created_at=conv.created_at.isoformat(),
         updated_at=conv.updated_at.isoformat(),
     )
@@ -537,7 +545,7 @@ def create_ai_conversation(
 )
 def get_ai_conversation(
     conversation_id: str,
-    user: Authed,
+    user: AdminUser,
     db: DbSession,
 ) -> AiConversationOut:
     """Get one of the signed-in user's AI conversations."""
@@ -554,7 +562,6 @@ def get_ai_conversation(
         title=row.title,
         provider_id=row.provider_id,
         model=row.model,
-        history=row.history,
         created_at=row.created_at.isoformat(),
         updated_at=row.updated_at.isoformat(),
     )
@@ -567,10 +574,10 @@ def get_ai_conversation(
 def update_ai_conversation(
     conversation_id: str,
     body: AiConversationIn,
-    user: Authed,
+    user: AdminUser,
     db: DbSession,
 ) -> AiConversationOut:
-    """Update an AI conversation (title/model/history) for the signed-in user."""
+    """Update an AI conversation (title and model) for the signed-in user."""
     row = db.exec(
         select(AiConversation).where(
             AiConversation.id == conversation_id,
@@ -582,7 +589,6 @@ def update_ai_conversation(
     row.title = body.title
     row.provider_id = body.provider_id
     row.model = body.model
-    row.history = body.history
     db.add(row)
     db.commit()
     db.refresh(row)
@@ -591,7 +597,6 @@ def update_ai_conversation(
         title=row.title,
         provider_id=row.provider_id,
         model=row.model,
-        history=row.history,
         created_at=row.created_at.isoformat(),
         updated_at=row.updated_at.isoformat(),
     )
@@ -604,7 +609,7 @@ def update_ai_conversation(
 )
 def delete_ai_conversation(
     conversation_id: str,
-    user: Authed,
+    user: AdminUser,
     db: DbSession,
 ) -> None:
     """Delete one of the signed-in user's AI conversations."""

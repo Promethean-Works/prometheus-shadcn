@@ -42,21 +42,16 @@
     "advisorModelSaved": "Model poradce uložen",
     "advisorOff": "Vypnout",
     "advisorTurnedOff": "Poradce vypnut",
-    "advisorHelp": "Volitelné. Silnější model, od kterého si asistent může vyžádat druhý názor, jednou za krok. Jeho poskytovatel vidí otázku, kterou asistent napíše, ne celý chat, a náklady se počítají do limitu výdajů.",
-    "refine": "Dvojitá kontrola odpovědí",
-    "refineHelp": "Než asistent skončí, zkontroluje svou odpověď a napíše ji znovu, opravenou. Na každou odpověď připadá nejméně jeden další požadavek na model, takže je to pomalejší a dražší; první verze zůstane v odpovědi sbalená.",
-    "refineOn": "Odpovědi se dvakrát kontrolují",
-    "refineOff": "Odpovědi se už dvakrát nekontrolují"
+    "advisorHelp": "Volitelné. Silnější model, od kterého si asistent může jednou za odpověď vyžádat druhý názor. Jeho poskytovatel vidí otázku, kterou asistent napíše, ne celý chat."
   },
   "tools": {
     "title": "Paměť a vyhledávání",
     "description": "Co si asistent může pamatovat mezi chaty a co si umí dohledat sám.",
     "memory": "Pamatovat si napříč chaty",
     "memoryName": "Paměť",
-    "memoryHelp": "Uchovává poznámky, které čtou další chaty, například jak je tento server nastaven. Každý správce má vlastní. Po vypnutí poznámky zůstanou; asistent je jen přestane používat. Poznámky podobné skrytým pokynům se odmítnou a zapíšou do auditního protokolu.",
+    "memoryHelp": "Uchovává poznámky, které čtou další chaty, například jak je tento server nastaven. Každý správce má vlastní. Po vypnutí poznámky zůstanou; asistent je jen přestane používat.",
     "web": "Vyhledávání na webu",
-    "webHelp": "Hledá na webu přes <exa>Exa</exa> a čte nalezené stránky. Aby vyhledávání fungovalo, server potřebuje proměnnou prostředí <code>EXA_API_KEY</code>.",
-    "skills": "Dovednosti jsou pokyny, které asistent načte, když je úkol potřebuje. Přidejte je jako složku se souborem <code>SKILL.md</code> do <code>assistant/skills</code> v datové složce {{app}}."
+    "webHelp": "Model může používat webové vyhledávání svého poskytovatele. Funguje s Anthropic a OpenAI."
   },
   "integrations": {
     "title": "Hostované integrace",

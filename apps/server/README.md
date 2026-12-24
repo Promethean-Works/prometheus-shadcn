@@ -2,15 +2,16 @@
 
 Self-hosted admin dashboard backend for Prometheus projects: users, settings, and AI.
 
-## Install
+## Develop
 
-Until 0.1.0 ships only release candidates are published, and GitHub's `releases/latest` skips them. The installer also re-queries `releases/latest` at runtime, so pin the candidate with `--version` (it otherwise falls back to an older published rc):
+Needs [uv](https://docs.astral.sh/uv/). From `apps/server`:
 
 ```sh
-curl -fsSL https://github.com/Promethean-Works/athena/releases/download/v0.1.0-rc.11/install.sh | bash -s -- --version 0.1.0-rc.11
+uv sync                 # create .venv from uv.lock
+uv run pytest -q
+uv run ruff check .
+uv run prometheus serve --data-dir ../../.dev-data/dev --reload
 ```
-
-When a new RC is released, update **both** version occurrences above (the download URL and `--version`) so they show the same latest rc.
 
 ## Run
 
@@ -25,3 +26,4 @@ The API is served under `/api`. First visit `/api/auth/status` — if `setup_req
 
 Environment variables are prefixed with `PROMETHEUS_`, e.g.
 `PROMETHEUS_PORT=8420 PROMETHEUS_DATA_DIR=~/.local/share/prometheus`.
+`prometheus serve` also takes `--host`, `--port` and `--data-dir`, which win over the environment.

@@ -16,9 +16,7 @@ apps/web/.next/
 apps/web/out/
 
 # turbo
-/.turbo/
-apps/web/.turbo/
-packages/ui/.turbo/
+**/.turbo/
 
 # dependencies
 /node_modules

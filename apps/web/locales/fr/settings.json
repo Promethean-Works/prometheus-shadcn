@@ -122,7 +122,8 @@
     "updates": "Mises à jour",
     "audit": "Audit",
     "mcp": "MCP",
-    "automation": "Automatisation"
+    "automation": "Automatisation",
+    "onboarding": "Guide de configuration"
   },
   "audit": {
     "title": "Journal d'audit",
@@ -176,5 +177,14 @@
       "succeeded": "Réussi",
       "failed": "Échec"
     }
+  },
+  "onboarding": {
+    "title": "Configurez l’application",
+    "step": "Étape {{step}} sur {{total}}",
+    "skip": "Ignorer",
+    "back": "Retour",
+    "next": "Suivant",
+    "finish": "Terminer",
+    "adminOnly": "Seuls les administrateurs peuvent suivre ce guide."
   }
 }

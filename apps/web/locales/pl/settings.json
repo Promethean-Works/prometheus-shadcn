@@ -126,7 +126,8 @@
     "updates": "Aktualizacje",
     "audit": "Dziennik",
     "mcp": "MCP",
-    "automation": "Automatyzacja"
+    "automation": "Automatyzacja",
+    "onboarding": "Przewodnik konfiguracji"
   },
   "audit": {
     "title": "Dziennik audytu",
@@ -180,5 +181,14 @@
       "succeeded": "Powodzenie",
       "failed": "Błąd"
     }
+  },
+  "onboarding": {
+    "title": "Skonfiguruj aplikację",
+    "step": "Krok {{step}} z {{total}}",
+    "skip": "Pomiń",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "finish": "Zakończ",
+    "adminOnly": "Przewodnik mogą uruchomić tylko administratorzy."
   }
 }

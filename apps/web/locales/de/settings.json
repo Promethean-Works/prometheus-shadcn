@@ -122,7 +122,8 @@
     "updates": "Updates",
     "audit": "Protokoll",
     "mcp": "MCP",
-    "automation": "Automatisierung"
+    "automation": "Automatisierung",
+    "onboarding": "Einrichtung"
   },
   "audit": {
     "title": "Audit-Protokoll",
@@ -176,5 +177,14 @@
       "succeeded": "Erfolgreich",
       "failed": "Fehlgeschlagen"
     }
+  },
+  "onboarding": {
+    "title": "Richte die App ein",
+    "step": "Schritt {{step}} von {{total}}",
+    "skip": "Überspringen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "finish": "Fertig",
+    "adminOnly": "Nur Admins können die Einrichtung ausführen."
   }
 }

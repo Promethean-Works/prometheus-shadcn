@@ -122,7 +122,8 @@
     "updates": "अपडेट",
     "audit": "ऑडिट लॉग",
     "mcp": "MCP",
-    "automation": "ऑटोमेशन"
+    "automation": "ऑटोमेशन",
+    "onboarding": "सेटअप गाइड"
   },
   "audit": {
     "title": "ऑडिट लॉग",
@@ -176,5 +177,14 @@
       "succeeded": "सफल",
       "failed": "विफल"
     }
+  },
+  "onboarding": {
+    "title": "ऐप सेट करें",
+    "step": "चरण {{step}} / {{total}}",
+    "skip": "छोड़ें",
+    "back": "पीछे",
+    "next": "आगे",
+    "finish": "पूरा करें",
+    "adminOnly": "सिर्फ़ एडमिन सेटअप गाइड चला सकते हैं।"
   }
 }

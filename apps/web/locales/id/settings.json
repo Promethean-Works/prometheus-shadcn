@@ -122,7 +122,8 @@
     "updates": "Pembaruan",
     "audit": "Log audit",
     "mcp": "MCP",
-    "automation": "Otomatisasi"
+    "automation": "Otomatisasi",
+    "onboarding": "Panduan penyiapan"
   },
   "audit": {
     "title": "Log audit",
@@ -176,5 +177,14 @@
       "succeeded": "Berhasil",
       "failed": "Gagal"
     }
+  },
+  "onboarding": {
+    "title": "Siapkan aplikasi",
+    "step": "Langkah {{step}} dari {{total}}",
+    "skip": "Lewati",
+    "back": "Kembali",
+    "next": "Lanjut",
+    "finish": "Selesai",
+    "adminOnly": "Hanya admin yang dapat menjalankan panduan ini."
   }
 }

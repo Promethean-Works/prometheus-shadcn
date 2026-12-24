@@ -144,6 +144,14 @@ class AiSettings(BaseModel):
     shell_commands: list[Program] = Field(default_factory=list, max_length=200)
 
 
+def load_onboarding[Model: BaseModel](db: Session, model: type[Model]) -> Model:
+    return _load(db, "onboarding", model)
+
+
+def save_onboarding(db: Session, value: BaseModel) -> None:
+    _save(db, "onboarding", value)
+
+
 def load_ai_settings(db: Session) -> AiSettings:
     return _load(db, AI_KEY, AiSettings)
 

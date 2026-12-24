@@ -122,7 +122,8 @@
     "updates": "Atualizações",
     "audit": "Auditoria",
     "mcp": "MCP",
-    "automation": "Automação"
+    "automation": "Automação",
+    "onboarding": "Guia de configuração"
   },
   "audit": {
     "title": "Registro de auditoria",
@@ -176,5 +177,14 @@
       "succeeded": "Sucesso",
       "failed": "Falhou"
     }
+  },
+  "onboarding": {
+    "title": "Configure o app",
+    "step": "Etapa {{step}} de {{total}}",
+    "skip": "Pular",
+    "back": "Voltar",
+    "next": "Avançar",
+    "finish": "Concluir",
+    "adminOnly": "Só administradores podem usar o guia."
   }
 }

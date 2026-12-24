@@ -122,7 +122,8 @@
     "updates": "更新",
     "audit": "稽核記錄",
     "mcp": "MCP",
-    "automation": "自動化"
+    "automation": "自動化",
+    "onboarding": "設定精靈"
   },
   "audit": {
     "title": "稽核記錄",
@@ -176,5 +177,14 @@
       "succeeded": "成功",
       "failed": "失敗"
     }
+  },
+  "onboarding": {
+    "title": "設定應用程式",
+    "step": "第 {{step}} 步，共 {{total}} 步",
+    "skip": "略過",
+    "back": "上一步",
+    "next": "下一步",
+    "finish": "完成",
+    "adminOnly": "只有管理員可以執行設定精靈。"
   }
 }

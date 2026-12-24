@@ -122,7 +122,8 @@
     "updates": "Uppdateringar",
     "audit": "Granskning",
     "mcp": "MCP",
-    "automation": "Automatisering"
+    "automation": "Automatisering",
+    "onboarding": "Installationsguide"
   },
   "audit": {
     "title": "Granskningslogg",
@@ -176,5 +177,14 @@
       "succeeded": "Lyckades",
       "failed": "Misslyckades"
     }
+  },
+  "onboarding": {
+    "title": "Ställ in appen",
+    "step": "Steg {{step}} av {{total}}",
+    "skip": "Hoppa över",
+    "back": "Tillbaka",
+    "next": "Nästa",
+    "finish": "Slutför",
+    "adminOnly": "Endast administratörer kan köra guiden."
   }
 }

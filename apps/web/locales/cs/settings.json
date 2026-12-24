@@ -126,7 +126,8 @@
     "updates": "Aktualizace",
     "audit": "Audit",
     "mcp": "MCP",
-    "automation": "Automatizace"
+    "automation": "Automatizace",
+    "onboarding": "Průvodce nastavením"
   },
   "audit": {
     "title": "Protokol auditu",
@@ -180,5 +181,14 @@
       "succeeded": "Úspěch",
       "failed": "Selhalo"
     }
+  },
+  "onboarding": {
+    "title": "Nastavte aplikaci",
+    "step": "Krok {{step}} z {{total}}",
+    "skip": "Přeskočit",
+    "back": "Zpět",
+    "next": "Další",
+    "finish": "Dokončit",
+    "adminOnly": "Průvodce mohou spustit jen správci."
   }
 }

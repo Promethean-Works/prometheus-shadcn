@@ -122,7 +122,8 @@
     "updates": "更新",
     "audit": "审计日志",
     "mcp": "MCP",
-    "automation": "自动化"
+    "automation": "自动化",
+    "onboarding": "设置向导"
   },
   "audit": {
     "title": "审计日志",
@@ -176,5 +177,14 @@
       "succeeded": "成功",
       "failed": "失败"
     }
+  },
+  "onboarding": {
+    "title": "设置应用",
+    "step": "第 {{step}} 步，共 {{total}} 步",
+    "skip": "跳过",
+    "back": "上一步",
+    "next": "下一步",
+    "finish": "完成",
+    "adminOnly": "只有管理员可以运行设置向导。"
   }
 }

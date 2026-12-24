@@ -19,10 +19,8 @@
     "description": "Sağlayıcıları bir kez ayarlayın, sonra sohbette modellerinden birini seçin.",
     "emptyTitle": "Henüz sağlayıcı yok",
     "emptyDescription": "API anahtarıyla bir bulut sağlayıcı ekleyin ya da modelleri yerelde çalıştırmak için bu sunucuda Ollama, llama.cpp veya başka bir yerel yapay zekâ sunucusu çalıştırın.",
-    "test": "Test et",
     "editAria": "{{name}} sağlayıcısını düzenle",
     "removeAria": "{{name}} sağlayıcısını kaldır",
-    "didntConnect": "{{name}} bağlanamadı",
     "couldntRemove": "Kaldırılamadı",
     "removeTitle": "{{name}} kaldırılsın mı?",
     "removeDescription": "Anahtarı bu sunucudan silinir. Modellerini kullanan sohbetler kalır ve başka bir model ister."
@@ -34,9 +32,6 @@
   "defaults": {
     "title": "Varsayılanlar",
     "description": "Yeni sohbetler varsayılan modelle başlar. Her sohbet istediği zaman model değiştirebilir.",
-    "limitInvalid": "0'dan büyük bir tutar girin ya da boş bırakın",
-    "limitSet": "Sohbetler ${{value}} değerinde durur",
-    "limitNone": "Harcama sınırı yok",
     "defaultModel": "Varsayılan model",
     "defaultModelHelp": "Asistanla yalnızca araç kullanabilen modeller çalışır.",
     "defaultModelSaved": "Varsayılan model kaydedildi",
@@ -51,24 +46,7 @@
     "refine": "Yanıtları iki kez kontrol et",
     "refineHelp": "Asistan bitirmeden önce yanıtını gözden geçirir ve düzeltip yeniden yazar. Yanıt başına en az bir model isteği daha gerekir; bu yüzden daha yavaş ve pahalıdır. İlk taslak yanıtın içinde katlanmış kalır.",
     "refineOn": "Yanıtlar iki kez kontrol ediliyor",
-    "refineOff": "Yanıtlar artık iki kez kontrol edilmiyor",
-    "spendLimit": "Sohbet başına harcama sınırı (USD)",
-    "spendLimitPlaceholder": "Sınır yok",
-    "spendLimitHelp": "Bir sohbet bu kadar maliyete ulaşınca durur. Yalnızca fiyatı bilinen modellere uygulanır; yerel modeller ücretsizdir."
-  },
-  "shell": {
-    "title": "Kabuk",
-    "description": "Asistanın bu sunucuda, {{app}}'nın çalıştığı kullanıcı olarak komut çalıştırmayı istemesine izin verin. Her komutu çalışmadan önce siz onaylarsınız ve her biri denetim günlüğüne yazılır.",
-    "enabled": "Asistan kabuğu",
-    "enabledHelp": "Varsayılan olarak kapalı. {{app}} uygulamasının kendi araçları buna ihtiyaç duymaz.",
-    "enabledOn": "Asistan kabuğu açıldı",
-    "enabledOff": "Asistan kabuğu kapatıldı",
-    "allowed": "İzin verilen programlar",
-    "allowedHelp": "Satır başına bir tane. Bir komuttaki her program denetlenir; boru (<pipe/>) veya zincirin (<and/>, <semi/>) her parçası da dahildir. Diğerleri siz sorulmadan reddedilir. Bu, hatalara karşı korur, kararlı bir modele karşı değil: izin verilen bir program başkalarını başlatabilir, bu yüzden onaylamadan önce her komutu okuyun. Boş olması kabuk yok demektir.",
-    "badName": "“{{name}}” bir program adı değil",
-    "badNameHelp": "Yalnızca program yazın, satır başına bir tane; ; | & > veya $ gibi kabuk operatörleri olmadan.",
-    "saved": "İzin listesi kaydedildi",
-    "emptied": "İzin listesi boşaltıldı"
+    "refineOff": "Yanıtlar artık iki kez kontrol edilmiyor"
   },
   "tools": {
     "title": "Bellek ve araştırma",
@@ -79,33 +57,6 @@
     "web": "Web araştırması",
     "webHelp": "<exa>Exa</exa> ile web'de arama yapar ve bulduğu sayfaları okur. Herhangi bir aramanın çalışması için sunucuda <code>EXA_API_KEY</code> ortam değişkeni gerekir.",
     "skills": "Beceriler, asistanın bir görev gerektirdiğinde yüklediği talimatlardır. {{app}}'nın veri klasöründeki <code>assistant/skills</code> içine, <code>SKILL.md</code> dosyası olan bir klasör olarak ekleyin."
-  },
-  "advanced": {
-    "docker": "Docker korumalı alanı",
-    "dockerHelp": "Komutları çalıştırır ve dosyaları bu sunucu yerine yalıtılmış bir konteynerde düzenler. İlk kullanımda küçük bir Python imajı çeker.",
-    "dockerNeeds": "Önce {{engine}} hazır olmalı.",
-    "dockerNeedsFallback": "bir konteyner motoru",
-    "coding": "Kodlama yığını",
-    "codingHelp": "{{app}}'nın veri klasöründeki <code>assistant/code-workspace</code> içinden <code>AGENTS.md</code> ve <code>CLAUDE.md</code> dosyalarını okur, orada dosya okur veya yazar. Okuma ücretsizdir; her yazma önce bir Onayla/Reddet kartı gösterir.",
-    "durable": "Dayanıklı yürütme (deneysel)",
-    "durableName": "Dayanıklı yürütme",
-    "durableHelp": "Her model isteğini ve araç çağrısını denetim noktasına alır; böylece kesintiye uğrayan bir sohbet, ücretli işi tekrarlamak yerine kaldığı yerden devam eder. pgtask ve bir Postgres veritabanı (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>) gerekir; bunlar olmadan hiçbir şeyi değiştirmez. Deneysel: çökme ve devam etme henüz uçtan uca test edilmedi.",
-    "browser": "Tarayıcı ajanı",
-    "browserHelp": "Henüz kullanılamıyor: sunucunun geri kalanıyla birlikte kurulabilen bir browser-use sürümünü bekliyor. Kapalı tutun."
-  },
-  "review": {
-    "title": "Araç çağrılarını incele",
-    "description": "İkinci bir model, her eylemi Onayla/Reddet kartınıza ulaşmadan önce denetler ve açıkça güvenli olanları onaylar; böylece yalnızca riskli olanları görürsünüz.",
-    "model": "İnceleme modeli",
-    "clear": "Temizle",
-    "modelHelp": "Sağlayıcısı, her çağrının adını ve argümanlarını görür; tüm sohbeti görmez. Her denetim bir model çağrısı daha demektir ve harcama sınırına sayılır.",
-    "modelSaved": "İnceleme modeli kaydedildi",
-    "modelOff": "İnceleme kapatıldı",
-    "toggle": "Bana sormadan önce incele",
-    "toggleOn": "Araç çağrısı incelemesi açıldı",
-    "toggleOff": "Araç çağrısı incelemesi kapatıldı",
-    "helpWithModel": "Güvenli eylemler sizin yerinize onaylanır; riskli olanlar yine kartınıza gelir.",
-    "helpNoModel": "Önce bir inceleme modeli seçin."
   },
   "integrations": {
     "title": "Barındırılan entegrasyonlar",

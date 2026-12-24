@@ -29,6 +29,7 @@ scripts/           theme generation (gen-theme-css.mjs)
 | Build | `pnpm build` |
 | Lint + types | `pnpm lint && pnpm typecheck` |
 | Server tests | `cd apps/server && uv run pytest -q` |
+| Regenerate the API client (after any route change) | `pnpm gen:api` |
 | Regenerate theme CSS | `pnpm gen:theme` |
 | Add a shadcn component | `pnpm dlx shadcn@latest add <name> -c apps/web` |
 

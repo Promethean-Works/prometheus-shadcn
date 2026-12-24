@@ -19,10 +19,8 @@
     "description": "Skonfiguruj dostawców raz, a potem wybieraj dowolny z ich modeli w czacie.",
     "emptyTitle": "Brak dostawców",
     "emptyDescription": "Dodaj dostawcę chmurowego z kluczem API albo uruchom Ollama, llama.cpp lub inny lokalny serwer AI na tym serwerze, aby uruchamiać modele lokalnie.",
-    "test": "Testuj",
     "editAria": "Edytuj {{name}}",
     "removeAria": "Usuń {{name}}",
-    "didntConnect": "{{name}} nie połączył się",
     "couldntRemove": "Nie udało się usunąć",
     "removeTitle": "Usunąć {{name}}?",
     "removeDescription": "Jego klucz zostanie usunięty z tego serwera. Czaty, które używały jego modeli, pozostaną i poproszą o inny model."
@@ -34,9 +32,6 @@
   "defaults": {
     "title": "Domyślne",
     "description": "Nowe czaty zaczynają od modelu domyślnego. Każdy czat może w dowolnej chwili zmienić model.",
-    "limitInvalid": "Wpisz kwotę większą niż 0 lub zostaw pole puste",
-    "limitSet": "Czaty zatrzymują się przy ${{value}}",
-    "limitNone": "Bez limitu wydatków",
     "defaultModel": "Model domyślny",
     "defaultModelHelp": "Z asystentem działają tylko modele, które potrafią używać narzędzi.",
     "defaultModelSaved": "Zapisano model domyślny",
@@ -51,24 +46,7 @@
     "refine": "Sprawdzaj odpowiedzi",
     "refineHelp": "Przed zakończeniem asystent przegląda swoją odpowiedź i pisze ją ponownie, poprawioną. Co najmniej jedno dodatkowe zapytanie do modelu na odpowiedź, więc wolniej i drożej; pierwsza wersja pozostaje zwinięta w odpowiedzi.",
     "refineOn": "Odpowiedzi są sprawdzane",
-    "refineOff": "Odpowiedzi nie są już sprawdzane",
-    "spendLimit": "Limit wydatków na czat (USD)",
-    "spendLimitPlaceholder": "Bez limitu",
-    "spendLimitHelp": "Czat zatrzymuje się, gdy kosztuje tyle. Dotyczy tylko modeli ze znanymi cenami; modele lokalne są darmowe."
-  },
-  "shell": {
-    "title": "Powłoka",
-    "description": "Pozwól asystentowi prosić o uruchamianie poleceń na tym serwerze, jako użytkownik, na którym działa {{app}}. Każde polecenie zatwierdzasz przed uruchomieniem, a każde jest zapisywane w dzienniku audytu.",
-    "enabled": "Powłoka asystenta",
-    "enabledHelp": "Domyślnie wyłączone. Własne narzędzia {{app}} tego nie potrzebują.",
-    "enabledOn": "Włączono powłokę asystenta",
-    "enabledOff": "Wyłączono powłokę asystenta",
-    "allowed": "Dozwolone programy",
-    "allowedHelp": "Jeden w wierszu. Sprawdzany jest każdy program w poleceniu, w tym każda część potoku (<pipe/>) lub łańcucha (<and/>, <semi/>); inne są odrzucane, zanim o cokolwiek zapytamy. To chroni przed pomyłkami, nie przed zdeterminowanym modelem: dozwolony program może uruchamiać inne, więc czytaj każde polecenie przed zatwierdzeniem. Puste oznacza brak powłoki.",
-    "badName": "„{{name}}” nie jest nazwą programu",
-    "badNameHelp": "Wypisz tylko programy, jeden w wierszu, bez operatorów powłoki takich jak ; | & > lub $.",
-    "saved": "Zapisano listę dozwolonych",
-    "emptied": "Opróżniono listę dozwolonych"
+    "refineOff": "Odpowiedzi nie są już sprawdzane"
   },
   "tools": {
     "title": "Pamięć i wyszukiwanie",
@@ -79,33 +57,6 @@
     "web": "Wyszukiwanie w sieci",
     "webHelp": "Przeszukuje sieć przez <exa>Exa</exa> i czyta znalezione strony. Serwer potrzebuje zmiennej środowiskowej <code>EXA_API_KEY</code>, aby wyszukiwanie działało.",
     "skills": "Umiejętności to instrukcje, które asystent wczytuje, gdy zadanie ich wymaga. Dodaj jedną jako folder z plikiem <code>SKILL.md</code> w <code>assistant/skills</code> wewnątrz folderu danych {{app}}."
-  },
-  "advanced": {
-    "docker": "Piaskownica Docker",
-    "dockerHelp": "Uruchamia polecenia i edytuje pliki w odizolowanym kontenerze zamiast na tym serwerze. Przy pierwszym użyciu pobiera mały obraz Pythona.",
-    "dockerNeeds": "Najpierw {{engine}} musi być gotowy.",
-    "dockerNeedsFallback": "silnik kontenerów",
-    "coding": "Stos programistyczny",
-    "codingHelp": "Czyta <code>AGENTS.md</code> i <code>CLAUDE.md</code> z <code>assistant/code-workspace</code> w folderze danych {{app}} oraz czyta i zapisuje tam pliki. Odczyt jest swobodny; każdy zapis najpierw pokazuje kartę Zatwierdź/Odrzuć.",
-    "durable": "Trwałe wykonywanie (eksperymentalne)",
-    "durableName": "Trwałe wykonywanie",
-    "durableHelp": "Tworzy punkt kontrolny przy każdym zapytaniu do modelu i wywołaniu narzędzia, więc przerwany czat wznawia się zamiast powtarzać płatną pracę. Wymaga pgtask i bazy Postgres (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); bez nich nic nie zmienia. Eksperymentalne: awaria i wznowienie nie zostały jeszcze przetestowane od początku do końca.",
-    "browser": "Agent przeglądarki",
-    "browserHelp": "Jeszcze niedostępny: czeka na wydanie browser-use, które instaluje się razem z resztą serwera. Wyłącz go."
-  },
-  "review": {
-    "title": "Sprawdzaj wywołania narzędzi",
-    "description": "Drugi model sprawdza każdą akcję, zanim trafi do Twojej karty Zatwierdź/Odrzuć, i zatwierdza te wyraźnie bezpieczne, więc widzisz tylko ryzykowne.",
-    "model": "Model weryfikujący",
-    "clear": "Wyczyść",
-    "modelHelp": "Jego dostawca widzi nazwę i argumenty każdego wywołania, nie cały czat. Każda kontrola to jedno dodatkowe wywołanie modelu i wlicza się do limitu wydatków.",
-    "modelSaved": "Zapisano model weryfikujący",
-    "modelOff": "Wyłączono weryfikację",
-    "toggle": "Sprawdzaj, zanim zapytasz",
-    "toggleOn": "Włączono sprawdzanie wywołań narzędzi",
-    "toggleOff": "Wyłączono sprawdzanie wywołań narzędzi",
-    "helpWithModel": "Bezpieczne akcje są zatwierdzane za Ciebie; ryzykowne nadal trafiają na Twoją kartę.",
-    "helpNoModel": "Najpierw wybierz model weryfikujący."
   },
   "integrations": {
     "title": "Hostowane integracje",

@@ -19,10 +19,8 @@
     "description": "Configurează furnizorii o dată, apoi alege oricare dintre modelele lor într-o conversație.",
     "emptyTitle": "Niciun furnizor încă",
     "emptyDescription": "Adaugă un furnizor în cloud cu o cheie API sau rulează Ollama, llama.cpp ori alt server AI local pe acest server pentru a rula modele local.",
-    "test": "Testează",
     "editAria": "Editează {{name}}",
     "removeAria": "Elimină {{name}}",
-    "didntConnect": "{{name}} nu s-a conectat",
     "couldntRemove": "Nu s-a putut elimina",
     "removeTitle": "Elimini {{name}}?",
     "removeDescription": "Cheia lui este ștearsă de pe acest server. Conversațiile care i-au folosit modelele rămân și cer un alt model."
@@ -34,9 +32,6 @@
   "defaults": {
     "title": "Valori implicite",
     "description": "Conversațiile noi încep cu modelul implicit. Fiecare conversație poate schimba modelul oricând.",
-    "limitInvalid": "Introdu o sumă mai mare de 0 sau lasă gol",
-    "limitSet": "Conversațiile se opresc la ${{value}}",
-    "limitNone": "Fără limită de cheltuieli",
     "defaultModel": "Model implicit",
     "defaultModelHelp": "Doar modelele care pot folosi instrumente funcționează cu asistentul.",
     "defaultModelSaved": "Model implicit salvat",
@@ -51,24 +46,7 @@
     "refine": "Verifică de două ori răspunsurile",
     "refineHelp": "Înainte de a termina, asistentul își verifică răspunsul și îl rescrie corectat. Cel puțin o cerere în plus către model per răspuns, deci mai lent și mai costisitor; prima variantă rămâne restrânsă în răspuns.",
     "refineOn": "Răspunsurile sunt verificate de două ori",
-    "refineOff": "Răspunsurile nu mai sunt verificate de două ori",
-    "spendLimit": "Limită de cheltuieli per conversație (USD)",
-    "spendLimitPlaceholder": "Fără limită",
-    "spendLimitHelp": "O conversație se oprește după ce a costat atât. Se aplică doar modelelor cu prețuri cunoscute; modelele locale sunt gratuite."
-  },
-  "shell": {
-    "title": "Shell",
-    "description": "Permite asistentului să ceară rularea de comenzi pe acest server, cu utilizatorul sub care rulează {{app}}. Aprobi fiecare comandă înainte să ruleze, iar fiecare este scrisă în jurnalul de audit.",
-    "enabled": "Shell pentru asistent",
-    "enabledHelp": "Dezactivat implicit. Instrumentele proprii {{app}} nu au nevoie de el.",
-    "enabledOn": "Shell pentru asistent activat",
-    "enabledOff": "Shell pentru asistent dezactivat",
-    "allowed": "Programe permise",
-    "allowedHelp": "Unul pe linie. Fiecare program dintr-o comandă este verificat, inclusiv fiecare parte a unui pipe (<pipe/>) sau a unui lanț (<and/>, <semi/>); celelalte sunt refuzate înainte să fii întrebat. Aceasta protejează împotriva greșelilor, nu împotriva unui model hotărât: un program permis poate porni altele, așa că citește fiecare comandă înainte de a o aproba. Gol înseamnă fără shell.",
-    "badName": "„{{name}}” nu este un nume de program",
-    "badNameHelp": "Listează doar programe, unul pe linie, fără operatori shell precum ; | & > sau $.",
-    "saved": "Lista de programe permise salvată",
-    "emptied": "Lista de programe permise golită"
+    "refineOff": "Răspunsurile nu mai sunt verificate de două ori"
   },
   "tools": {
     "title": "Memorie și cercetare",
@@ -79,33 +57,6 @@
     "web": "Cercetare pe web",
     "webHelp": "Caută pe web cu <exa>Exa</exa> și citește paginile găsite. Serverul are nevoie de variabila de mediu <code>EXA_API_KEY</code> pentru ca orice căutare să funcționeze.",
     "skills": "Abilitățile sunt instrucțiuni pe care asistentul le încarcă atunci când o sarcină are nevoie de ele. Adaugă una ca un dosar cu un fișier <code>SKILL.md</code> în <code>assistant/skills</code>, în dosarul de date al {{app}}."
-  },
-  "advanced": {
-    "docker": "Sandbox Docker",
-    "dockerHelp": "Rulează comenzi și editează fișiere într-un container izolat, nu pe acest server. Descarcă o imagine Python mică la prima utilizare.",
-    "dockerNeeds": "Are nevoie mai întâi de {{engine}} pregătit.",
-    "dockerNeedsFallback": "un motor de containere",
-    "coding": "Stivă de programare",
-    "codingHelp": "Citește <code>AGENTS.md</code> și <code>CLAUDE.md</code> din <code>assistant/code-workspace</code>, în dosarul de date al {{app}}, și citește sau scrie fișiere acolo. Citirea este liberă; fiecare scriere arată mai întâi un card Aprobă/Refuză.",
-    "durable": "Execuție durabilă (experimental)",
-    "durableName": "Execuție durabilă",
-    "durableHelp": "Creează puncte de control pentru fiecare cerere către model și apel de instrument, astfel încât o conversație întreruptă se reia în loc să repete munca plătită. Are nevoie de pgtask și de o bază de date Postgres (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); fără ele nu schimbă nimic. Experimental: o cădere și reluare nu au fost încă testate cap-coadă.",
-    "browser": "Agent de browser",
-    "browserHelp": "Încă indisponibil: așteaptă o versiune browser-use care se instalează alături de restul serverului. Dezactivează-l."
-  },
-  "review": {
-    "title": "Verifică apelurile de instrumente",
-    "description": "Un al doilea model verifică fiecare acțiune înainte să ajungă la cardul tău Aprobă/Refuză și le aprobă pe cele clar sigure, ca să le vezi doar pe cele riscante.",
-    "model": "Model de verificare",
-    "clear": "Șterge",
-    "modelHelp": "Furnizorul lui vede numele și argumentele fiecărui apel, nu toată conversația. Fiecare verificare este încă un apel către model și intră în limita de cheltuieli.",
-    "modelSaved": "Model de verificare salvat",
-    "modelOff": "Verificare dezactivată",
-    "toggle": "Verifică înainte să mă întrebi",
-    "toggleOn": "Verificarea apelurilor de instrumente activată",
-    "toggleOff": "Verificarea apelurilor de instrumente dezactivată",
-    "helpWithModel": "Acțiunile sigure sunt aprobate pentru tine; cele riscante ajung tot la cardul tău.",
-    "helpNoModel": "Alege mai întâi un model de verificare."
   },
   "integrations": {
     "title": "Integrări găzduite",

@@ -19,10 +19,8 @@
     "description": "Ställ in leverantörer en gång och välj sedan vilken av deras modeller som helst i en chatt.",
     "emptyTitle": "Inga leverantörer än",
     "emptyDescription": "Lägg till en molnleverantör med en API-nyckel, eller kör Ollama, llama.cpp eller en annan lokal AI-server på den här servern för att köra modeller lokalt.",
-    "test": "Testa",
     "editAria": "Redigera {{name}}",
     "removeAria": "Ta bort {{name}}",
-    "didntConnect": "{{name}} kunde inte ansluta",
     "couldntRemove": "Det gick inte att ta bort",
     "removeTitle": "Ta bort {{name}}?",
     "removeDescription": "Dess nyckel raderas från den här servern. Chattar som använde dess modeller finns kvar och ber om en annan modell."
@@ -34,9 +32,6 @@
   "defaults": {
     "title": "Standardvärden",
     "description": "Nya chattar startar med standardmodellen. Varje chatt kan byta modell när som helst.",
-    "limitInvalid": "Ange ett belopp över 0, eller lämna tomt",
-    "limitSet": "Chattar stoppas vid ${{value}}",
-    "limitNone": "Ingen kostnadsgräns",
     "defaultModel": "Standardmodell",
     "defaultModelHelp": "Bara modeller som kan använda verktyg fungerar med assistenten.",
     "defaultModelSaved": "Standardmodellen sparades",
@@ -51,24 +46,7 @@
     "refine": "Dubbelkolla svar",
     "refineHelp": "Innan assistenten är klar granskar den sitt svar och skriver det igen, rättat. Minst en modellförfrågan till per svar, så det går långsammare och kostar mer; det första utkastet ligger hopfällt i svaret.",
     "refineOn": "Svar dubbelkollas",
-    "refineOff": "Svar dubbelkollas inte längre",
-    "spendLimit": "Kostnadsgräns per chatt (USD)",
-    "spendLimitPlaceholder": "Ingen gräns",
-    "spendLimitHelp": "En chatt stoppas när den har kostat så här mycket. Gäller bara modeller med kända priser; lokala modeller är gratis."
-  },
-  "shell": {
-    "title": "Skal",
-    "description": "Låt assistenten be om att få köra kommandon på den här servern, som den användare {{app}} körs som. Du godkänner varje kommando innan det körs, och varje kommando skrivs till granskningsloggen.",
-    "enabled": "Assistentskal",
-    "enabledHelp": "Avstängt som standard. {{app}}s egna verktyg behöver det inte.",
-    "enabledOn": "Assistentskalet slogs på",
-    "enabledOff": "Assistentskalet stängdes av",
-    "allowed": "Tillåtna program",
-    "allowedHelp": "Ett per rad. Varje program i ett kommando kontrolleras, även varje del av en pipe (<pipe/>) eller kedja (<and/>, <semi/>); andra avvisas innan du tillfrågas. Detta skyddar mot misstag, inte mot en målmedveten modell: ett tillåtet program kan starta andra, så läs varje kommando innan du godkänner det. Tomt betyder inget skal.",
-    "badName": "”{{name}}” är inte ett programnamn",
-    "badNameHelp": "Lista bara program, ett per rad, utan skaloperatorer som ; | & > eller $.",
-    "saved": "Tillåtelselistan sparades",
-    "emptied": "Tillåtelselistan tömdes"
+    "refineOff": "Svar dubbelkollas inte längre"
   },
   "tools": {
     "title": "Minne och research",
@@ -79,33 +57,6 @@
     "web": "Webbsökning",
     "webHelp": "Söker på webben med <exa>Exa</exa> och läser sidorna den hittar. Servern behöver en miljövariabel <code>EXA_API_KEY</code> innan någon sökning fungerar.",
     "skills": "Färdigheter är instruktioner som assistenten läser in när en uppgift kräver dem. Lägg till en som en mapp med en <code>SKILL.md</code>-fil i <code>assistant/skills</code> i {{app}}s datamapp."
-  },
-  "advanced": {
-    "docker": "Docker-sandlåda",
-    "dockerHelp": "Kör kommandon och redigerar filer i en isolerad behållare i stället för på den här servern. Hämtar en liten Python-avbild vid första användningen.",
-    "dockerNeeds": "Kräver att {{engine}} är redo först.",
-    "dockerNeedsFallback": "en behållarmotor",
-    "coding": "Kodningsstack",
-    "codingHelp": "Läser <code>AGENTS.md</code> och <code>CLAUDE.md</code> från <code>assistant/code-workspace</code> i {{app}}s datamapp, och läser eller skriver filer där. Att läsa är gratis; varje skrivning visar först ett Godkänn/Neka-kort.",
-    "durable": "Beständig körning (experimentell)",
-    "durableName": "Beständig körning",
-    "durableHelp": "Sparar kontrollpunkter för varje modellförfrågan och verktygsanrop, så att en avbruten chatt återupptas i stället för att upprepa betalt arbete. Kräver pgtask och en Postgres-databas (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); utan dem ändras inget. Experimentell: en krasch och återupptagning har inte testats från början till slut än.",
-    "browser": "Webbläsaragent",
-    "browserHelp": "Inte tillgänglig än: den väntar på en browser-use-version som kan installeras tillsammans med resten av servern. Håll den avstängd."
-  },
-  "review": {
-    "title": "Granska verktygsanrop",
-    "description": "En andra modell kontrollerar varje åtgärd innan den når ditt Godkänn/Neka-kort och godkänner de tydligt säkra, så att du bara ser de riskabla.",
-    "model": "Granskningsmodell",
-    "clear": "Rensa",
-    "modelHelp": "Dess leverantör ser varje anrops namn och argument, inte hela chatten. Varje kontroll är ett modellanrop till och räknas mot kostnadsgränsen.",
-    "modelSaved": "Granskningsmodellen sparades",
-    "modelOff": "Granskningen stängdes av",
-    "toggle": "Granska innan du frågar mig",
-    "toggleOn": "Granskning av verktygsanrop slogs på",
-    "toggleOff": "Granskning av verktygsanrop stängdes av",
-    "helpWithModel": "Säkra åtgärder godkänns åt dig; riskabla når fortfarande ditt kort.",
-    "helpNoModel": "Välj en granskningsmodell först."
   },
   "integrations": {
     "title": "Värdbaserade integrationer",

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
+import tempfile
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -23,11 +25,33 @@ def _parser() -> argparse.ArgumentParser:
         "--data-dir", type=Path, help=f"folder for the database ({APP.env_prefix}DATA_DIR)"
     )
     serve.add_argument("--reload", action="store_true", help="restart on code changes")
+    openapi = commands.add_parser("openapi", help="print or write the OpenAPI schema")
+    openapi.add_argument("--output", "-o", type=Path)
     return parser
+
+
+def _openapi(output: Path | None) -> int:
+    from prometheus.main import create_app
+
+    # Building the app migrates a database: give it a throwaway one.
+    with tempfile.TemporaryDirectory() as data_dir:
+        app = create_app(Settings(data_dir=Path(data_dir)))
+        spec = app.openapi()
+        app.state.db.engine.dispose()
+    # A fixed version, so a release bump doesn't make the generated client stale.
+    spec["info"]["version"] = "0"
+    text = json.dumps(spec, indent=2) + "\n"
+    if output is None:
+        print(text, end="")
+    else:
+        output.write_text(text, encoding="utf-8")
+    return 0
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.command == "openapi":
+        return _openapi(args.output)
     # The app is built by uvicorn, in a child process with --reload: the environment is
     # what reaches it.
     for name in ("host", "port", "data_dir"):

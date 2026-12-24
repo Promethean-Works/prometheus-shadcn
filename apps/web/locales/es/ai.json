@@ -19,10 +19,8 @@
     "description": "Configura los proveedores una vez y luego elige cualquiera de sus modelos en un chat.",
     "emptyTitle": "Aún no hay proveedores",
     "emptyDescription": "Añade un proveedor en la nube con una clave de API, o ejecuta Ollama, llama.cpp u otro servidor de IA local en este servidor para usar modelos en local.",
-    "test": "Probar",
     "editAria": "Editar {{name}}",
     "removeAria": "Quitar {{name}}",
-    "didntConnect": "{{name}} no se conectó",
     "couldntRemove": "No se pudo quitar",
     "removeTitle": "¿Quitar {{name}}?",
     "removeDescription": "Su clave se elimina de este servidor. Los chats que usaban sus modelos se conservan y pedirán otro modelo."
@@ -34,9 +32,6 @@
   "defaults": {
     "title": "Valores predeterminados",
     "description": "Los chats nuevos empiezan con el modelo predeterminado. Cada chat puede cambiar de modelo en cualquier momento.",
-    "limitInvalid": "Introduce una cantidad mayor que 0 o déjalo vacío",
-    "limitSet": "Los chats se detienen en ${{value}}",
-    "limitNone": "Sin límite de gasto",
     "defaultModel": "Modelo predeterminado",
     "defaultModelHelp": "Solo los modelos que pueden usar herramientas funcionan con el asistente.",
     "defaultModelSaved": "Modelo predeterminado guardado",
@@ -51,24 +46,7 @@
     "refine": "Revisar las respuestas",
     "refineHelp": "Antes de terminar, el asistente revisa su respuesta y la vuelve a escribir corregida. Al menos una petición más al modelo por respuesta, así que es más lento y caro; el primer borrador queda plegado en la respuesta.",
     "refineOn": "Las respuestas se revisan",
-    "refineOff": "Las respuestas ya no se revisan",
-    "spendLimit": "Límite de gasto por chat (USD)",
-    "spendLimitPlaceholder": "Sin límite",
-    "spendLimitHelp": "Un chat se detiene al alcanzar este coste. Solo se aplica a modelos con precios conocidos; los modelos locales son gratis."
-  },
-  "shell": {
-    "title": "Shell",
-    "description": "Permite que el asistente pida ejecutar comandos en este servidor, con el usuario con el que se ejecuta {{app}}. Apruebas cada comando antes de que se ejecute y todos quedan en el registro de auditoría.",
-    "enabled": "Shell del asistente",
-    "enabledHelp": "Desactivado de forma predeterminada. Las herramientas propias de {{app}} no lo necesitan.",
-    "enabledOn": "Shell del asistente activado",
-    "enabledOff": "Shell del asistente desactivado",
-    "allowed": "Programas permitidos",
-    "allowedHelp": "Uno por línea. Se comprueba cada programa de un comando, incluida cada parte de una tubería (<pipe/>) o cadena (<and/>, <semi/>); los demás se rechazan antes de preguntarte. Esto protege de errores, no de un modelo decidido: un programa permitido puede iniciar otros, así que lee cada comando antes de aprobarlo. Vacío significa sin shell.",
-    "badName": "“{{name}}” no es un nombre de programa",
-    "badNameHelp": "Indica solo programas, uno por línea, sin operadores de shell como ; | & > o $.",
-    "saved": "Lista de permitidos guardada",
-    "emptied": "Lista de permitidos vaciada"
+    "refineOff": "Las respuestas ya no se revisan"
   },
   "tools": {
     "title": "Memoria e investigación",
@@ -79,33 +57,6 @@
     "web": "Investigación web",
     "webHelp": "Busca en la web con <exa>Exa</exa> y lee las páginas que encuentra. El servidor necesita una variable de entorno <code>EXA_API_KEY</code> para que funcione cualquier búsqueda.",
     "skills": "Las skills son instrucciones que el asistente carga cuando una tarea las necesita. Añade una como una carpeta con un archivo <code>SKILL.md</code> en <code>assistant/skills</code>, dentro de la carpeta de datos de {{app}}."
-  },
-  "advanced": {
-    "docker": "Sandbox de Docker",
-    "dockerHelp": "Ejecuta comandos y edita archivos en un contenedor aislado en lugar de en este servidor. Descarga una imagen pequeña de Python la primera vez que se usa.",
-    "dockerNeeds": "Necesita que {{engine}} esté listo antes.",
-    "dockerNeedsFallback": "un motor de contenedores",
-    "coding": "Stack de programación",
-    "codingHelp": "Lee <code>AGENTS.md</code> y <code>CLAUDE.md</code> de <code>assistant/code-workspace</code> en la carpeta de datos de {{app}}, y lee o escribe archivos allí. Leer es gratis; cada escritura muestra antes una tarjeta Aprobar/Denegar.",
-    "durable": "Ejecución duradera (experimental)",
-    "durableName": "Ejecución duradera",
-    "durableHelp": "Guarda un punto de control en cada petición al modelo y llamada a herramienta, para que un chat interrumpido continúe en lugar de repetir trabajo de pago. Necesita pgtask y una base de datos Postgres (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); sin ellos no cambia nada. Experimental: aún no se ha probado de principio a fin un fallo y su reanudación.",
-    "browser": "Agente de navegador",
-    "browserHelp": "Aún no disponible: espera una versión de browser-use que se instale junto con el resto del servidor. Mantenlo desactivado."
-  },
-  "review": {
-    "title": "Revisar llamadas a herramientas",
-    "description": "Un segundo modelo comprueba cada acción antes de que llegue a tu tarjeta Aprobar/Denegar y aprueba las claramente seguras, para que solo veas las arriesgadas.",
-    "model": "Modelo de revisión",
-    "clear": "Borrar",
-    "modelHelp": "Su proveedor ve el nombre y los argumentos de cada llamada, no todo el chat. Cada comprobación es una llamada más al modelo y cuenta para el límite de gasto.",
-    "modelSaved": "Modelo de revisión guardado",
-    "modelOff": "Revisión desactivada",
-    "toggle": "Revisar antes de preguntarme",
-    "toggleOn": "Revisión de llamadas a herramientas activada",
-    "toggleOff": "Revisión de llamadas a herramientas desactivada",
-    "helpWithModel": "Las acciones seguras se aprueban por ti; las arriesgadas siguen llegando a tu tarjeta.",
-    "helpNoModel": "Elige primero un modelo de revisión."
   },
   "integrations": {
     "title": "Integraciones alojadas",

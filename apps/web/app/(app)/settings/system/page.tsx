@@ -1,6 +1,6 @@
 "use client"
 
-import { api, errorMessage } from "@workspace/api-client"
+import { api, errorMessage, type Schemas } from "@workspace/api-client"
 import { useTranslation } from "react-i18next"
 import {
   Card,
@@ -13,13 +13,15 @@ import { Switch } from "@workspace/ui/components/switch"
 import { toast } from "@workspace/ui/components/toast"
 import { useCallback, useEffect, useState } from "react"
 
+type SystemSettings = Schemas["SystemSettings"]
+
 export default function SystemSettingsPage() {
   const { t } = useTranslation("settings")
   const [settings, setSettings] = useState<SystemSettings | null>(null)
   const [saving, setSaving] = useState(false)
 
   const load = useCallback(async () => {
-    const { data, error } = await api.GET<SystemSettings>("/api/settings/system")
+    const { data, error } = await api.GET("/api/settings/system")
     if (data) setSettings(data)
     else toast.add({ title: errorMessage(error), type: "error" })
   }, [])
@@ -31,7 +33,7 @@ export default function SystemSettingsPage() {
   async function update(next: Partial<SystemSettings>, title: string) {
     if (!settings) return
     setSaving(true)
-    const { data, error } = await api.PUT<SystemSettings>("/api/settings/system", {
+    const { data, error } = await api.PUT("/api/settings/system", {
       body: { ...settings, ...next },
     })
     setSaving(false)
@@ -72,8 +74,4 @@ export default function SystemSettingsPage() {
       </Card>
     </div>
   )
-}
-
-type SystemSettings = {
-  terminal_enabled: boolean
 }

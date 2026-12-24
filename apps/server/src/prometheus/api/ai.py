@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import secrets
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, Field
@@ -244,26 +244,32 @@ class ProviderField(BaseModel):
     help: str | None = None
 
 
-class ProviderKindOut(BaseModel):
+class ProviderKind(BaseModel):
     id: str
     label: str
-    group: str
+    group: Literal["cloud", "local", "custom"]
     fields: list[ProviderField]
 
 
-class ProviderModelsOut(BaseModel):
+class ProviderModel(BaseModel):
+    id: str
+    name: str | None = None
+    tools: bool | None = None
+
+
+class ProviderModels(BaseModel):
     provider_id: str
     provider_name: str
-    models: list[dict]
+    models: list[ProviderModel]
 
 
 @router.get("/kinds", operation_id="listAiProviderKinds")
-def list_ai_provider_kinds(_user: AdminUser) -> list[ProviderKindOut]:
+def list_ai_provider_kinds(_user: AdminUser) -> list[ProviderKind]:
     """List available provider kinds for the add/edit form."""
     out = []
     for kind_id, info in _PROVIDER_KINDS.items():
         out.append(
-            ProviderKindOut(
+            ProviderKind(
                 id=kind_id,
                 label=info["label"],
                 group=info["group"],
@@ -276,17 +282,17 @@ def list_ai_provider_kinds(_user: AdminUser) -> list[ProviderKindOut]:
 @router.get("/models", operation_id="listAiProviderModels")
 def list_ai_provider_models(
     user: AdminUser, db: DbSession
-) -> list[ProviderModelsOut]:
+) -> list[ProviderModels]:
     """Every configured provider's models, for the model pickers."""
     rows = db.exec(select(AiProvider).order_by(AiProvider.id)).all()
     out = []
     for r in rows:
         catalog = _PROVIDER_MODELS.get(r.kind, [])
         out.append(
-            ProviderModelsOut(
+            ProviderModels(
                 provider_id=r.id,
                 provider_name=r.name,
-                models=catalog,
+                models=[ProviderModel(**m) for m in catalog],
             )
         )
     return out
@@ -296,7 +302,7 @@ def list_ai_provider_models(
 
 
 class IntegrationTransport(BaseModel):
-    type: str
+    type: Literal["stdio", "http"]
     command: str | None = None
     args: list[str] | None = None
     url: str | None = None

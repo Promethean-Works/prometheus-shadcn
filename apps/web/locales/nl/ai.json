@@ -19,10 +19,8 @@
     "description": "Stel providers eenmalig in en kies daarna in een chat een van hun modellen.",
     "emptyTitle": "Nog geen providers",
     "emptyDescription": "Voeg een cloudprovider met een API-sleutel toe, of draai Ollama, llama.cpp of een andere lokale AI-server op deze server om modellen lokaal uit te voeren.",
-    "test": "Testen",
     "editAria": "{{name}} bewerken",
     "removeAria": "{{name}} verwijderen",
-    "didntConnect": "{{name}} kon geen verbinding maken",
     "couldntRemove": "Verwijderen mislukt",
     "removeTitle": "{{name}} verwijderen?",
     "removeDescription": "De sleutel wordt van deze server verwijderd. Chats die zijn modellen gebruikten blijven bestaan en vragen om een ander model."
@@ -34,9 +32,6 @@
   "defaults": {
     "title": "Standaardwaarden",
     "description": "Nieuwe chats starten met het standaardmodel. Elke chat kan op elk moment van model wisselen.",
-    "limitInvalid": "Voer een bedrag boven 0 in, of laat het leeg",
-    "limitSet": "Chats stoppen bij ${{value}}",
-    "limitNone": "Geen bestedingslimiet",
     "defaultModel": "Standaardmodel",
     "defaultModelHelp": "Alleen modellen die tools kunnen gebruiken werken met de assistent.",
     "defaultModelSaved": "Standaardmodel opgeslagen",
@@ -51,24 +46,7 @@
     "refine": "Antwoorden dubbelchecken",
     "refineHelp": "Voordat de assistent klaar is, controleert hij zijn antwoord en schrijft het verbeterd opnieuw. Minstens één extra modelverzoek per antwoord, dus trager en duurder; de eerste versie blijft ingeklapt in het antwoord staan.",
     "refineOn": "Antwoorden worden dubbelgecheckt",
-    "refineOff": "Antwoorden worden niet meer dubbelgecheckt",
-    "spendLimit": "Bestedingslimiet per chat (USD)",
-    "spendLimitPlaceholder": "Geen limiet",
-    "spendLimitHelp": "Een chat stopt zodra hij zoveel heeft gekost. Geldt alleen voor modellen met bekende prijzen; lokale modellen zijn gratis."
-  },
-  "shell": {
-    "title": "Shell",
-    "description": "Laat de assistent vragen om commando's uit te voeren op deze server, als de gebruiker waarmee {{app}} draait. Je keurt elk commando goed voordat het draait, en elk wordt vastgelegd in het auditlog.",
-    "enabled": "Assistent-shell",
-    "enabledHelp": "Standaard uit. De eigen tools van {{app}} hebben dit niet nodig.",
-    "enabledOn": "Assistent-shell ingeschakeld",
-    "enabledOff": "Assistent-shell uitgeschakeld",
-    "allowed": "Toegestane programma's",
-    "allowedHelp": "Eén per regel. Elk programma in een commando wordt gecontroleerd, ook elk deel van een pipe (<pipe/>) of keten (<and/>, <semi/>); andere worden geweigerd voordat het je wordt gevraagd. Dit beschermt tegen vergissingen, niet tegen een vastberaden model: een toegestaan programma kan andere starten, dus lees elk commando voordat je het goedkeurt. Leeg betekent geen shell.",
-    "badName": "“{{name}}” is geen programmanaam",
-    "badNameHelp": "Vermeld alleen programma's, één per regel, zonder shell-operators zoals ; | & > of $.",
-    "saved": "Toestaanlijst opgeslagen",
-    "emptied": "Toestaanlijst geleegd"
+    "refineOff": "Antwoorden worden niet meer dubbelgecheckt"
   },
   "tools": {
     "title": "Geheugen en onderzoek",
@@ -79,33 +57,6 @@
     "web": "Webonderzoek",
     "webHelp": "Zoekt op het web met <exa>Exa</exa> en leest de pagina's die het vindt. De server heeft een omgevingsvariabele <code>EXA_API_KEY</code> nodig voordat zoeken werkt.",
     "skills": "Skills zijn instructies die de assistent laadt wanneer een taak ze nodig heeft. Voeg er een toe als map met een <code>SKILL.md</code>-bestand in <code>assistant/skills</code> in de gegevensmap van {{app}}."
-  },
-  "advanced": {
-    "docker": "Docker-sandbox",
-    "dockerHelp": "Voert commando's uit en bewerkt bestanden in een geïsoleerde container in plaats van op deze server. Haalt bij het eerste gebruik een kleine Python-image op.",
-    "dockerNeeds": "{{engine}} moet eerst gereed zijn.",
-    "dockerNeedsFallback": "een container-engine",
-    "coding": "Codeerstack",
-    "codingHelp": "Leest <code>AGENTS.md</code> en <code>CLAUDE.md</code> uit <code>assistant/code-workspace</code> in de gegevensmap van {{app}}, en leest of schrijft daar bestanden. Lezen is vrij; elke schrijfactie toont eerst een kaart Goedkeuren/Weigeren.",
-    "durable": "Duurzame uitvoering (experimenteel)",
-    "durableName": "Duurzame uitvoering",
-    "durableHelp": "Legt van elk modelverzoek en elke toolaanroep een checkpoint vast, zodat een onderbroken chat hervat in plaats van betaald werk te herhalen. Vereist pgtask en een Postgres-database (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); zonder die verandert het niets. Experimenteel: een crash en hervatting zijn nog niet end-to-end getest.",
-    "browser": "Browseragent",
-    "browserHelp": "Nog niet beschikbaar: wacht op een browser-use-release die samen met de rest van de server te installeren is. Schakel het uit."
-  },
-  "review": {
-    "title": "Toolaanroepen controleren",
-    "description": "Een tweede model controleert elke actie voordat die je kaart Goedkeuren/Weigeren bereikt en keurt de duidelijk veilige goed, zodat je alleen de riskante ziet.",
-    "model": "Controlemodel",
-    "clear": "Wissen",
-    "modelHelp": "De provider ervan ziet de naam en argumenten van elke aanroep, niet de hele chat. Elke controle is één extra modelaanroep en telt mee voor de bestedingslimiet.",
-    "modelSaved": "Controlemodel opgeslagen",
-    "modelOff": "Controle uitgeschakeld",
-    "toggle": "Controleren voordat het mij wordt gevraagd",
-    "toggleOn": "Controle van toolaanroepen ingeschakeld",
-    "toggleOff": "Controle van toolaanroepen uitgeschakeld",
-    "helpWithModel": "Veilige acties worden voor je goedgekeurd; riskante bereiken nog steeds je kaart.",
-    "helpNoModel": "Kies eerst een controlemodel."
   },
   "integrations": {
     "title": "Gehoste integraties",

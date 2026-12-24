@@ -1,12 +1,9 @@
-"""Who may call each route, and whether the routes the web UI calls exist."""
+"""Who may call each route."""
 
 import re
-from pathlib import Path
 
 from conftest import add_user
 from fastapi.testclient import TestClient
-
-WEB = Path(__file__).resolve().parents[2] / "web"
 
 PUBLIC = {"getAuthStatus", "setupAdmin", "login"}
 
@@ -30,11 +27,6 @@ USER_OPERATIONS = {
     "deleteAiConversation",
 }
 
-# Calls the AI settings page makes that the server doesn't answer yet. It goes when the
-# assistant is rebuilt as an optional feature; nothing may be added.
-KNOWN_MISSING = {
-    ("POST", "/api/ai/providers/{provider_id}/test"),
-}
 
 
 def test_routes_are_admin_only_unless_listed(admin: TestClient) -> None:
@@ -51,20 +43,3 @@ def test_routes_are_admin_only_unless_listed(admin: TestClient) -> None:
             if op not in USER_OPERATIONS:
                 assert user.request(method, url).status_code == 403, f"{op} must be admin-only"
     assert seen >= PUBLIC | USER_OPERATIONS
-
-
-def test_the_server_answers_what_the_ui_calls(admin: TestClient) -> None:
-    served = {
-        (method.upper(), path)
-        for path, item in admin.app.openapi()["paths"].items()
-        for method in item
-    }
-    call = re.compile(r"\.(GET|POST|PUT|PATCH|DELETE)(?:<[^()]*>)?\(\s*[\"`](/api/[^\"`]+)[\"`]")
-    called = {
-        match.groups()
-        for folder in ("app", "components", "lib")
-        for file in (WEB / folder).rglob("*.ts*")
-        for match in call.finditer(file.read_text(encoding="utf-8"))
-    }
-    assert len(called) > 20, "the pattern no longer finds the UI's calls"
-    assert called - served == KNOWN_MISSING

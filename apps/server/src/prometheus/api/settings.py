@@ -7,8 +7,9 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field, ValidationError
+from sqlmodel import Session
 
-from prometheus.auth.deps import AdminUser, Authed, DbSession, require_admin
+from prometheus.auth.deps import Authed, DbSession, require_admin
 from prometheus.db.models import Setting
 
 log = logging.getLogger(__name__)
@@ -63,6 +64,7 @@ def set_appearance(
 # --------------------------------------------------------------------------- system
 
 SYSTEM_KEY = "system"
+AI_KEY = "ai"
 
 
 class SystemSettings(BaseModel):
@@ -70,17 +72,29 @@ class SystemSettings(BaseModel):
     """Whether the terminal is available to users."""
 
 
+def _load[Model: BaseModel](db: Session, key: str, model: type[Model]) -> Model:
+    """A host-wide section, or its defaults when it was never saved or is invalid."""
+    row = db.get(Setting, key)
+    if row is None:
+        return model()
+    try:
+        return model.model_validate_json(row.value)
+    except ValidationError:
+        log.warning("ignoring invalid %s settings", key)
+        return model()
+
+
+def _save(db: Session, key: str, value: BaseModel) -> None:
+    row = db.get(Setting, key) or Setting(key=key, value="", user_id=None)
+    row.value = value.model_dump_json()
+    db.add(row)
+    db.commit()
+
+
 @router.get("/system", operation_id="getSystemSettings")
 def get_system(db: DbSession) -> SystemSettings:
     """Return host-wide system settings."""
-    row = db.get(Setting, SYSTEM_KEY)
-    if row is None:
-        return SystemSettings()
-    try:
-        return SystemSettings.model_validate_json(row.value)
-    except ValidationError:
-        log.warning("ignoring invalid system settings")
-        return SystemSettings()
+    return _load(db, SYSTEM_KEY, SystemSettings)
 
 
 @router.put(
@@ -90,10 +104,7 @@ def get_system(db: DbSession) -> SystemSettings:
 )
 def set_system(body: SystemSettings, db: DbSession) -> SystemSettings:
     """Save host-wide system settings (admins only)."""
-    row = db.get(Setting, SYSTEM_KEY) or Setting(key=SYSTEM_KEY, value="", user_id=None)
-    row.value = body.model_dump_json()
-    db.add(row)
-    db.commit()
+    _save(db, SYSTEM_KEY, body)
     return body
 
 
@@ -120,12 +131,13 @@ class AiSettings(BaseModel):
 
 
 @router.get("/ai", operation_id="getAiSettings")
-def get_ai() -> AiSettings:
+def get_ai(db: DbSession) -> AiSettings:
     """Return host-wide AI settings."""
-    return AiSettings()
+    return _load(db, AI_KEY, AiSettings)
 
 
 @router.put("/ai", operation_id="setAiSettings", dependencies=[require_admin])
-def set_ai(_body: AiSettings, _user: AdminUser) -> AiSettings:
+def set_ai(body: AiSettings, db: DbSession) -> AiSettings:
     """Save host-wide AI settings (admins only)."""
-    return AiSettings()
+    _save(db, AI_KEY, body)
+    return body

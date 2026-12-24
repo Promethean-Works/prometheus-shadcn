@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -16,3 +17,12 @@ def test_serve_options_reach_the_app(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert app == "prometheus.main:create_app"
     assert (kwargs["host"], kwargs["port"]) == ("127.0.0.2", 9001)
     assert Settings().data_dir == tmp_path
+
+
+def test_openapi_writes_the_schema_without_touching_data(
+    tmp_path: Path, default_data_dir: Path
+) -> None:
+    out = tmp_path / "openapi.json"
+    cli.main(["openapi", "--output", str(out)])
+    assert "/api/users" in json.loads(out.read_text())["paths"]
+    assert not default_data_dir.exists()

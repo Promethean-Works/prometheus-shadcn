@@ -7,7 +7,6 @@ import {
   CloudIcon,
   CpuIcon,
   PencilIcon,
-  PlugZapIcon,
   PlusIcon,
   Trash2Icon,
 } from "lucide-react"
@@ -78,7 +77,6 @@ import { toast } from "@workspace/ui/components/toast"
 import { ModelPicker } from "@/components/assistant/model-picker"
 import { useModels, type ModelRef } from "@/components/assistant/use-models"
 import { useAuth } from "@/components/auth-provider"
-import { useCapability } from "@/components/capabilities-provider"
 import { IntegrationDialog } from "@/components/settings/ai-integration-dialog"
 import {
   ProviderDialog,
@@ -176,41 +174,20 @@ function ProvidersCard({ onChanged }: { onChanged: () => void }) {
   const [providers, setProviders] = React.useState<Provider[] | null>(null)
   const [editing, setEditing] = React.useState<ProviderEditing>(null)
   const [removing, setRemoving] = React.useState<Provider | null>(null)
-  const [testing, setTesting] = React.useState<string | null>(null)
-
   const load = React.useCallback(async () => {
-    const { data } = await api.GET<Provider[]>("/api/ai/providers")
+    const { data } = await api.GET("/api/ai/providers")
     setProviders(data ?? [])
   }, [])
 
   React.useEffect(() => {
     void api
-      .GET<ProviderKind[]>("/api/ai/kinds")
+      .GET("/api/ai/kinds")
       .then(({ data }) => setKinds(data ?? []))
     void load()
   }, [load])
 
   const kindOf = (id: string) => kinds.find((k) => k.id === id)
   const local = useLocalAiServers(kinds)
-
-  async function test(p: Provider) {
-    setTesting(p.id)
-    const { data, error } = await api.POST<{ ok: boolean; message: string }>(
-      "/api/ai/providers/{provider_id}/test",
-      {
-        params: { path: { provider_id: p.id } },
-      }
-    )
-    setTesting(null)
-    if (data?.ok)
-      toast.add({ type: "success", title: p.name, description: data.message })
-    else
-      toast.add({
-        type: "error",
-        title: t("providers.didntConnect", { name: p.name }),
-        description: data?.message ?? errorMessage(error),
-      })
-  }
 
   async function remove(p: Provider) {
     setRemoving(null)
@@ -232,12 +209,10 @@ function ProvidersCard({ onChanged }: { onChanged: () => void }) {
     onChanged()
   }
 
-  async function saved(p: Provider) {
-    const added = !editing?.provider
+  async function saved() {
     setEditing(null)
     await load()
     onChanged()
-    if (added) void test(p)
   }
 
   return (
@@ -291,15 +266,6 @@ function ProvidersCard({ onChanged }: { onChanged: () => void }) {
                   </ItemDescription>
                 </ItemContent>
                 <ItemActions>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => void test(p)}
-                    disabled={testing === p.id}
-                  >
-                    {testing === p.id ? <Spinner /> : <PlugZapIcon />}
-                    {t("providers.test")}
-                  </Button>
                   <Button
                     variant="ghost"
                     size="icon-sm"
@@ -369,7 +335,7 @@ function useAiSettings(version: number) {
   const [settings, setSettings] = React.useState<AiSettings | null>(null)
 
   React.useEffect(() => {
-    void api.GET<AiSettings>("/api/settings/ai").then(({ data }) => {
+    void api.GET("/api/settings/ai").then(({ data }) => {
       if (data) setSettings(data)
     })
   }, [version])
@@ -378,7 +344,7 @@ function useAiSettings(version: number) {
     async (next, message) => {
       const previous = settings
       setSettings(next)
-      const { data, error } = await api.PUT<AiSettings>("/api/settings/ai", {
+      const { data, error } = await api.PUT("/api/settings/ai", {
         body: next,
       })
       if (data) {
@@ -409,33 +375,9 @@ function DefaultsCard({
 }) {
   const { t } = useTranslation("ai")
   const { providers, reload } = useModels()
-  const [limit, setLimit] = React.useState("")
-  const savedLimit = settings?.spend_limit_usd
-
-  React.useEffect(() => {
-    setLimit(savedLimit ? String(savedLimit) : "")
-  }, [savedLimit])
-
   React.useEffect(() => {
     if (version > 0) void reload()
   }, [version, reload])
-
-  function saveLimit() {
-    if (!settings) return
-    const value = limit.trim() === "" ? null : Number(limit)
-    if (value !== null && (!Number.isFinite(value) || value <= 0)) {
-      toast.add({
-        type: "error",
-        title: t("defaults.limitInvalid"),
-      })
-      return
-    }
-    if (value === (settings.spend_limit_usd ?? null)) return
-    void save(
-      { ...settings, spend_limit_usd: value },
-      value ? t("defaults.limitSet", { value }) : t("defaults.limitNone")
-    )
-  }
 
   if (!providers?.length && settings !== null) return null
 
@@ -542,138 +484,6 @@ function DefaultsCard({
                 }
               />
             </Field>
-            <Field>
-              <FieldLabel htmlFor="spend-limit">
-                {t("defaults.spendLimit")}
-              </FieldLabel>
-              <Input
-                id="spend-limit"
-                inputMode="decimal"
-                value={limit}
-                placeholder={t("defaults.spendLimitPlaceholder")}
-                onChange={(e) => setLimit(e.target.value)}
-                onBlur={saveLimit}
-                onKeyDown={(e) => e.key === "Enter" && saveLimit()}
-                className="max-w-40"
-              />
-              <FieldDescription>
-                {t("defaults.spendLimitHelp")}
-              </FieldDescription>
-            </Field>
-          </FieldGroup>
-        )}
-      </CardContent>
-    </Card>
-  )
-}
-
-/** Splits what the admin typed into program names: spaces, commas or new lines. */
-function parseCommands(text: string): string[] {
-  return [...new Set(text.split(/[\s,]+/).filter(Boolean))]
-}
-
-function ShellCard({
-  settings,
-  save,
-}: {
-  settings: AiSettings | null
-  save: SaveAi
-}) {
-  const { t } = useTranslation("ai")
-  const where = useCapability("assistant.shell")
-  const [text, setText] = React.useState("")
-  const saved = settings
-    ? (settings.shell_commands ?? []).join("\n")
-    : undefined
-
-  React.useEffect(() => {
-    if (saved !== undefined) setText(saved)
-  }, [saved])
-
-  function saveCommands() {
-    if (!settings) return
-    const commands = parseCommands(text)
-    const bad = commands.find((c) => /[;&|<>()`$]/.test(c))
-    if (bad) {
-      toast.add({
-        type: "error",
-        title: t("shell.badName", { name: bad }),
-        description: t("shell.badNameHelp"),
-      })
-      return
-    }
-    if (commands.join("\n") === saved) {
-      setText(saved)
-      return
-    }
-    void save(
-      { ...settings, shell_commands: commands },
-      commands.length ? t("shell.saved") : t("shell.emptied")
-    )
-  }
-
-  if (where?.status !== "ready") return null
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("shell.title")}</CardTitle>
-        <CardDescription>{t("shell.description")}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        {settings === null ? (
-          <Skeleton className="h-24 w-full" />
-        ) : (
-          <FieldGroup>
-            <Field orientation="horizontal">
-              <FieldContent>
-                <FieldLabel htmlFor="shell-enabled">
-                  {t("shell.enabled")}
-                </FieldLabel>
-                <FieldDescription>
-                  {t("shell.enabledHelp")}
-                  {where.detail && ` ${where.detail}.`}
-                </FieldDescription>
-              </FieldContent>
-              <Switch
-                id="shell-enabled"
-                checked={settings.shell_enabled}
-                onCheckedChange={(checked) =>
-                  void save(
-                    { ...settings, shell_enabled: checked },
-                    checked ? t("shell.enabledOn") : t("shell.enabledOff")
-                  )
-                }
-              />
-            </Field>
-            <Field data-disabled={!settings.shell_enabled || undefined}>
-              <FieldLabel htmlFor="shell-commands">
-                {t("shell.allowed")}
-              </FieldLabel>
-              <Textarea
-                id="shell-commands"
-                value={text}
-                disabled={!settings.shell_enabled}
-                onChange={(e) => setText(e.target.value)}
-                onBlur={saveCommands}
-                rows={6}
-                spellCheck={false}
-                // The shared Textarea grows with its content; a long allowlist
-                // made the page scroll for a screen. Keep it at six lines.
-                className="[field-sizing:fixed] max-h-48 font-mono"
-              />
-              <FieldDescription>
-                <Trans
-                  i18nKey="shell.allowedHelp"
-                  ns="ai"
-                  components={{
-                    pipe: <code>|</code>,
-                    and: <code>&amp;&amp;</code>,
-                    semi: <code>;</code>,
-                  }}
-                />
-              </FieldDescription>
-            </Field>
           </FieldGroup>
         )}
       </CardContent>
@@ -716,10 +526,6 @@ function ToggleRow({
 type ToggleKey =
   | "memory_enabled"
   | "web_research_enabled"
-  | "docker_sandbox_enabled"
-  | "durable_execution_enabled"
-  | "coding_stack_enabled"
-  | "browser_use_enabled"
 
 function useToggle(settings: AiSettings | null, save: SaveAi) {
   const { t } = useTranslation("ai")
@@ -797,169 +603,6 @@ function ToolsCard({
   )
 }
 
-/** Opt-in features that need extra setup on the server. */
-function AdvancedCard({
-  settings,
-  save,
-}: {
-  settings: AiSettings | null
-  save: SaveAi
-}) {
-  const { t } = useTranslation("ai")
-  const containers = useCapability("containers")
-  const containersReady = containers?.status === "ready"
-  const toggle = useToggle(settings, save)
-  return (
-    // The section heading above names it; a card title would repeat it.
-    <Card>
-      <CardContent>
-        {settings === null ? (
-          <Skeleton className="h-32 w-full" />
-        ) : (
-          <FieldGroup>
-            <ToggleRow
-              id="docker-sandbox-enabled"
-              label={t("advanced.docker")}
-              checked={settings.docker_sandbox_enabled}
-              // Let an admin turn it off even when the engine went away.
-              disabled={!containersReady && !settings.docker_sandbox_enabled}
-              onChange={toggle("docker_sandbox_enabled", t("advanced.docker"))}
-            >
-              {t("advanced.dockerHelp")}
-              {!containersReady &&
-                ` ${t("advanced.dockerNeeds", {
-                  engine:
-                    containers?.label ?? t("advanced.dockerNeedsFallback"),
-                })}`}
-            </ToggleRow>
-            <ToggleRow
-              id="coding-stack-enabled"
-              label={t("advanced.coding")}
-              checked={settings.coding_stack_enabled}
-              onChange={toggle("coding_stack_enabled", t("advanced.coding"))}
-            >
-              <Trans
-                i18nKey="advanced.codingHelp"
-                ns="ai"
-                components={{ code: <code /> }}
-              />
-            </ToggleRow>
-            <ToggleRow
-              id="durable-execution-enabled"
-              label={t("advanced.durable")}
-              checked={settings.durable_execution_enabled}
-              onChange={toggle(
-                "durable_execution_enabled",
-                t("advanced.durableName")
-              )}
-            >
-              <Trans
-                i18nKey="advanced.durableHelp"
-                ns="ai"
-                components={{ code: <code /> }}
-              />
-            </ToggleRow>
-            {/* Hidden until it works (docs/plans/release-0.1.0.md §4): nothing
-                provides the browser tool yet, so the switch only shows when an
-                old setting left it on, to let you turn it off. */}
-            {settings.browser_use_enabled && (
-              <ToggleRow
-                id="browser-use-enabled"
-                label={t("advanced.browser")}
-                checked
-                onChange={toggle("browser_use_enabled", t("advanced.browser"))}
-              >
-                {t("advanced.browserHelp")}
-              </ToggleRow>
-            )}
-          </FieldGroup>
-        )}
-      </CardContent>
-    </Card>
-  )
-}
-
-function ReviewCard({
-  settings,
-  save,
-}: {
-  settings: AiSettings | null
-  save: SaveAi
-}) {
-  const { t } = useTranslation("ai")
-  const { providers } = useModels()
-
-  function saveModel(ref: ModelRef | null) {
-    if (!settings || ref === settings.review_model) return
-    void save(
-      {
-        ...settings,
-        review_model: ref,
-        // No model means nothing can review; keep the two in step.
-        review_tool_calls: ref ? settings.review_tool_calls : false,
-      },
-      ref ? t("review.modelSaved") : t("review.modelOff")
-    )
-  }
-
-  // Nothing to pick from until a provider exists; Providers above says so.
-  if (!providers?.length && settings !== null) return null
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("review.title")}</CardTitle>
-        <CardDescription>{t("review.description")}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        {settings === null ? (
-          <Skeleton className="h-24 w-full" />
-        ) : (
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="review-model">
-                {t("review.model")}
-              </FieldLabel>
-              <div className="flex gap-2">
-                <ModelPicker
-                  id="review-model"
-                  variant="field"
-                  className="flex-1"
-                  providers={providers}
-                  value={settings.review_model}
-                  onChange={saveModel}
-                />
-                {settings.review_model && (
-                  <Button variant="outline" onClick={() => saveModel(null)}>
-                    {t("review.clear")}
-                  </Button>
-                )}
-              </div>
-              <FieldDescription>{t("review.modelHelp")}</FieldDescription>
-            </Field>
-            <ToggleRow
-              id="review-tool-calls"
-              label={t("review.toggle")}
-              checked={settings.review_tool_calls}
-              disabled={!settings.review_model && !settings.review_tool_calls}
-              onChange={(checked) =>
-                void save(
-                  { ...settings, review_tool_calls: checked },
-                  checked ? t("review.toggleOn") : t("review.toggleOff")
-                )
-              }
-            >
-              {settings.review_model
-                ? t("review.helpWithModel")
-                : t("review.helpNoModel")}
-            </ToggleRow>
-          </FieldGroup>
-        )}
-      </CardContent>
-    </Card>
-  )
-}
-
 function IntegrationsCard() {
   const { t } = useTranslation("ai")
   const [kinds, setKinds] = React.useState<IntegrationKind[]>([])
@@ -976,8 +619,8 @@ function IntegrationsCard() {
   React.useEffect(() => {
     void (async () => {
       const [k, i] = await Promise.all([
-        api.GET<IntegrationKind[]>("/api/ai/integrations/kinds"),
-        api.GET<Integration[]>("/api/ai/integrations"),
+        api.GET("/api/ai/integrations/kinds"),
+        api.GET("/api/ai/integrations"),
       ])
       setKinds(k.data ?? [])
       setIntegrations(i.data ?? [])
@@ -1121,7 +764,6 @@ function IntegrationsCard() {
 const SECTIONS = [
   { id: "models", title: "sections.models" },
   { id: "tools", title: "sections.tools" },
-  { id: "advanced", title: "sections.advanced" },
 ] as const satisfies readonly { id: string; title: ParseKeys<"ai"> }[]
 
 function Section({
@@ -1189,7 +831,6 @@ export function AiSettingsView() {
       >
         <ProvidersCard onChanged={() => setVersion((v) => v + 1)} />
         <DefaultsCard version={version} settings={settings} save={save} />
-        <ReviewCard settings={settings} save={save} />
       </Section>
       <Section
         id="tools"
@@ -1198,14 +839,6 @@ export function AiSettingsView() {
       >
         <ToolsCard settings={settings} save={save} />
         <IntegrationsCard />
-        <ShellCard settings={settings} save={save} />
-      </Section>
-      <Section
-        id="advanced"
-        title={t("sections.advanced")}
-        description={t("sections.advancedDescription")}
-      >
-        <AdvancedCard settings={settings} save={save} />
       </Section>
     </div>
   )

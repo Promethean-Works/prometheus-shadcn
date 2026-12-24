@@ -64,6 +64,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         factory=True,
         host=settings.host,
         port=settings.port,
+        # An open event stream would otherwise hold up shutdown until its job ends.
+        timeout_graceful_shutdown=5,
         reload=args.reload,
         reload_dirs=[str(Path(__file__).parent)] if args.reload else None,
     )

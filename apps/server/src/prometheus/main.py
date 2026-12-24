@@ -14,7 +14,7 @@ from sqlmodel import Session
 
 from prometheus import __version__
 from prometheus.ai_secrets import encrypt_plaintext_secrets
-from prometheus.api import ai, audit, auth, system, users
+from prometheus.api import ai, audit, auth, jobs, system, users
 from prometheus.api.settings import router as settings_router
 from prometheus.api.update import router as update_router
 from prometheus.auth.deps import require_admin, require_user
@@ -23,6 +23,7 @@ from prometheus.config import Settings as SettingsConfig
 from prometheus.crypto import SecretBox
 from prometheus.db import create_database
 from prometheus.identity import APP
+from prometheus.jobs import JobManager
 from prometheus.security_headers import JsonBodyLimitMiddleware, SecurityHeadersMiddleware
 
 log = logging.getLogger(__name__)
@@ -31,7 +32,9 @@ log = logging.getLogger(__name__)
 @contextlib.asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.login_throttle = LoginThrottle()
+    app.state.jobs = JobManager()
     yield
+    await app.state.jobs.shutdown()
 
 
 def create_app(settings: SettingsConfig | None = None) -> FastAPI:
@@ -64,6 +67,7 @@ def create_app(settings: SettingsConfig | None = None) -> FastAPI:
     app.include_router(system.router, prefix="/api", dependencies=[require_user])
     app.include_router(users.router, prefix="/api", dependencies=[require_user])
     app.include_router(audit.router, prefix="/api", dependencies=[require_user])
+    app.include_router(jobs.router, prefix="/api", dependencies=[require_user])
     # Conversations require a session; providers are admin only.
     app.include_router(ai.router, prefix="/api", dependencies=[require_user])
 

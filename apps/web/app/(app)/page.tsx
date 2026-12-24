@@ -2,6 +2,7 @@
 
 import { Area, AreaChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis } from "recharts"
 
+import { APP } from "@/lib/app"
 import { Badge } from "@workspace/ui/components/badge"
 import {
   Card,
@@ -82,7 +83,7 @@ export default function DashboardPage() {
       <div className="space-y-2">
         <h1 className="text-2xl font-bold">Dashboard</h1>
         <p className="text-muted-foreground">
-          An overview of your Promethean Works services.
+          {APP.description}
         </p>
       </div>
 

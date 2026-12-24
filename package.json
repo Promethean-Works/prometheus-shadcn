@@ -11,7 +11,8 @@
     "format": "turbo format",
     "typecheck": "turbo typecheck",
     "gen:theme": "node scripts/gen-theme-css.mjs",
-    "gen:api": "cd apps/server && uv run prometheus openapi --output ../../packages/api-client/openapi.json && cd ../.. && pnpm --filter @workspace/api-client generate"
+    "gen:api": "cd apps/server && uv run prometheus openapi --output ../../packages/api-client/openapi.json && cd ../.. && pnpm --filter @workspace/api-client generate",
+    "create-app": "node scripts/create-app.mjs"
   },
   "devDependencies": {
     "@workspace/eslint-config": "workspace:*",

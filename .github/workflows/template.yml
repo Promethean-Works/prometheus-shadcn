@@ -1,0 +1,43 @@
+name: Template
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  create-app:
+    name: A new app passes its own checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: node scripts/create-app.mjs "$RUNNER_TEMP/demo" --name Demo --slug demo-app --repo acme/demo
+      - name: Check it
+        working-directory: ${{ runner.temp }}/demo
+        run: |
+          pnpm install --frozen-lockfile
+          git add -A
+          pnpm gen:api
+          git diff --exit-code -- packages/api-client
+          pnpm lint
+          pnpm check:i18n
+          pnpm typecheck
+          pnpm build
+          cd apps/server
+          uv run ruff check .
+          uv run pytest -q
+      - name: An app with every feature off still passes its server tests
+        run: |
+          node scripts/create-app.mjs "$RUNNER_TEMP/bare" --name Bare --slug bare --repo acme/bare --features ""
+          cd "$RUNNER_TEMP/bare/apps/server"
+          uv run pytest -q

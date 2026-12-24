@@ -4,7 +4,9 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from prometheus import features
 from prometheus.config import Settings
+from prometheus.identity import APP
 from prometheus.main import create_app
 
 ADMIN = {"username": "admin", "password": "correct horse battery"}
@@ -14,13 +16,14 @@ ADMIN = {"username": "admin", "password": "correct horse battery"}
 def default_data_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """Whatever ignores the settings it is given lands here, never in real data."""
     path = tmp_path / "default-data"
-    monkeypatch.setenv("PROMETHEUS_DATA_DIR", str(path))
+    monkeypatch.setenv(f"{APP.env_prefix}DATA_DIR", str(path))
     return path
 
 
 @pytest.fixture
 def app(tmp_path: Path) -> FastAPI:
-    return create_app(Settings(data_dir=tmp_path / "data"))
+    # Every feature's code is tested, whatever this app turns on.
+    return create_app(Settings(data_dir=tmp_path / "data"), enabled=features.available())
 
 
 @pytest.fixture

@@ -122,7 +122,8 @@
     "updates": "업데이트",
     "audit": "감사 로그",
     "mcp": "MCP",
-    "automation": "자동화"
+    "automation": "자동화",
+    "onboarding": "설정 안내"
   },
   "audit": {
     "title": "감사 로그",
@@ -176,5 +177,14 @@
       "succeeded": "성공",
       "failed": "실패"
     }
+  },
+  "onboarding": {
+    "title": "앱 설정하기",
+    "step": "{{total}}단계 중 {{step}}단계",
+    "skip": "건너뛰기",
+    "back": "뒤로",
+    "next": "다음",
+    "finish": "마침",
+    "adminOnly": "관리자만 설정 안내를 실행할 수 있어요."
   }
 }

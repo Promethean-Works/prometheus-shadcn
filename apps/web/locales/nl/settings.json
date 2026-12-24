@@ -122,7 +122,8 @@
     "updates": "Updates",
     "audit": "Auditlog",
     "mcp": "MCP",
-    "automation": "Automatisering"
+    "automation": "Automatisering",
+    "onboarding": "Installatiegids"
   },
   "audit": {
     "title": "Auditlog",
@@ -176,5 +177,14 @@
       "succeeded": "Geslaagd",
       "failed": "Mislukt"
     }
+  },
+  "onboarding": {
+    "title": "Stel de app in",
+    "step": "Stap {{step}} van {{total}}",
+    "skip": "Overslaan",
+    "back": "Terug",
+    "next": "Volgende",
+    "finish": "Voltooien",
+    "adminOnly": "Alleen beheerders kunnen de gids doorlopen."
   }
 }

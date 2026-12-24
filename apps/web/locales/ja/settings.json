@@ -122,7 +122,8 @@
     "updates": "アップデート",
     "audit": "監査ログ",
     "mcp": "MCP",
-    "automation": "自動化"
+    "automation": "自動化",
+    "onboarding": "セットアップガイド"
   },
   "audit": {
     "title": "監査ログ",
@@ -176,5 +177,14 @@
       "succeeded": "成功",
       "failed": "失敗"
     }
+  },
+  "onboarding": {
+    "title": "アプリを設定する",
+    "step": "ステップ {{step}} / {{total}}",
+    "skip": "スキップ",
+    "back": "戻る",
+    "next": "次へ",
+    "finish": "完了",
+    "adminOnly": "セットアップガイドは管理者のみ利用できます。"
   }
 }

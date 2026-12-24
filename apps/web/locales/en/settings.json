@@ -133,7 +133,8 @@
     "updates": "Updates",
     "audit": "Audit log",
     "mcp": "MCP",
-    "automation": "Automation"
+    "automation": "Automation",
+    "onboarding": "Setup guide"
   },
   "audit": {
     "title": "Audit log",
@@ -187,5 +188,14 @@
       "succeeded": "Succeeded",
       "failed": "Failed"
     }
+  },
+  "onboarding": {
+    "title": "Set up the app",
+    "step": "Step {{step}} of {{total}}",
+    "skip": "Skip setup",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "adminOnly": "Only admins can run the setup guide."
   }
 }

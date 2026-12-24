@@ -122,7 +122,8 @@
     "updates": "Cập nhật",
     "audit": "Nhật ký",
     "mcp": "MCP",
-    "automation": "Tự động hóa"
+    "automation": "Tự động hóa",
+    "onboarding": "Hướng dẫn thiết lập"
   },
   "audit": {
     "title": "Nhật ký kiểm tra",
@@ -176,5 +177,14 @@
       "succeeded": "Thành công",
       "failed": "Thất bại"
     }
+  },
+  "onboarding": {
+    "title": "Thiết lập ứng dụng",
+    "step": "Bước {{step}}/{{total}}",
+    "skip": "Bỏ qua",
+    "back": "Quay lại",
+    "next": "Tiếp",
+    "finish": "Hoàn tất",
+    "adminOnly": "Chỉ quản trị viên chạy được hướng dẫn này."
   }
 }

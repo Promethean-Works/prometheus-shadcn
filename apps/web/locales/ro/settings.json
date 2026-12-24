@@ -124,7 +124,8 @@
     "updates": "Actualizări",
     "audit": "Audit",
     "mcp": "MCP",
-    "automation": "Automatizare"
+    "automation": "Automatizare",
+    "onboarding": "Ghid de configurare"
   },
   "audit": {
     "title": "Jurnal de audit",
@@ -178,5 +179,14 @@
       "succeeded": "Reușit",
       "failed": "Eșuat"
     }
+  },
+  "onboarding": {
+    "title": "Configurează aplicația",
+    "step": "Pasul {{step}} din {{total}}",
+    "skip": "Omite",
+    "back": "Înapoi",
+    "next": "Înainte",
+    "finish": "Finalizează",
+    "adminOnly": "Doar administratorii pot folosi ghidul."
   }
 }

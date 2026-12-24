@@ -52,3 +52,7 @@ Then replace the logo in `apps/web/components/logo.tsx` and `apps/web/app/icon.s
 module in `apps/server/src/prometheus/features` (its routes and assistant tools) plus one in
 `apps/web/features` (its navigation and settings pages). An assistant tool that changes
 anything must set `requires_approval=True`.
+
+The optional features are `assistant` (chat with your own model provider, admins only),
+`updates` (self-update), `mcp_server` (lets other AI tools use the app), `automation`
+(schedules and webhooks), `onboarding` (a first-run guide) and `shell`.

@@ -122,7 +122,8 @@
     "updates": "Güncellemeler",
     "audit": "Denetim",
     "mcp": "MCP",
-    "automation": "Otomasyon"
+    "automation": "Otomasyon",
+    "onboarding": "Kurulum rehberi"
   },
   "audit": {
     "title": "Denetim günlüğü",
@@ -176,5 +177,14 @@
       "succeeded": "Başarılı",
       "failed": "Başarısız"
     }
+  },
+  "onboarding": {
+    "title": "Uygulamayı ayarlayın",
+    "step": "Adım {{step}} / {{total}}",
+    "skip": "Atla",
+    "back": "Geri",
+    "next": "İleri",
+    "finish": "Bitir",
+    "adminOnly": "Kurulum rehberini yalnızca yöneticiler kullanabilir."
   }
 }

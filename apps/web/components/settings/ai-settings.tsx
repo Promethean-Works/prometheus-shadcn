@@ -168,7 +168,7 @@ export function AddMenu({
   )
 }
 
-function ProvidersCard({ onChanged }: { onChanged: () => void }) {
+export function ProvidersCard({ onChanged }: { onChanged: () => void }) {
   const { t } = useTranslation("ai")
   const [kinds, setKinds] = React.useState<ProviderKind[]>([])
   const [providers, setProviders] = React.useState<Provider[] | null>(null)

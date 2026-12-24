@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import getpass
 import json
 import os
+import sys
 import tempfile
 from collections.abc import Sequence
 from pathlib import Path
@@ -25,6 +27,13 @@ def _parser() -> argparse.ArgumentParser:
         "--data-dir", type=Path, help=f"folder for the database ({APP.env_prefix}DATA_DIR)"
     )
     serve.add_argument("--reload", action="store_true", help="restart on code changes")
+    reset = commands.add_parser(
+        "reset-password", help="set a user's password, for when nobody can sign in"
+    )
+    reset.add_argument("username")
+    reset.add_argument(
+        "--data-dir", type=Path, help=f"folder for the database ({APP.env_prefix}DATA_DIR)"
+    )
     openapi = commands.add_parser("openapi", help="print or write the OpenAPI schema")
     openapi.add_argument("--output", "-o", type=Path)
     return parser
@@ -50,10 +59,62 @@ def _openapi(output: Path | None) -> int:
     return 0
 
 
+def _read_password() -> str:
+    """Ask twice at a terminal, or take one line from a pipe. Never a command argument."""
+    if not sys.stdin.isatty():
+        return sys.stdin.readline().rstrip("\r\n")
+    password = getpass.getpass("New password: ")
+    if getpass.getpass("Repeat it: ") != password:
+        raise ValueError("The passwords don't match")
+    return password
+
+
+def _reset_password(username: str, data_dir: Path | None) -> int:
+    from sqlmodel import Session, select
+
+    from prometheus import audit
+    from prometheus.auth import service
+    from prometheus.db.engine import create_database
+    from prometheus.db.models import User
+
+    settings = Settings() if data_dir is None else Settings(data_dir=data_dir)
+    # Opening a database creates it: a wrong folder must not look like an empty install.
+    if not settings.database_path.is_file():
+        print(f"No database at {settings.database_path}. Use --data-dir.", file=sys.stderr)
+        return 1
+    db = create_database(settings)
+    try:
+        db.migrate()
+        with Session(db.engine) as session:
+            user = session.exec(select(User).where(User.username == username)).first()
+            if user is None:
+                admins = session.exec(select(User.username).where(User.is_admin)).all()
+                print(
+                    f"No user {username!r}. Admins: {', '.join(admins) or 'none'}",
+                    file=sys.stderr,
+                )
+                return 1
+            try:
+                password = _read_password()
+                if len(password) > 256:
+                    raise ValueError("Password must be at most 256 characters")
+                service.set_password(session, user, password)
+            except ValueError as error:
+                print(error, file=sys.stderr)
+                return 1
+            audit.record(session, "cli", "user.password_reset", username)
+    finally:
+        db.engine.dispose()
+    print(f"Password changed. {username} is signed out everywhere.")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     if args.command == "openapi":
         return _openapi(args.output)
+    if args.command == "reset-password":
+        return _reset_password(args.username, args.data_dir)
     # The app is built by uvicorn, in a child process with --reload: the environment is
     # what reaches it.
     for name in ("host", "port", "data_dir"):

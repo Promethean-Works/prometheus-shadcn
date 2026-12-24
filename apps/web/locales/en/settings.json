@@ -39,6 +39,14 @@
     "file": "File",
     "help": "<code>athena config check</code> on the server shows what's wrong with it, with line numbers. The version before the last save is kept next to it as <code>athena.json.bak</code>."
   },
+  "system": {
+    "title": "System",
+    "description": "Host-wide system settings.",
+    "saveFailed": "Couldn't save system settings.",
+    "terminal": {
+      "label": "Terminal"
+    }
+  },
   "updates": {
     "title": "Updates",
     "description": "Athena checks for a new release once a day (the switch above). Updating restarts Athena; your apps keep running.",

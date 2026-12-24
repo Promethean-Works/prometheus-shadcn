@@ -2,16 +2,14 @@
 
 from __future__ import annotations
 
-import json
 import logging
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter
 from pydantic import BaseModel, Field, ValidationError
-from sqlmodel import select
 
-from prometheus.auth.deps import Authed, DbSession, AdminUser, require_admin
-from prometheus.db.models import User
+from prometheus.auth.deps import AdminUser, Authed, DbSession, require_admin
+from prometheus.db.models import Setting
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/settings", tags=["settings"])
@@ -64,15 +62,25 @@ def set_appearance(
 
 # --------------------------------------------------------------------------- system
 
+SYSTEM_KEY = "system"
+
+
 class SystemSettings(BaseModel):
     terminal_enabled: bool = True
     """Whether the terminal is available to users."""
 
 
 @router.get("/system", operation_id="getSystemSettings")
-def get_system() -> SystemSettings:
+def get_system(db: DbSession) -> SystemSettings:
     """Return host-wide system settings."""
-    return SystemSettings()
+    row = db.get(Setting, SYSTEM_KEY)
+    if row is None:
+        return SystemSettings()
+    try:
+        return SystemSettings.model_validate_json(row.value)
+    except ValidationError:
+        log.warning("ignoring invalid system settings")
+        return SystemSettings()
 
 
 @router.put(
@@ -80,10 +88,12 @@ def get_system() -> SystemSettings:
     operation_id="setSystemSettings",
     dependencies=[require_admin],
 )
-def set_system(
-    body: SystemSettings, _user: AdminUser
-) -> SystemSettings:
+def set_system(body: SystemSettings, db: DbSession) -> SystemSettings:
     """Save host-wide system settings (admins only)."""
+    row = db.get(Setting, SYSTEM_KEY) or Setting(key=SYSTEM_KEY, value="", user_id=None)
+    row.value = body.model_dump_json()
+    db.add(row)
+    db.commit()
     return body
 
 

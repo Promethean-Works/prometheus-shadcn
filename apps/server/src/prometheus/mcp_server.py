@@ -53,7 +53,9 @@ def _authenticate(app: FastAPI, header: str) -> ToolContext | None:
         row.last_used_at = utcnow()
         db.add(row)
         db.commit()
-        return ToolContext(app.state.db.engine, user.id, user.username)
+        return ToolContext(
+            app.state.db.engine, user.id, user.username, app.state.settings.data_dir
+        )
 
 
 def _offered(tools: Sequence[Tool]) -> dict[str, Tool]:

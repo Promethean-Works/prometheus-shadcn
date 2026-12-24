@@ -142,6 +142,10 @@ class AiSettings(BaseModel):
     shell_enabled: bool = False
     """Lets the assistant ask to run programs (only with the "shell" feature)."""
     shell_commands: list[Program] = Field(default_factory=list, max_length=200)
+    coding_enabled: bool = False
+    """Lets the assistant use files in its workspace (only with the "coding" feature)."""
+    sandbox_enabled: bool = False
+    """Lets the assistant ask to run commands in a container (only with "sandbox")."""
 
 
 def load_onboarding[Model: BaseModel](db: Session, model: type[Model]) -> Model:

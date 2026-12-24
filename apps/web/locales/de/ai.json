@@ -148,5 +148,13 @@
     "badNameHelp": "Nur Programme auflisten, eines pro Zeile, ohne Shell-Operatoren wie ; | & > oder $.",
     "saved": "Zulassungsliste gespeichert",
     "emptied": "Zulassungsliste geleert"
+  },
+  "advanced": {
+    "title": "Dateien und Sandbox",
+    "saved": "Gespeichert",
+    "coding": "Code-Werkzeuge",
+    "codingHelp": "Der Assistent kann Dateien in seinem Arbeitsordner im Datenordner von {{app}} lesen und ändern. Jede Änderung bestätigen Sie.",
+    "sandbox": "Sandbox",
+    "sandboxHelp": "Der Assistent kann Befehle in einem Wegwerf-Container ohne Netzwerk ausführen, in den der Arbeitsordner eingebunden ist. Benötigt Docker oder Podman. Jeden Befehl bestätigen Sie."
   }
 }

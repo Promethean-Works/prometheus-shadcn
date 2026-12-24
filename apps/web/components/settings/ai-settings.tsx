@@ -811,6 +811,57 @@ function ShellCard({
   )
 }
 
+function AdvancedCard({
+  settings,
+  save,
+}: {
+  settings: AiSettings | null
+  save: SaveAi
+}) {
+  const { t } = useTranslation("ai")
+  const toggles = (["coding", "sandbox"] as const).filter((id) =>
+    APP.features.includes(id)
+  )
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{t("advanced.title")}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        {settings === null ? (
+          <Skeleton className="h-24 w-full" />
+        ) : (
+          <FieldGroup>
+            {toggles.map((id) => (
+              <Field key={id} orientation="horizontal">
+                <FieldContent>
+                  <FieldLabel htmlFor={`${id}-enabled`}>
+                    {t(`advanced.${id}`)}
+                  </FieldLabel>
+                  <FieldDescription>
+                    {t(`advanced.${id}Help`)}
+                  </FieldDescription>
+                </FieldContent>
+                <Switch
+                  id={`${id}-enabled`}
+                  checked={settings[`${id}_enabled`]}
+                  onCheckedChange={(checked) =>
+                    void save(
+                      { ...settings, [`${id}_enabled`]: checked },
+                      t("advanced.saved")
+                    )
+                  }
+                />
+              </Field>
+            ))}
+          </FieldGroup>
+        )}
+      </CardContent>
+    </Card>
+  )
+}
+
 function IntegrationsCard() {
   const { t } = useTranslation("ai")
   const [kinds, setKinds] = React.useState<IntegrationKind[]>([])
@@ -1052,6 +1103,16 @@ export function AiSettingsView() {
         )}
         <IntegrationsCard />
       </Section>
+      {(APP.features.includes("coding") ||
+        APP.features.includes("sandbox")) && (
+        <Section
+          id="advanced"
+          title={t("sections.advanced")}
+          description={t("sections.advancedDescription")}
+        >
+          <AdvancedCard settings={settings} save={save} />
+        </Section>
+      )}
     </div>
   )
 }

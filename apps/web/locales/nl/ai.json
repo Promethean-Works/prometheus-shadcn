@@ -148,5 +148,13 @@
     "badNameHelp": "Vermeld alleen programma's, één per regel, zonder shell-operators zoals ; | & > of $.",
     "saved": "Toestaanlijst opgeslagen",
     "emptied": "Toestaanlijst geleegd"
+  },
+  "advanced": {
+    "title": "Bestanden en sandbox",
+    "saved": "Opgeslagen",
+    "coding": "Codetools",
+    "codingHelp": "Laat de assistent bestanden lezen en wijzigen in zijn werkmap, binnen de datamap van {{app}}. Je keurt elke wijziging goed.",
+    "sandbox": "Sandbox",
+    "sandboxHelp": "Laat de assistent opdrachten uitvoeren in een wegwerpcontainer zonder netwerk, met de werkmap gekoppeld. Vereist Docker of Podman. Je keurt elke opdracht goed."
   }
 }

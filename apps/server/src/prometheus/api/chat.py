@@ -102,7 +102,12 @@ def _request(
 
     return chat.Request(
         conversation_id=row.id,
-        context=ToolContext(request.app.state.db.engine, me.user.id, me.user.username),
+        context=ToolContext(
+            request.app.state.db.engine,
+            me.user.id,
+            me.user.username,
+            request.app.state.settings.data_dir,
+        ),
         model=model,
         title_model=optional(settings.title_model),
         advisor_model=optional(settings.advisor_model),

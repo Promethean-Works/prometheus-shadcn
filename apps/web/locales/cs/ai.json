@@ -148,5 +148,13 @@
     "badNameHelp": "Uvádějte jen programy, jeden na řádek, bez operátorů shellu jako ; | & > nebo $.",
     "saved": "Seznam povolených uložen",
     "emptied": "Seznam povolených vyprázdněn"
+  },
+  "advanced": {
+    "title": "Soubory a sandbox",
+    "saved": "Uloženo",
+    "coding": "Nástroje pro kód",
+    "codingHelp": "Umožní asistentovi číst a měnit soubory v jeho pracovní složce uvnitř datové složky aplikace {{app}}. Každou změnu schvalujete.",
+    "sandbox": "Sandbox",
+    "sandboxHelp": "Umožní asistentovi spouštět příkazy v jednorázovém kontejneru bez sítě s připojenou pracovní složkou. Vyžaduje Docker nebo Podman. Každý příkaz schvalujete."
   }
 }

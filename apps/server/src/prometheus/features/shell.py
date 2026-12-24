@@ -5,20 +5,15 @@ run. There is no shell in between, so pipes and redirects aren't interpreted. An
 program can still do anything it is able to, including starting others.
 """
 
-import asyncio
-import os
-import signal
-
 from pydantic_ai import RunContext, Tool, ToolDefinition
 from sqlmodel import Session
 
-from prometheus import audit
+from prometheus import audit, processes
 from prometheus.api.settings import load_ai_settings
 from prometheus.features import Feature
 from prometheus.tooling import ToolContext
 
 TIMEOUT = 60
-OUTPUT_CHARS = 20_000
 
 
 async def run_program(ctx: RunContext[ToolContext], argv: list[str]) -> str:
@@ -33,40 +28,7 @@ async def run_program(ctx: RunContext[ToolContext], argv: list[str]) -> str:
             allowed = ", ".join(settings.shell_commands) or "none"
             return f"Not run: that program isn't allowed. Allowed: {allowed}."
         audit.record(db, ctx.deps.username, "assistant.shell", " ".join(argv)[:255])
-    # Not this process's environment: it can hold keys.
-    env = {k: os.environ[k] for k in ("PATH", "HOME", "LANG") if k in os.environ}
-    try:
-        process = await asyncio.create_subprocess_exec(
-            *argv,
-            stdin=asyncio.subprocess.DEVNULL,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.STDOUT,
-            env=env,
-            start_new_session=True,
-        )
-    except OSError as exc:
-        return f"Couldn't start it: {exc}"
-    output = bytearray()
-
-    async def read() -> None:
-        assert process.stdout is not None
-        while chunk := await process.stdout.read(4096):
-            output.extend(chunk)
-            del output[:-OUTPUT_CHARS]
-        await process.wait()
-
-    try:
-        await asyncio.wait_for(read(), TIMEOUT)
-    except TimeoutError:
-        return f"Stopped after {TIMEOUT} seconds.\n{output.decode(errors='replace')}"
-    finally:
-        # Also on cancel (the admin pressed Stop): don't leave it, or its children, running.
-        if process.returncode is None:
-            if hasattr(os, "killpg"):
-                os.killpg(process.pid, signal.SIGKILL)
-            else:
-                process.kill()
-    return f"Exit code {process.returncode}\n{output.decode(errors='replace')}"
+    return await processes.run(argv, TIMEOUT, processes.environment())
 
 
 async def _when_enabled(

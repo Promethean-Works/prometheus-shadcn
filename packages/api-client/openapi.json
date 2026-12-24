@@ -2392,6 +2392,16 @@
             "type": "array",
             "maxItems": 200,
             "title": "Shell Commands"
+          },
+          "coding_enabled": {
+            "type": "boolean",
+            "title": "Coding Enabled",
+            "default": false
+          },
+          "sandbox_enabled": {
+            "type": "boolean",
+            "title": "Sandbox Enabled",
+            "default": false
           }
         },
         "type": "object",

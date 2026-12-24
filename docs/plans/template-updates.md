@@ -1,6 +1,6 @@
 # Plan: bring template changes into apps
 
-Status: the separate migrations and models are built; the rest is proposed.
+Status: the separate migrations, models and translations are built; the rest is proposed.
 
 ## Goal
 
@@ -50,14 +50,14 @@ Do these before an app adds its own code, because they are hard to change afterw
 1. **Migrations (done).** Template and app would both add `0010_…` on top of `0009`, giving
    Alembic two heads, and `upgrade head` then fails. Apps have their own folder and branch
    (`db/app_migrations`) and their own models (`db/app_models.py`).
-2. **Translations.** App translations need their own files, so the template and the app don't
-   edit the same ones.
+2. **Translations (done).** Apps put their strings in `apps/web/app-locales`, merged over
+   the template's.
 
 ## Steps
 
 One pull request each.
 
-1. The migration branch and separate models (done), then separate translation files.
+1. The migration branch, separate models and separate translation files (done).
 2. `create-app` writes `.template.json`, warns when the template has uncommitted changes, and
    skips `docs/plans/`.
 3. `update-app`, with `--from <ref>` for apps made before step 2.

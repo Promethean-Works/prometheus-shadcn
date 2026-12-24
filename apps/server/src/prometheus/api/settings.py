@@ -134,7 +134,7 @@ class AiSettings(BaseModel):
     """Lets the assistant keep notes across chats."""
     web_research_enabled: bool = False
     """Lets the assistant search the web."""
-    spend_limit_usd: float | None = Field(default=None, gt=0, le=10_000)
+    spend_limit_usd: float | None = Field(default=None, gt=0.0, le=10000.0)
     """Stops a chat once it has cost this much, for models with known prices."""
     review_model: ModelRef | None = None
     review_tool_calls: bool = False

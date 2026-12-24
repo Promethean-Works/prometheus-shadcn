@@ -15,6 +15,8 @@ from prometheus.db.models import Setting
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/settings", tags=["settings"])
+ai_router = APIRouter(prefix="/settings", tags=["settings"])
+"""Part of the assistant feature."""
 
 # Option ids come from the shadcn preset lists (generated into packages/ui themes.json).
 # The server only checks their shape; the UI falls back to the default for an id it
@@ -132,13 +134,13 @@ class AiSettings(BaseModel):
     """Lets the assistant search the web."""
 
 
-@router.get("/ai", operation_id="getAiSettings")
+@ai_router.get("/ai", operation_id="getAiSettings")
 def get_ai(db: DbSession) -> AiSettings:
     """Return host-wide AI settings."""
     return _load(db, AI_KEY, AiSettings)
 
 
-@router.put("/ai", operation_id="setAiSettings", dependencies=[require_admin])
+@ai_router.put("/ai", operation_id="setAiSettings", dependencies=[require_admin])
 def set_ai(body: AiSettings, me: AdminUser, db: DbSession) -> AiSettings:
     """Save host-wide AI settings (admins only)."""
     _save(db, AI_KEY, body)

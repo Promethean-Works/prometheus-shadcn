@@ -31,11 +31,13 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def _openapi(output: Path | None) -> int:
+    from prometheus import features
     from prometheus.main import create_app
 
     # Building the app migrates a database: give it a throwaway one.
     with tempfile.TemporaryDirectory() as data_dir:
-        app = create_app(Settings(data_dir=Path(data_dir)))
+        # Every feature: the typed client must cover the ones this app has off, too.
+        app = create_app(Settings(data_dir=Path(data_dir)), enabled=features.available())
         spec = app.openapi()
         app.state.db.engine.dispose()
     # A fixed version, so a release bump doesn't make the generated client stale.

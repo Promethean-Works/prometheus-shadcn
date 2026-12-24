@@ -283,220 +283,6 @@
         }
       }
     },
-    "/api/settings/ai": {
-      "get": {
-        "tags": [
-          "settings"
-        ],
-        "summary": "Get Ai",
-        "description": "Return host-wide AI settings.",
-        "operationId": "getAiSettings",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AiSettings"
-                }
-              }
-            }
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "settings"
-        ],
-        "summary": "Set Ai",
-        "description": "Save host-wide AI settings (admins only).",
-        "operationId": "setAiSettings",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AiSettings"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AiSettings"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/settings/update": {
-      "get": {
-        "tags": [
-          "settings"
-        ],
-        "summary": "Get Update Status",
-        "description": "Return the cached update status for the host.",
-        "operationId": "getUpdateStatus",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UpdateStatus"
-                }
-              }
-            }
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "settings"
-        ],
-        "summary": "Set Update Notice",
-        "description": "Turn the update notice on or off (admins only).",
-        "operationId": "setUpdateNotice",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateToggle"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UpdateToggle"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/settings/update/check": {
-      "post": {
-        "tags": [
-          "settings"
-        ],
-        "summary": "Check For Update",
-        "description": "Ask GitHub for the latest release and cache it (admins only).",
-        "operationId": "checkForUpdate",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UpdateStatus"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/settings/update/self/status": {
-      "get": {
-        "tags": [
-          "settings"
-        ],
-        "summary": "Get Self Update Status",
-        "description": "Return the current self-update status (admins can read it).",
-        "operationId": "getSelfUpdateStatus",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SelfUpdateStatus"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/settings/update/self": {
-      "post": {
-        "tags": [
-          "settings"
-        ],
-        "summary": "Self Update",
-        "description": "Download and install the latest release (admins only).\n\nReturns immediately; the install runs in the background.  Poll\n/api/settings/update/self/status for progress.  After a successful install\nThe server restarts itself to run the new version.",
-        "operationId": "selfUpdate",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SelfUpdateResult"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/settings/update/restart": {
-      "post": {
-        "tags": [
-          "settings"
-        ],
-        "summary": "Restart App",
-        "description": "Restart the server process (admins only).\n\nRe-execs the server so newly installed code takes effect.  The response may\nnot arrive before the process is replaced, so callers should treat a\nconnection drop as success.",
-        "operationId": "restartApp",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Restartapp"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/system/capabilities": {
       "get": {
         "tags": [
@@ -877,6 +663,68 @@
             "content": {
               "application/json": {
                 "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/ai": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Get Ai",
+        "description": "Return host-wide AI settings.",
+        "operationId": "getAiSettings",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiSettings"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Set Ai",
+        "description": "Save host-wide AI settings (admins only).",
+        "operationId": "setAiSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiSettings"
+                }
               }
             }
           },
@@ -1546,6 +1394,158 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/update": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Get Update Status",
+        "description": "Return the cached update status for the host.",
+        "operationId": "getUpdateStatus",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateStatus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Set Update Notice",
+        "description": "Turn the update notice on or off (admins only).",
+        "operationId": "setUpdateNotice",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateToggle"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateToggle"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/update/check": {
+      "post": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Check For Update",
+        "description": "Ask GitHub for the latest release and cache it (admins only).",
+        "operationId": "checkForUpdate",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/update/self/status": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Get Self Update Status",
+        "description": "Return the current self-update status (admins can read it).",
+        "operationId": "getSelfUpdateStatus",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SelfUpdateStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/update/self": {
+      "post": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Self Update",
+        "description": "Download and install the latest release (admins only).\n\nReturns immediately; the install runs in the background.  Poll\n/api/settings/update/self/status for progress.  After a successful install\nThe server restarts itself to run the new version.",
+        "operationId": "selfUpdate",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SelfUpdateResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/update/restart": {
+      "post": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Restart App",
+        "description": "Restart the server process (admins only).\n\nRe-execs the server so newly installed code takes effect.  The response may\nnot arrive before the process is replaced, so callers should treat a\nconnection drop as success.",
+        "operationId": "restartApp",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Restartapp"
                 }
               }
             }

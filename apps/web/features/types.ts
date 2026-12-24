@@ -1,0 +1,28 @@
+import type { ParseKeys } from "i18next"
+import type { LucideIcon } from "lucide-react"
+
+export type NavItem = {
+  /** Key in the `nav` locale namespace. */
+  titleKey: ParseKeys<"nav">
+  url: string
+  icon: LucideIcon
+  /** Hidden from users who aren't admins. Undefined means always shown. */
+  adminOnly?: boolean
+  external?: boolean
+}
+
+export type SettingsSection = {
+  /** Key under `sections` in the `settings` locale namespace. */
+  key: "appearance" | "account" | "users" | "ai" | "audit" | "updates"
+  url: string
+  icon: LucideIcon
+  adminOnly?: boolean
+}
+
+/** What an optional feature adds to the UI. Its pages live under app/(app). */
+export type Feature = {
+  /** Matches the module in the server's `prometheus/features`. */
+  id: string
+  nav?: NavItem[]
+  settings?: SettingsSection[]
+}

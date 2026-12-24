@@ -1,0 +1,32 @@
+"""Optional features.
+
+An app turns features on in app.json ("features"). Each one is a module here, named
+after its id, with a `feature` object saying what it adds. The web UI has the matching
+registry in apps/web/features.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from dataclasses import dataclass
+from importlib import import_module
+from pkgutil import iter_modules
+
+from fastapi import APIRouter
+
+
+@dataclass(frozen=True)
+class Feature:
+    routers: tuple[APIRouter, ...] = ()
+    """Mounted under /api, for signed-in users; a route may ask for more."""
+
+
+def available() -> list[str]:
+    return sorted(module.name for module in iter_modules(__path__))
+
+
+def load(ids: Sequence[str]) -> list[Feature]:
+    unknown = set(ids) - set(available())
+    if unknown:
+        raise ValueError(f"Unknown feature in app.json: {', '.join(sorted(unknown))}")
+    return [import_module(f"{__name__}.{feature_id}").feature for feature_id in ids]

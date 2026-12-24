@@ -2,6 +2,7 @@ import { AppearanceProvider } from "@/components/settings/appearance-provider"
 import { AppSidebar } from "@/components/app-sidebar"
 import { AuthProvider } from "@/components/auth-provider"
 import { CapabilitiesProvider } from "@/components/capabilities-provider"
+import { FeatureGate } from "@/components/feature-gate"
 import { SiteHeader } from "@/components/site-header"
 import { SidebarInset, SidebarProvider } from "@workspace/ui/components/sidebar"
 
@@ -24,7 +25,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <SidebarInset>
               <SiteHeader />
               <div className="@container/main flex flex-1 flex-col gap-4 p-4 md:gap-6 md:p-6">
-                {children}
+                <FeatureGate>{children}</FeatureGate>
               </div>
             </SidebarInset>
           </SidebarProvider>

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import logging
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
 
 from fastapi import FastAPI
 from fastapi.openapi.docs import get_swagger_ui_html
@@ -12,11 +12,10 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlmodel import Session
 
-from prometheus import __version__
+from prometheus import __version__, features
 from prometheus.ai_secrets import encrypt_plaintext_secrets
-from prometheus.api import ai, audit, auth, jobs, system, users
+from prometheus.api import audit, auth, jobs, system, users
 from prometheus.api.settings import router as settings_router
-from prometheus.api.update import router as update_router
 from prometheus.auth.deps import require_admin, require_user
 from prometheus.auth.service import LoginThrottle
 from prometheus.config import Settings as SettingsConfig
@@ -37,7 +36,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     await app.state.jobs.shutdown()
 
 
-def create_app(settings: SettingsConfig | None = None) -> FastAPI:
+def create_app(
+    settings: SettingsConfig | None = None, enabled: Sequence[str] | None = None
+) -> FastAPI:
+    """`enabled` overrides the features app.json turns on."""
     config = settings or SettingsConfig()
 
     app = FastAPI(
@@ -63,13 +65,13 @@ def create_app(settings: SettingsConfig | None = None) -> FastAPI:
     app.include_router(auth.router, prefix="/api")
     # Requires a signed-in session.
     app.include_router(settings_router, prefix="/api", dependencies=[require_user])
-    app.include_router(update_router, prefix="/api", dependencies=[require_user])
     app.include_router(system.router, prefix="/api", dependencies=[require_user])
     app.include_router(users.router, prefix="/api", dependencies=[require_user])
     app.include_router(audit.router, prefix="/api", dependencies=[require_user])
     app.include_router(jobs.router, prefix="/api", dependencies=[require_user])
-    # Conversations require a session; providers are admin only.
-    app.include_router(ai.router, prefix="/api", dependencies=[require_user])
+    for feature in features.load(APP.features if enabled is None else enabled):
+        for router in feature.routers:
+            app.include_router(router, prefix="/api", dependencies=[require_user])
 
     @app.get("/api/openapi.json", include_in_schema=False, dependencies=[require_admin])
     def openapi_schema() -> JSONResponse:

@@ -119,6 +119,17 @@
     "ai": "IA",
     "label": "Definições",
     "users": "Utilizadores",
-    "updates": "Atualizações"
+    "updates": "Atualizações",
+    "audit": "Auditoria"
+  },
+  "audit": {
+    "title": "Registo de auditoria",
+    "description": "Quem fez o quê, do mais recente para o mais antigo.",
+    "loadFailed": "Não foi possível ler o registo de auditoria.",
+    "empty": "Ainda não há registos.",
+    "when": "Quando",
+    "who": "Quem",
+    "action": "Ação",
+    "target": "Alvo"
   }
 }

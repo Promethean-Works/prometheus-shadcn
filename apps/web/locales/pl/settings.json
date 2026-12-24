@@ -123,6 +123,17 @@
     "ai": "AI",
     "label": "Ustawienia",
     "users": "Użytkownicy",
-    "updates": "Aktualizacje"
+    "updates": "Aktualizacje",
+    "audit": "Dziennik"
+  },
+  "audit": {
+    "title": "Dziennik audytu",
+    "description": "Kto co zrobił, od najnowszych.",
+    "loadFailed": "Nie można odczytać dziennika audytu.",
+    "empty": "Nic jeszcze nie zapisano.",
+    "when": "Kiedy",
+    "who": "Kto",
+    "action": "Działanie",
+    "target": "Cel"
   }
 }

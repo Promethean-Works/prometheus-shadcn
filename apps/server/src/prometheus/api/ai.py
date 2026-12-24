@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, Field
 from sqlmodel import Session, select
 
+from prometheus import audit
 from prometheus.ai_secrets import seal, unseal
 from prometheus.auth.deps import AdminUser, Authed, DbSession
 from prometheus.crypto import SecretBox
@@ -133,7 +134,7 @@ def list_ai_providers(_user: AdminUser, db: DbSession, box: Secrets) -> list[Pro
 
 @router.post("/providers", operation_id="createAiProvider", status_code=status.HTTP_201_CREATED)
 def create_ai_provider(
-    body: ProviderIn, _user: AdminUser, db: DbSession, box: Secrets
+    body: ProviderIn, me: AdminUser, db: DbSession, box: Secrets
 ) -> ProviderOut:
     """Create an AI provider (admin only)."""
     row = AiProvider(id=secrets.token_hex(8), kind=body.kind, name=body.name.strip())
@@ -141,6 +142,7 @@ def create_ai_provider(
     db.add(row)
     db.commit()
     db.refresh(row)
+    audit.record(db, me.user.username, "ai.provider.create", row.name)
     return _provider_out(row, box)
 
 
@@ -154,7 +156,7 @@ def get_ai_provider(
 
 @router.put("/providers/{provider_id}", operation_id="updateAiProvider")
 def update_ai_provider(
-    provider_id: str, body: ProviderUpdate, _user: AdminUser, db: DbSession, box: Secrets
+    provider_id: str, body: ProviderUpdate, me: AdminUser, db: DbSession, box: Secrets
 ) -> ProviderOut:
     """Change a provider's name and settings (admin only)."""
     row = _get_provider(db, provider_id)
@@ -163,6 +165,7 @@ def update_ai_provider(
     db.add(row)
     db.commit()
     db.refresh(row)
+    audit.record(db, me.user.username, "ai.provider.update", row.name)
     return _provider_out(row, box)
 
 
@@ -171,10 +174,13 @@ def update_ai_provider(
     operation_id="deleteAiProvider",
     status_code=status.HTTP_204_NO_CONTENT,
 )
-def delete_ai_provider(provider_id: str, _user: AdminUser, db: DbSession) -> None:
+def delete_ai_provider(provider_id: str, me: AdminUser, db: DbSession) -> None:
     """Delete an AI provider (admin only)."""
-    db.delete(_get_provider(db, provider_id))
+    row = _get_provider(db, provider_id)
+    name = row.name
+    db.delete(row)
     db.commit()
+    audit.record(db, me.user.username, "ai.provider.delete", name)
 
 
 # --------------------------------------------------------------------------- Provider kinds
@@ -372,7 +378,7 @@ def list_ai_integrations(user: AdminUser, db: DbSession, box: Secrets) -> list[I
     status_code=status.HTTP_201_CREATED,
 )
 def create_ai_integration(
-    body: IntegrationIn, user: AdminUser, db: DbSession, box: Secrets
+    body: IntegrationIn, me: AdminUser, db: DbSession, box: Secrets
 ) -> IntegrationOut:
     """Create a hosted integration (admin only)."""
     existing = db.exec(
@@ -392,6 +398,7 @@ def create_ai_integration(
     db.add(integration)
     db.commit()
     db.refresh(integration)
+    audit.record(db, me.user.username, "ai.integration.create", integration.name)
     return _integration_out(integration, box)
 
 
@@ -416,7 +423,7 @@ def get_ai_integration(
 def update_ai_integration(
     integration_id: str,
     body: IntegrationIn,
-    user: AdminUser,
+    me: AdminUser,
     db: DbSession,
     box: Secrets,
 ) -> IntegrationOut:
@@ -434,6 +441,7 @@ def update_ai_integration(
     db.add(row)
     db.commit()
     db.refresh(row)
+    audit.record(db, me.user.username, "ai.integration.update", row.name)
     return _integration_out(row, box)
 
 
@@ -443,14 +451,16 @@ def update_ai_integration(
     status_code=status.HTTP_204_NO_CONTENT,
 )
 def delete_ai_integration(
-    integration_id: str, user: AdminUser, db: DbSession
+    integration_id: str, me: AdminUser, db: DbSession
 ) -> None:
     """Delete a hosted integration (admin only)."""
     row = db.get(AiIntegration, integration_id)
     if row is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Integration not found")
+    name = row.name
     db.delete(row)
     db.commit()
+    audit.record(db, me.user.username, "ai.integration.delete", name)
 
 
 def _integration_out(row: AiIntegration, box: SecretBox) -> IntegrationOut:

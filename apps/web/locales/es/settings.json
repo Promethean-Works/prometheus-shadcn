@@ -121,6 +121,17 @@
     "ai": "IA",
     "label": "Ajustes",
     "users": "Usuarios",
-    "updates": "Actualizaciones"
+    "updates": "Actualizaciones",
+    "audit": "Auditoría"
+  },
+  "audit": {
+    "title": "Registro de auditoría",
+    "description": "Quién hizo qué, lo más reciente primero.",
+    "loadFailed": "No se pudo leer el registro de auditoría.",
+    "empty": "Aún no hay nada registrado.",
+    "when": "Cuándo",
+    "who": "Quién",
+    "action": "Acción",
+    "target": "Destino"
   }
 }

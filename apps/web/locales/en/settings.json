@@ -130,6 +130,17 @@
     "ai": "AI",
     "label": "Settings",
     "users": "Users",
-    "updates": "Updates"
+    "updates": "Updates",
+    "audit": "Audit log"
+  },
+  "audit": {
+    "title": "Audit log",
+    "description": "Who did what, newest first.",
+    "loadFailed": "Couldn't read the audit log.",
+    "empty": "Nothing recorded yet.",
+    "when": "When",
+    "who": "Who",
+    "action": "Action",
+    "target": "Target"
   }
 }

@@ -121,6 +121,17 @@
     "ai": "AI",
     "label": "Impostazioni",
     "users": "Utenti",
-    "updates": "Aggiornamenti"
+    "updates": "Aggiornamenti",
+    "audit": "Audit"
+  },
+  "audit": {
+    "title": "Registro di audit",
+    "description": "Chi ha fatto cosa, prima i più recenti.",
+    "loadFailed": "Impossibile leggere il registro di audit.",
+    "empty": "Ancora nessuna voce.",
+    "when": "Quando",
+    "who": "Chi",
+    "action": "Azione",
+    "target": "Oggetto"
   }
 }

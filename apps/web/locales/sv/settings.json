@@ -119,6 +119,17 @@
     "ai": "AI",
     "label": "Inställningar",
     "users": "Användare",
-    "updates": "Uppdateringar"
+    "updates": "Uppdateringar",
+    "audit": "Granskning"
+  },
+  "audit": {
+    "title": "Granskningslogg",
+    "description": "Vem som gjorde vad, senaste först.",
+    "loadFailed": "Det gick inte att läsa granskningsloggen.",
+    "empty": "Inget har registrerats än.",
+    "when": "När",
+    "who": "Vem",
+    "action": "Åtgärd",
+    "target": "Mål"
   }
 }

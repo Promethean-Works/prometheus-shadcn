@@ -15,8 +15,8 @@ from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlmodel import select
 
-from prometheus import __version__
-from prometheus.auth.deps import Authed, DbSession, require_admin
+from prometheus import __version__, audit
+from prometheus.auth.deps import AdminUser, Authed, DbSession, require_admin
 from prometheus.db.models import Setting
 from prometheus.identity import APP
 
@@ -227,9 +227,10 @@ def get_update_status(user: Authed, db: DbSession) -> UpdateStatus:
 
 
 @router.put("/update", operation_id="setUpdateNotice", dependencies=[require_admin])
-def set_update_notice(body: UpdateToggle, db: DbSession) -> UpdateToggle:
+def set_update_notice(body: UpdateToggle, me: AdminUser, db: DbSession) -> UpdateToggle:
     """Turn the update notice on or off (admins only)."""
     _set_setting(db, ENABLED_KEY, "true" if body.enabled else "false")
+    audit.record(db, me.user.username, "settings.update_notice")
     return body
 
 
@@ -292,7 +293,7 @@ def get_self_update_status(_user: Authed) -> SelfUpdateStatus:
 
 
 @router.post("/update/self", operation_id="selfUpdate", dependencies=[require_admin])
-def self_update(db: DbSession) -> SelfUpdateResult:
+def self_update(me: AdminUser, db: DbSession) -> SelfUpdateResult:
     """Download and install the latest release (admins only).
 
     Returns immediately; the install runs in the background.  Poll
@@ -349,6 +350,7 @@ def self_update(db: DbSession) -> SelfUpdateResult:
             started=False, version=installed, error=f"{APP.name} is already up to date"
         )
 
+    audit.record(db, me.user.username, "update.install", latest)
     _set_self_update_status("idle", latest)
     thread = threading.Thread(target=_perform_self_update, args=(latest,), daemon=True)
     thread.start()

@@ -119,6 +119,17 @@
     "ai": "AI",
     "label": "Cài đặt",
     "users": "Người dùng",
-    "updates": "Cập nhật"
+    "updates": "Cập nhật",
+    "audit": "Nhật ký"
+  },
+  "audit": {
+    "title": "Nhật ký kiểm tra",
+    "description": "Ai đã làm gì, mới nhất trước.",
+    "loadFailed": "Không đọc được nhật ký kiểm tra.",
+    "empty": "Chưa có gì được ghi lại.",
+    "when": "Thời gian",
+    "who": "Người dùng",
+    "action": "Thao tác",
+    "target": "Đối tượng"
   }
 }

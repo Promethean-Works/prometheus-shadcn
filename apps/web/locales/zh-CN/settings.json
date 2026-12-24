@@ -119,6 +119,17 @@
     "ai": "AI",
     "label": "设置",
     "users": "用户",
-    "updates": "更新"
+    "updates": "更新",
+    "audit": "审计日志"
+  },
+  "audit": {
+    "title": "审计日志",
+    "description": "谁做了什么，按时间从新到旧。",
+    "loadFailed": "无法读取审计日志。",
+    "empty": "暂无记录。",
+    "when": "时间",
+    "who": "用户",
+    "action": "操作",
+    "target": "对象"
   }
 }

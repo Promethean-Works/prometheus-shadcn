@@ -119,6 +119,17 @@
     "ai": "AI",
     "label": "설정",
     "users": "사용자",
-    "updates": "업데이트"
+    "updates": "업데이트",
+    "audit": "감사 로그"
+  },
+  "audit": {
+    "title": "감사 로그",
+    "description": "누가 무엇을 했는지 최신순으로 표시합니다.",
+    "loadFailed": "감사 로그를 읽을 수 없습니다.",
+    "empty": "아직 기록이 없습니다.",
+    "when": "시각",
+    "who": "사용자",
+    "action": "작업",
+    "target": "대상"
   }
 }

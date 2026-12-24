@@ -123,6 +123,17 @@
     "ai": "AI",
     "label": "Nastavení",
     "users": "Uživatelé",
-    "updates": "Aktualizace"
+    "updates": "Aktualizace",
+    "audit": "Audit"
+  },
+  "audit": {
+    "title": "Protokol auditu",
+    "description": "Kdo co udělal, od nejnovějšího.",
+    "loadFailed": "Protokol auditu se nepodařilo načíst.",
+    "empty": "Zatím nic zaznamenáno.",
+    "when": "Kdy",
+    "who": "Kdo",
+    "action": "Akce",
+    "target": "Cíl"
   }
 }

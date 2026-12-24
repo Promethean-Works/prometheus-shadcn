@@ -121,6 +121,17 @@
     "ai": "AI",
     "label": "Setări",
     "users": "Utilizatori",
-    "updates": "Actualizări"
+    "updates": "Actualizări",
+    "audit": "Audit"
+  },
+  "audit": {
+    "title": "Jurnal de audit",
+    "description": "Cine ce a făcut, cele mai noi primele.",
+    "loadFailed": "Jurnalul de audit nu a putut fi citit.",
+    "empty": "Încă nu s-a înregistrat nimic.",
+    "when": "Când",
+    "who": "Cine",
+    "action": "Acțiune",
+    "target": "Țintă"
   }
 }

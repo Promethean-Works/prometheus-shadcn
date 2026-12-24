@@ -119,6 +119,17 @@
     "ai": "IA",
     "label": "Paramètres",
     "users": "Utilisateurs",
-    "updates": "Mises à jour"
+    "updates": "Mises à jour",
+    "audit": "Audit"
+  },
+  "audit": {
+    "title": "Journal d'audit",
+    "description": "Qui a fait quoi, du plus récent au plus ancien.",
+    "loadFailed": "Impossible de lire le journal d'audit.",
+    "empty": "Rien d'enregistré pour l'instant.",
+    "when": "Quand",
+    "who": "Qui",
+    "action": "Action",
+    "target": "Cible"
   }
 }

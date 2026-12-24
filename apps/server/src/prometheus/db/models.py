@@ -107,3 +107,16 @@ class AiIntegration(SQLModel, table=True):
     secrets: str | None = None
     """Secret token (API key) as JSON, encrypted with prometheus.crypto.SecretBox."""
     created_at: datetime = Field(default_factory=utcnow, sa_type=DateTime(timezone=True))
+
+
+class AuditEntry(SQLModel, table=True):
+    """Who did what. Never edited, only appended (see prometheus.audit)."""
+
+    __tablename__ = "audit_log"
+
+    id: int | None = Field(default=None, primary_key=True)
+    at: datetime = Field(default_factory=utcnow, sa_type=DateTime(timezone=True), index=True)
+    username: str = Field(max_length=64)
+    """Kept as text, so entries outlive the account."""
+    action: str = Field(max_length=64)
+    target: str | None = Field(default=None, max_length=255)

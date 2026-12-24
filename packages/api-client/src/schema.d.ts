@@ -1277,8 +1277,6 @@ export interface components {
             id: number;
             /** Name */
             name: string;
-            /** Allow Changes */
-            allow_changes: boolean;
             /**
              * Created At
              * Format: date-time
@@ -1477,11 +1475,6 @@ export interface components {
         TokenIn: {
             /** Name */
             name: string;
-            /**
-             * Allow Changes
-             * @default false
-             */
-            allow_changes: boolean;
         };
         /** TokenOut */
         TokenOut: {
@@ -1489,8 +1482,6 @@ export interface components {
             id: number;
             /** Name */
             name: string;
-            /** Allow Changes */
-            allow_changes: boolean;
             /**
              * Created At
              * Format: date-time

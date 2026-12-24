@@ -1,6 +1,8 @@
+import logging
 import time
 from datetime import datetime
 
+import pytest
 from conftest import add_user, user_id
 from fastapi.testclient import TestClient
 from test_assistant import OLLAMA, Script, script  # noqa: F401
@@ -98,3 +100,19 @@ def test_the_assistant_action_can_look_but_not_change(
     assert "set_update_notice" not in script.tools and "remember" not in script.tools
     assert admin.get(f"/api/jobs/{job}").json()["lines"] == ["Used list_users", "Just the admin."]
     assert [c["title"] for c in admin.get("/api/ai/conversations").json()] == ["Nightly"]
+
+
+def test_the_access_log_hides_a_webhooks_secret(
+    admin: TestClient, caplog: pytest.LogCaptureFixture
+) -> None:
+    access = logging.getLogger("uvicorn.access")
+    with caplog.at_level(logging.INFO, logger="uvicorn.access"):
+        caplog.handler.setLevel(logging.INFO)
+        access.addHandler(caplog.handler)
+        access.info(
+            '%s - "%s %s HTTP/%s" %d', "1.2.3.4", "POST", "/api/automation/hooks/s3cret?x=1",
+            "1.1", 202,
+        )
+        access.removeHandler(caplog.handler)
+    assert "s3cret" not in caplog.text
+    assert "/api/automation/hooks/[hidden]?x=1" in caplog.text

@@ -1,9 +1,9 @@
 """The app as an MCP server: other AI tools use its features' assistant tools.
 
-Every request needs an access token an admin made (Authorization: Bearer …). A token
-sees read-only tools, unless it was made with "allow changes": then the calls that would
-show an Approve/Deny card in the chat run without one. Tools marked
-`metadata={"remote": False}` are never offered.
+Every request needs an access token an admin made (Authorization: Bearer …). Only tools
+that change nothing are offered: a tool with `requires_approval=True` needs an admin to
+approve it in the chat, which this protocol has no way to ask for. Tools marked
+`metadata={"remote": False}` are never offered either.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.types import Receive, Scope, Send
 
-from prometheus import __version__, audit
+from prometheus import __version__
 from prometheus.db.models import ApiToken, User, utcnow
 from prometheus.identity import APP
 from prometheus.tooling import ToolContext
@@ -39,8 +39,8 @@ def hash_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
-def _authenticate(app: FastAPI, header: str) -> tuple[ToolContext, bool] | None:
-    """Who the token belongs to and whether it may change things."""
+def _authenticate(app: FastAPI, header: str) -> ToolContext | None:
+    """Who the token belongs to."""
     scheme, _, token = header.partition(" ")
     if scheme.lower() != "bearer" or not token:
         return None
@@ -53,14 +53,14 @@ def _authenticate(app: FastAPI, header: str) -> tuple[ToolContext, bool] | None:
         row.last_used_at = utcnow()
         db.add(row)
         db.commit()
-        return ToolContext(app.state.db.engine, user.id, user.username), row.allow_changes
+        return ToolContext(app.state.db.engine, user.id, user.username)
 
 
-def _offered(tools: Sequence[Tool], allow_changes: bool) -> dict[str, Tool]:
+def _offered(tools: Sequence[Tool]) -> dict[str, Tool]:
     return {
         t.name: t
         for t in tools
-        if (t.metadata or {}).get("remote", True) and (allow_changes or not t.requires_approval)
+        if (t.metadata or {}).get("remote", True) and not t.requires_approval
     }
 
 
@@ -73,14 +73,14 @@ class McpEndpoint:
     def build(self) -> StreamableHTTPSessionManager:
         async def list_tools(ctx, params) -> types.ListToolsResult:
             request: Request = ctx.request
-            offered = _offered(request.app.state.tools, request.state.allow_changes)
+            offered = _offered(request.app.state.tools)
             return types.ListToolsResult(
                 tools=[
                     types.Tool(
                         name=t.name,
                         description=t.tool_def.description,
                         input_schema=t.tool_def.parameters_json_schema,
-                        annotations=types.ToolAnnotations(read_only_hint=not t.requires_approval),
+                        annotations=types.ToolAnnotations(read_only_hint=True),
                     )
                     for t in offered.values()
                 ]
@@ -93,16 +93,13 @@ class McpEndpoint:
 
             request: Request = ctx.request
             context: ToolContext = request.state.context
-            tool = _offered(request.app.state.tools, request.state.allow_changes).get(params.name)
+            tool = _offered(request.app.state.tools).get(params.name)
             if tool is None:
                 return answer("No such tool, or this token may not use it.", error=True)
             try:
                 args = tool.function_schema.validator.validate_python(params.arguments or {})
             except ValidationError as exc:
                 return answer(str(exc), error=True)
-            if tool.requires_approval:
-                with Session(context.engine) as db:
-                    audit.record(db, context.username, "mcp.call", tool.name)
             run = RunContext(deps=context, model=TestModel(), usage=RunUsage())
             try:
                 result = await tool.function_schema.call(args, run)
@@ -136,6 +133,6 @@ class McpEndpoint:
             await response(scope, receive, send)
             return
         scope.setdefault("state", {})
-        request.state.context, request.state.allow_changes = found
+        request.state.context = found
         assert self.manager is not None, "the app's lifespan isn't running"
         await self.manager.handle_request(scope, receive, send)

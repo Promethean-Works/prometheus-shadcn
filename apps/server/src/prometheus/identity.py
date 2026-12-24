@@ -16,6 +16,8 @@ class AppIdentity:
     description: str
     repo: str
     """GitHub "owner/name", for the help link and update checks."""
+    features: list[str]
+    """The optional features that are on (see prometheus.features)."""
 
     @property
     def env_prefix(self) -> str:

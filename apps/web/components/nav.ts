@@ -1,21 +1,15 @@
 import type { ParseKeys } from "i18next"
-import type { LucideIcon } from "lucide-react"
 import { LayoutDashboardIcon, Settings2Icon, CircleHelpIcon } from "lucide-react"
 
+import { FEATURES } from "@/features"
+import type { NavItem } from "@/features/types"
 import { APP } from "@/lib/app"
 
-export type NavItem = {
-  /** Key in the `nav` locale namespace. */
-  titleKey: ParseKeys<"nav">
-  url: string
-  icon: LucideIcon
-  /** Hidden from users who aren't admins. Undefined means always shown. */
-  adminOnly?: boolean
-  external?: boolean
-}
+export type { NavItem }
 
 export const navMain: NavItem[] = [
   { titleKey: "dashboard", url: "/", icon: LayoutDashboardIcon },
+  ...FEATURES.flatMap((f) => f.nav ?? []),
 ]
 
 function matches(item: NavItem, pathname: string): boolean {

@@ -7,14 +7,17 @@ import logging
 from collections.abc import AsyncIterator
 
 from fastapi import FastAPI
+from sqlmodel import Session
 
 from prometheus import __version__
+from prometheus.ai_secrets import encrypt_plaintext_secrets
 from prometheus.api import ai, auth, system, users
 from prometheus.api.settings import router as settings_router
 from prometheus.api.update import router as update_router
 from prometheus.auth.deps import require_user
 from prometheus.auth.service import LoginThrottle
 from prometheus.config import Settings as SettingsConfig
+from prometheus.crypto import SecretBox
 from prometheus.db import create_database
 
 log = logging.getLogger(__name__)
@@ -40,6 +43,9 @@ def create_app(settings: SettingsConfig | None = None) -> FastAPI:
 
     app.state.settings = config
     app.state.db = db
+    app.state.secret_box = SecretBox(config.data_dir)
+    with Session(db.engine) as session:
+        encrypt_plaintext_secrets(session, app.state.secret_box)
 
     # Public: setup, login, status, logout.
     app.include_router(auth.router, prefix="/api")

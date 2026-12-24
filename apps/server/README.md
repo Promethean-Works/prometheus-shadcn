@@ -27,3 +27,8 @@ The API is served under `/api`. First visit `/api/auth/status` — if `setup_req
 Environment variables are prefixed with `PROMETHEUS_`, e.g.
 `PROMETHEUS_PORT=8420 PROMETHEUS_DATA_DIR=~/.local/share/prometheus`.
 `prometheus serve` also takes `--host`, `--port` and `--data-dir`, which win over the environment.
+
+## Secrets
+
+AI provider keys and integration tokens are encrypted with `secret.key` in the data folder,
+created on first use. Back it up with the database: without it they have to be entered again.

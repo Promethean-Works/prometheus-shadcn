@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import type { ParseKeys } from "i18next"
-import { Trans, useTranslation } from "react-i18next"
+import { useTranslation } from "react-i18next"
 import {
   CloudIcon,
   CpuIcon,
@@ -57,7 +57,6 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-  FieldSeparator,
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 import {
@@ -466,24 +465,6 @@ function DefaultsCard({
               </div>
               <FieldDescription>{t("defaults.advisorHelp")}</FieldDescription>
             </Field>
-            <Field orientation="horizontal">
-              <FieldContent>
-                <FieldLabel htmlFor="refine-answers">
-                  {t("defaults.refine")}
-                </FieldLabel>
-                <FieldDescription>{t("defaults.refineHelp")}</FieldDescription>
-              </FieldContent>
-              <Switch
-                id="refine-answers"
-                checked={settings.refine_answers}
-                onCheckedChange={(checked) =>
-                  void save(
-                    { ...settings, refine_answers: checked },
-                    checked ? t("defaults.refineOn") : t("defaults.refineOff")
-                  )
-                }
-              />
-            </Field>
           </FieldGroup>
         )}
       </CardContent>
@@ -573,29 +554,8 @@ function ToolsCard({
               checked={settings.web_research_enabled}
               onChange={toggle("web_research_enabled", t("tools.web"))}
             >
-              <Trans
-                i18nKey="tools.webHelp"
-                ns="ai"
-                components={{
-                  exa: (
-                    <a
-                      href="https://exa.ai"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    />
-                  ),
-                  code: <code />,
-                }}
-              />
+              {t("tools.webHelp")}
             </ToggleRow>
-            <FieldSeparator />
-            <FieldDescription>
-              <Trans
-                i18nKey="tools.skills"
-                ns="ai"
-                components={{ code: <code /> }}
-              />
-            </FieldDescription>
           </FieldGroup>
         )}
       </CardContent>

@@ -42,21 +42,16 @@
     "advisorModelSaved": "Modelo consultor salvo",
     "advisorOff": "Desativar",
     "advisorTurnedOff": "Consultor desativado",
-    "advisorHelp": "Opcional. Um modelo mais forte que o assistente pode consultar para uma segunda opinião, uma vez por etapa. O provedor dele vê a pergunta que o assistente escreve, não o chat inteiro, e o custo conta para o limite de gasto.",
-    "refine": "Conferir as respostas",
-    "refineHelp": "Antes de terminar, o assistente revisa a resposta e a escreve de novo, corrigida. Pelo menos mais uma requisição ao modelo por resposta, então fica mais lento e mais caro; o primeiro rascunho fica recolhido na resposta.",
-    "refineOn": "As respostas são conferidas",
-    "refineOff": "As respostas não são mais conferidas"
+    "advisorHelp": "Opcional. Um modelo mais forte ao qual o assistente pode pedir uma segunda opinião, uma vez por resposta. O provedor dele vê a pergunta escrita pelo assistente, não a conversa inteira."
   },
   "tools": {
     "title": "Memória e pesquisa",
     "description": "O que o assistente pode guardar entre chats e consultar por conta própria.",
     "memory": "Lembrar entre chats",
     "memoryName": "Memória",
-    "memoryHelp": "Guarda notas que os chats seguintes leem, como a configuração deste servidor. Cada admin tem as suas. Desativar mantém as notas; o assistente só para de usá-las. Notas que parecem instruções ocultas são recusadas e registradas no log de auditoria.",
+    "memoryHelp": "Guarda notas que os chats seguintes leem, como a configuração deste servidor. Cada admin tem as suas. Desativar mantém as notas; o assistente só para de usá-las.",
     "web": "Pesquisa na web",
-    "webHelp": "Pesquisa na web com o <exa>Exa</exa> e lê as páginas que encontra. O servidor precisa da variável de ambiente <code>EXA_API_KEY</code> para qualquer pesquisa funcionar.",
-    "skills": "Skills são instruções que o assistente carrega quando uma tarefa precisa delas. Adicione uma como uma pasta com um arquivo <code>SKILL.md</code> em <code>assistant/skills</code>, dentro da pasta de dados do {{app}}."
+    "webHelp": "Permite que o modelo use a busca na web do próprio provedor. Funciona com Anthropic e OpenAI."
   },
   "integrations": {
     "title": "Integrações hospedadas",

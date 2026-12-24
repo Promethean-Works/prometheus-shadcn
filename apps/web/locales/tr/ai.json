@@ -42,21 +42,16 @@
     "advisorModelSaved": "Danışman modeli kaydedildi",
     "advisorOff": "Kapat",
     "advisorTurnedOff": "Danışman kapatıldı",
-    "advisorHelp": "İsteğe bağlı. Asistanın adım başına bir kez ikinci görüş isteyebileceği daha güçlü bir model. Sağlayıcısı, tüm sohbeti değil asistanın yazdığı soruyu görür; maliyeti harcama sınırına sayılır.",
-    "refine": "Yanıtları iki kez kontrol et",
-    "refineHelp": "Asistan bitirmeden önce yanıtını gözden geçirir ve düzeltip yeniden yazar. Yanıt başına en az bir model isteği daha gerekir; bu yüzden daha yavaş ve pahalıdır. İlk taslak yanıtın içinde katlanmış kalır.",
-    "refineOn": "Yanıtlar iki kez kontrol ediliyor",
-    "refineOff": "Yanıtlar artık iki kez kontrol edilmiyor"
+    "advisorHelp": "İsteğe bağlı. Asistanın her yanıtta bir kez ikinci görüş alabileceği daha güçlü bir model. Sağlayıcısı tüm sohbeti değil, asistanın yazdığı soruyu görür."
   },
   "tools": {
     "title": "Bellek ve araştırma",
     "description": "Asistanın sohbetler arasında tutabilecekleri ve kendi başına araştırabilecekleri.",
     "memory": "Sohbetler arası hatırla",
     "memoryName": "Bellek",
-    "memoryHelp": "Sonraki sohbetlerin okuduğu notları tutar; örneğin bu sunucunun nasıl kurulduğu. Her yönetici kendi notlarına sahiptir. Kapatmak notları korur; asistan yalnızca onları kullanmayı bırakır. Gizli talimata benzeyen notlar reddedilir ve denetim günlüğüne yazılır.",
+    "memoryHelp": "Sonraki sohbetlerin okuduğu notları tutar; örneğin bu sunucunun nasıl kurulduğu. Her yönetici kendi notlarına sahiptir. Kapatmak notları korur; asistan yalnızca onları kullanmayı bırakır.",
     "web": "Web araştırması",
-    "webHelp": "<exa>Exa</exa> ile web'de arama yapar ve bulduğu sayfaları okur. Herhangi bir aramanın çalışması için sunucuda <code>EXA_API_KEY</code> ortam değişkeni gerekir.",
-    "skills": "Beceriler, asistanın bir görev gerektirdiğinde yüklediği talimatlardır. {{app}}'nın veri klasöründeki <code>assistant/skills</code> içine, <code>SKILL.md</code> dosyası olan bir klasör olarak ekleyin."
+    "webHelp": "Modelin, sağlayıcısının kendi web aramasını kullanmasını sağlar. Anthropic ve OpenAI ile çalışır."
   },
   "integrations": {
     "title": "Barındırılan entegrasyonlar",

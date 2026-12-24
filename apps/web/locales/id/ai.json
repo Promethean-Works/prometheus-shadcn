@@ -42,21 +42,16 @@
     "advisorModelSaved": "Model penasihat disimpan",
     "advisorOff": "Nonaktifkan",
     "advisorTurnedOff": "Penasihat dinonaktifkan",
-    "advisorHelp": "Opsional. Model yang lebih kuat tempat asisten meminta pendapat kedua, sekali per langkah. Penyedianya melihat pertanyaan yang ditulis asisten, bukan seluruh obrolan, dan biayanya dihitung dalam batas biaya.",
-    "refine": "Periksa ulang jawaban",
-    "refineHelp": "Sebelum selesai, asisten meninjau jawabannya dan menulisnya lagi dengan perbaikan. Minimal satu permintaan model tambahan per balasan, jadi lebih lambat dan mahal; draf pertama tetap terlipat di dalam balasan.",
-    "refineOn": "Jawaban diperiksa ulang",
-    "refineOff": "Jawaban tidak lagi diperiksa ulang"
+    "advisorHelp": "Opsional. Model yang lebih kuat yang bisa dimintai pendapat kedua oleh asisten, sekali per jawaban. Penyedianya hanya melihat pertanyaan yang ditulis asisten, bukan seluruh obrolan."
   },
   "tools": {
     "title": "Memori dan riset",
     "description": "Yang dapat disimpan asisten antar obrolan dan dicari sendiri.",
     "memory": "Ingat antar obrolan",
     "memoryName": "Memori",
-    "memoryHelp": "Menyimpan catatan yang dibaca obrolan berikutnya, seperti cara server ini disiapkan. Setiap admin punya sendiri. Menonaktifkannya tetap menyimpan catatan; asisten hanya berhenti memakainya. Catatan yang tampak seperti instruksi tersembunyi ditolak dan dicatat di log audit.",
+    "memoryHelp": "Menyimpan catatan yang dibaca obrolan berikutnya, seperti cara server ini disiapkan. Setiap admin punya sendiri. Menonaktifkannya tetap menyimpan catatan; asisten hanya berhenti memakainya.",
     "web": "Riset web",
-    "webHelp": "Mencari di web dengan <exa>Exa</exa> dan membaca halaman yang ditemukan. Server memerlukan variabel lingkungan <code>EXA_API_KEY</code> sebelum pencarian apa pun berfungsi.",
-    "skills": "Skill adalah instruksi yang dimuat asisten saat tugas memerlukannya. Tambahkan satu sebagai folder berisi file <code>SKILL.md</code> di <code>assistant/skills</code> dalam folder data {{app}}."
+    "webHelp": "Mengizinkan model memakai pencarian web milik penyedianya. Berfungsi dengan Anthropic dan OpenAI."
   },
   "integrations": {
     "title": "Integrasi terhosting",

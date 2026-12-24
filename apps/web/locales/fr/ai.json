@@ -42,21 +42,16 @@
     "advisorModelSaved": "Modèle conseiller enregistré",
     "advisorOff": "Désactiver",
     "advisorTurnedOff": "Conseiller désactivé",
-    "advisorHelp": "Facultatif. Un modèle plus puissant que l'assistant peut consulter pour un second avis, une fois par étape. Son fournisseur voit la question rédigée par l'assistant, pas toute la discussion, et son coût compte dans la limite de dépense.",
-    "refine": "Revérifier les réponses",
-    "refineHelp": "Avant de terminer, l'assistant relit sa réponse et la réécrit, corrigée. Au moins une requête de modèle de plus par réponse, donc plus lent et plus coûteux ; le premier jet reste replié dans la réponse.",
-    "refineOn": "Les réponses sont revérifiées",
-    "refineOff": "Les réponses ne sont plus revérifiées"
+    "advisorHelp": "Facultatif. Un modèle plus puissant auquel l’assistant peut demander un second avis, une fois par réponse. Son fournisseur voit la question rédigée par l’assistant, pas toute la discussion."
   },
   "tools": {
     "title": "Mémoire et recherche",
     "description": "Ce que l'assistant peut conserver entre les discussions et rechercher seul.",
     "memory": "Se souvenir d'une discussion à l'autre",
     "memoryName": "Mémoire",
-    "memoryHelp": "Conserve des notes lues par les discussions suivantes, par exemple la configuration de ce serveur. Chaque administrateur a les siennes. La désactiver conserve les notes ; l'assistant cesse simplement de les utiliser. Les notes qui ressemblent à des instructions cachées sont refusées et inscrites dans le journal d'audit.",
+    "memoryHelp": "Conserve des notes lues par les discussions suivantes, par exemple la configuration de ce serveur. Chaque administrateur a les siennes. La désactiver conserve les notes ; l'assistant cesse simplement de les utiliser.",
     "web": "Recherche sur le web",
-    "webHelp": "Recherche sur le web avec <exa>Exa</exa> et lit les pages trouvées. Le serveur a besoin d'une variable d'environnement <code>EXA_API_KEY</code> pour que la recherche fonctionne.",
-    "skills": "Les skills sont des instructions que l'assistant charge quand une tâche en a besoin. Ajoutez-en une sous forme de dossier contenant un fichier <code>SKILL.md</code> dans <code>assistant/skills</code>, à l'intérieur du dossier de données d'{{app}}."
+    "webHelp": "Permet au modèle d’utiliser la recherche web de son fournisseur. Fonctionne avec Anthropic et OpenAI."
   },
   "integrations": {
     "title": "Intégrations hébergées",

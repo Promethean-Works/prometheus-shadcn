@@ -42,21 +42,16 @@
     "advisorModelSaved": "Berater-Modell gespeichert",
     "advisorOff": "Ausschalten",
     "advisorTurnedOff": "Berater ausgeschaltet",
-    "advisorHelp": "Optional. Ein stärkeres Modell, das der Assistent einmal pro Schritt um eine zweite Meinung bitten kann. Sein Anbieter sieht die Frage, die der Assistent formuliert, nicht den ganzen Chat, und die Kosten zählen zum Ausgabenlimit.",
-    "refine": "Antworten gegenprüfen",
-    "refineHelp": "Bevor der Assistent fertig ist, prüft er seine Antwort und schreibt sie korrigiert neu. Mindestens eine zusätzliche Modellanfrage pro Antwort, also langsamer und teurer; der erste Entwurf bleibt in der Antwort eingeklappt.",
-    "refineOn": "Antworten werden gegengeprüft",
-    "refineOff": "Antworten werden nicht mehr gegengeprüft"
+    "advisorHelp": "Optional. Ein stärkeres Modell, das der Assistent einmal pro Antwort um eine zweite Meinung bitten kann. Dessen Anbieter sieht die Frage des Assistenten, nicht den ganzen Chat."
   },
   "tools": {
     "title": "Gedächtnis und Recherche",
     "description": "Was der Assistent zwischen Chats behalten und selbstständig nachschlagen kann.",
     "memory": "Chatübergreifend merken",
     "memoryName": "Gedächtnis",
-    "memoryHelp": "Führt Notizen, die spätere Chats lesen, etwa wie dieser Server eingerichtet ist. Jeder Admin hat seine eigenen. Beim Ausschalten bleiben die Notizen erhalten; der Assistent nutzt sie nur nicht mehr. Notizen, die wie versteckte Anweisungen aussehen, werden abgelehnt und im Audit-Log festgehalten.",
+    "memoryHelp": "Führt Notizen, die spätere Chats lesen, etwa wie dieser Server eingerichtet ist. Jeder Admin hat seine eigenen. Beim Ausschalten bleiben die Notizen erhalten; der Assistent nutzt sie nur nicht mehr.",
     "web": "Web-Recherche",
-    "webHelp": "Durchsucht das Web mit <exa>Exa</exa> und liest die gefundenen Seiten. Der Server braucht die Umgebungsvariable <code>EXA_API_KEY</code>, bevor eine Suche funktioniert.",
-    "skills": "Skills sind Anweisungen, die der Assistent lädt, wenn eine Aufgabe sie braucht. Füge einen als Ordner mit einer <code>SKILL.md</code>-Datei in <code>assistant/skills</code> im Datenordner von {{app}} hinzu."
+    "webHelp": "Das Modell darf die Websuche seines Anbieters nutzen. Funktioniert mit Anthropic und OpenAI."
   },
   "integrations": {
     "title": "Gehostete Integrationen",

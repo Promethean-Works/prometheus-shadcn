@@ -119,6 +119,17 @@
     "ai": "AI",
     "label": "Instellingen",
     "users": "Gebruikers",
-    "updates": "Updates"
+    "updates": "Updates",
+    "audit": "Auditlog"
+  },
+  "audit": {
+    "title": "Auditlog",
+    "description": "Wie wat deed, nieuwste eerst.",
+    "loadFailed": "Kan de auditlog niet lezen.",
+    "empty": "Nog niets vastgelegd.",
+    "when": "Wanneer",
+    "who": "Wie",
+    "action": "Actie",
+    "target": "Doel"
   }
 }

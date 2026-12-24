@@ -12,6 +12,7 @@ from fastapi import APIRouter, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field, field_validator
 from sqlmodel import Session
 
+from prometheus import audit
 from prometheus.auth import service
 from prometheus.auth.deps import COOKIE_NAME, Authed, DbSession
 from prometheus.db.models import User
@@ -123,6 +124,7 @@ def setup(
     if service.user_count(db) > 0:
         raise HTTPException(status.HTTP_409_CONFLICT, f"{APP.name} is already set up")
     user = service.create_user(db, body.username, body.password)
+    audit.record(db, user.username, "auth.setup")
     return _signed_in(request, response, db, user)
 
 
@@ -149,6 +151,7 @@ def login(
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Wrong username or password")
     throttle.reset(client)
     throttle.reset(account)
+    audit.record(db, user.username, "auth.login")
     return _signed_in(request, response, db, user)
 
 
@@ -194,3 +197,4 @@ def change_password(
     throttle.reset(client)
     throttle.reset(account)
     service.set_password(db, user.user, body.new_password, keep_session=user.session.id)
+    audit.record(db, user.user.username, "auth.password_change")

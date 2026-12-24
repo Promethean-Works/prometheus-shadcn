@@ -8,6 +8,7 @@ from fastapi import APIRouter, HTTPException, Path, status
 from pydantic import BaseModel, Field, field_validator
 from sqlmodel import Session, col, delete, func, select
 
+from prometheus import audit
 from prometheus.api.auth import USERNAME_RE
 from prometheus.auth import service
 from prometheus.auth.deps import AdminUser, DbSession
@@ -80,18 +81,18 @@ def list_users(_user: AdminUser, db: DbSession) -> list[UserRow]:
 
 
 @router.post("", operation_id="createUser", status_code=status.HTTP_201_CREATED)
-def create_user(body: NewUser, _user: AdminUser, db: DbSession) -> UserRow:
+def create_user(body: NewUser, me: AdminUser, db: DbSession) -> UserRow:
     """Add an account (admins only)."""
     taken = db.exec(select(User).where(func.lower(User.username) == body.username.lower())).first()
     if taken is not None:
         raise HTTPException(status.HTTP_409_CONFLICT, "That username is taken")
-    return UserRow.of(
-        service.create_user(db, body.username, body.password, is_admin=body.is_admin)
-    )
+    user = service.create_user(db, body.username, body.password, is_admin=body.is_admin)
+    audit.record(db, me.user.username, "user.create", user.username)
+    return UserRow.of(user)
 
 
 @router.patch("/{user_id}", operation_id="updateUser")
-def update_user(user_id: UserId, body: UserUpdate, _user: AdminUser, db: DbSession) -> UserRow:
+def update_user(user_id: UserId, body: UserUpdate, me: AdminUser, db: DbSession) -> UserRow:
     """Change a user's role or reset their password (admins only)."""
     user = _get(db, user_id)
     if body.is_admin is None and body.password is None:
@@ -103,8 +104,11 @@ def update_user(user_id: UserId, body: UserUpdate, _user: AdminUser, db: DbSessi
         db.add(user)
         _sign_out(db, user_id)
         db.commit()
+        role = "user.make_admin" if body.is_admin else "user.make_user"
+        audit.record(db, me.user.username, role, user.username)
     if body.password is not None:
         service.set_password(db, user, body.password)
+        audit.record(db, me.user.username, "user.password_reset", user.username)
     db.refresh(user)
     return UserRow.of(user)
 
@@ -116,5 +120,7 @@ def delete_user(user_id: UserId, me: AdminUser, db: DbSession) -> None:
     if user.id == me.user.id:
         raise HTTPException(status.HTTP_409_CONFLICT, "You can't delete your own account")
     # Sessions, settings and conversations go with it (ON DELETE CASCADE).
+    name = user.username
     db.delete(user)
     db.commit()
+    audit.record(db, me.user.username, "user.delete", name)

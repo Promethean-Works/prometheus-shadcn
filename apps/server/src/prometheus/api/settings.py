@@ -9,7 +9,8 @@ from fastapi import APIRouter
 from pydantic import BaseModel, Field, ValidationError
 from sqlmodel import Session
 
-from prometheus.auth.deps import Authed, DbSession, require_admin
+from prometheus import audit
+from prometheus.auth.deps import AdminUser, Authed, DbSession, require_admin
 from prometheus.db.models import Setting
 
 log = logging.getLogger(__name__)
@@ -102,9 +103,10 @@ def get_system(db: DbSession) -> SystemSettings:
     operation_id="setSystemSettings",
     dependencies=[require_admin],
 )
-def set_system(body: SystemSettings, db: DbSession) -> SystemSettings:
+def set_system(body: SystemSettings, me: AdminUser, db: DbSession) -> SystemSettings:
     """Save host-wide system settings (admins only)."""
     _save(db, SYSTEM_KEY, body)
+    audit.record(db, me.user.username, "settings.system")
     return body
 
 
@@ -137,7 +139,8 @@ def get_ai(db: DbSession) -> AiSettings:
 
 
 @router.put("/ai", operation_id="setAiSettings", dependencies=[require_admin])
-def set_ai(body: AiSettings, db: DbSession) -> AiSettings:
+def set_ai(body: AiSettings, me: AdminUser, db: DbSession) -> AiSettings:
     """Save host-wide AI settings (admins only)."""
     _save(db, AI_KEY, body)
+    audit.record(db, me.user.username, "settings.ai")
     return body

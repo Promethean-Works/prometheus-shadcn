@@ -10,6 +10,7 @@ import {
   UserIcon,
   UsersIcon,
   LockIcon,
+  ScrollTextIcon,
   type LucideIcon,
 } from "lucide-react"
 
@@ -18,7 +19,7 @@ import { Button } from "@workspace/ui/components/button"
 import { useAuth } from "@/components/auth-provider"
 
 const SECTIONS: {
-  key: "appearance" | "account" | "users" | "ai" | "updates"
+  key: "appearance" | "account" | "users" | "ai" | "audit" | "updates"
   url: string
   icon: LucideIcon
   adminOnly?: boolean
@@ -27,6 +28,7 @@ const SECTIONS: {
   { key: "account", url: "/settings/account/", icon: UserIcon },
   { key: "users", url: "/settings/users/", icon: UsersIcon, adminOnly: true },
   { key: "ai", url: "/settings/ai/", icon: CpuIcon, adminOnly: true },
+  { key: "audit", url: "/settings/audit/", icon: ScrollTextIcon, adminOnly: true },
   { key: "updates", url: "/settings/updates/", icon: ArrowRightIcon, adminOnly: true },
 ]
 

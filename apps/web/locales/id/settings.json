@@ -119,6 +119,17 @@
     "ai": "AI",
     "label": "Pengaturan",
     "users": "Pengguna",
-    "updates": "Pembaruan"
+    "updates": "Pembaruan",
+    "audit": "Log audit"
+  },
+  "audit": {
+    "title": "Log audit",
+    "description": "Siapa melakukan apa, terbaru lebih dulu.",
+    "loadFailed": "Log audit tidak dapat dibaca.",
+    "empty": "Belum ada catatan.",
+    "when": "Waktu",
+    "who": "Siapa",
+    "action": "Tindakan",
+    "target": "Sasaran"
   }
 }

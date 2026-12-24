@@ -119,6 +119,17 @@
     "ai": "AI",
     "label": "設定",
     "users": "ユーザー",
-    "updates": "アップデート"
+    "updates": "アップデート",
+    "audit": "監査ログ"
+  },
+  "audit": {
+    "title": "監査ログ",
+    "description": "誰が何をしたか（新しい順）。",
+    "loadFailed": "監査ログを読み込めませんでした。",
+    "empty": "まだ記録はありません。",
+    "when": "日時",
+    "who": "ユーザー",
+    "action": "操作",
+    "target": "対象"
   }
 }

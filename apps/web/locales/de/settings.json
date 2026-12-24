@@ -119,6 +119,17 @@
     "ai": "KI",
     "label": "Einstellungen",
     "users": "Benutzer",
-    "updates": "Updates"
+    "updates": "Updates",
+    "audit": "Protokoll"
+  },
+  "audit": {
+    "title": "Audit-Protokoll",
+    "description": "Wer was getan hat, Neuestes zuerst.",
+    "loadFailed": "Das Audit-Protokoll konnte nicht gelesen werden.",
+    "empty": "Noch nichts aufgezeichnet.",
+    "when": "Wann",
+    "who": "Wer",
+    "action": "Aktion",
+    "target": "Ziel"
   }
 }

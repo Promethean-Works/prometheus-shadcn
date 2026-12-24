@@ -119,6 +119,17 @@
     "ai": "AI",
     "label": "設定",
     "users": "使用者",
-    "updates": "更新"
+    "updates": "更新",
+    "audit": "稽核記錄"
+  },
+  "audit": {
+    "title": "稽核記錄",
+    "description": "誰做了什麼，由新到舊。",
+    "loadFailed": "無法讀取稽核記錄。",
+    "empty": "尚無紀錄。",
+    "when": "時間",
+    "who": "使用者",
+    "action": "操作",
+    "target": "對象"
   }
 }

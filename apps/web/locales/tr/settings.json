@@ -119,6 +119,17 @@
     "ai": "Yapay zekâ",
     "label": "Ayarlar",
     "users": "Kullanıcılar",
-    "updates": "Güncellemeler"
+    "updates": "Güncellemeler",
+    "audit": "Denetim"
+  },
+  "audit": {
+    "title": "Denetim günlüğü",
+    "description": "Kim ne yaptı, en yeniler önce.",
+    "loadFailed": "Denetim günlüğü okunamadı.",
+    "empty": "Henüz kayıt yok.",
+    "when": "Zaman",
+    "who": "Kim",
+    "action": "İşlem",
+    "target": "Hedef"
   }
 }

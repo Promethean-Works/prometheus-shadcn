@@ -5,7 +5,8 @@ import re
 from conftest import add_user
 from fastapi.testclient import TestClient
 
-PUBLIC = {"getAuthStatus", "setupAdmin", "login"}
+# fireWebhook: its secret address is the key.
+PUBLIC = {"getAuthStatus", "setupAdmin", "login", "fireWebhook"}
 
 # Every other route is admin-only. A new route is admin-only until it is listed here on
 # purpose, so a forgotten guard fails this test instead of shipping.

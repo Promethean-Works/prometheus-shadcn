@@ -123,7 +123,8 @@
     "users": "Utilizatori",
     "updates": "Actualizări",
     "audit": "Audit",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "Automatizare"
   },
   "audit": {
     "title": "Jurnal de audit",
@@ -149,5 +150,33 @@
     "lastUsed": "Folosit ultima dată {{when}}",
     "remove": "Șterge tokenul {{name}}",
     "adminOnly": "Doar administratorii gestionează tokenurile de acces."
+  },
+  "automation": {
+    "title": "Automatizare",
+    "description": "Rulează acțiuni după un program sau la apelarea unui webhook.",
+    "name": "Nume",
+    "action": "Acțiune",
+    "prompt": "Cerere",
+    "promptHelp": "Nimeni nu aprobă, deci asistentul poate doar consulta, fără să schimbe ceva. Răspunsul rămâne ca o conversație.",
+    "when": "Declanșator",
+    "schedule": "Program",
+    "webhook": "Webhook",
+    "cron": "Expresie cron",
+    "cronHelp": "Cinci câmpuri: minut, oră, zi, lună, zi a săptămânii. Ora serverului.",
+    "create": "Adaugă declanșator",
+    "copyNow": "Copiază adresa acum. Nu va mai fi afișată. Trimite-i o cerere POST.",
+    "enabled": "Pornește sau oprește {{name}}",
+    "run": "Rulează acum {{name}}",
+    "remove": "Șterge {{name}}",
+    "adminOnly": "Doar administratorii gestionează automatizarea.",
+    "actions": {
+      "check_for_updates": "Caută actualizări",
+      "ask_assistant": "Întreabă asistentul"
+    },
+    "status": {
+      "running": "În curs",
+      "succeeded": "Reușit",
+      "failed": "Eșuat"
+    }
   }
 }

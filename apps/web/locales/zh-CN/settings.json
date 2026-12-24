@@ -121,7 +121,8 @@
     "users": "用户",
     "updates": "更新",
     "audit": "审计日志",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "自动化"
   },
   "audit": {
     "title": "审计日志",
@@ -147,5 +148,33 @@
     "lastUsed": "上次使用 {{when}}",
     "remove": "删除令牌 {{name}}",
     "adminOnly": "只有管理员可以管理访问令牌。"
+  },
+  "automation": {
+    "title": "自动化",
+    "description": "按计划或在调用 Webhook 时运行操作。",
+    "name": "名称",
+    "action": "操作",
+    "prompt": "提示词",
+    "promptHelp": "没有人进行批准，因此助手只能查看，不能更改任何内容。回答会保存为对话。",
+    "when": "触发器",
+    "schedule": "计划",
+    "webhook": "Webhook",
+    "cron": "cron 表达式",
+    "cronHelp": "五个字段：分、时、日、月、星期。使用服务器时间。",
+    "create": "添加触发器",
+    "copyNow": "请立即复制此地址，之后不会再显示。向它发送 POST 请求。",
+    "enabled": "开启或关闭 {{name}}",
+    "run": "立即运行 {{name}}",
+    "remove": "删除 {{name}}",
+    "adminOnly": "只有管理员可以管理自动化。",
+    "actions": {
+      "check_for_updates": "检查更新",
+      "ask_assistant": "询问助手"
+    },
+    "status": {
+      "running": "运行中",
+      "succeeded": "成功",
+      "failed": "失败"
+    }
   }
 }

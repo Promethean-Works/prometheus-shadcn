@@ -13,7 +13,7 @@ export type NavItem = {
 
 export type SettingsSection = {
   /** Key under `sections` in the `settings` locale namespace. */
-  key: "appearance" | "account" | "users" | "ai" | "audit" | "updates" | "mcp"
+  key: "appearance" | "account" | "users" | "ai" | "audit" | "updates" | "mcp" | "automation"
   url: string
   icon: LucideIcon
   adminOnly?: boolean

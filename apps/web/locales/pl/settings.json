@@ -125,7 +125,8 @@
     "users": "Użytkownicy",
     "updates": "Aktualizacje",
     "audit": "Dziennik",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "Automatyzacja"
   },
   "audit": {
     "title": "Dziennik audytu",
@@ -151,5 +152,33 @@
     "lastUsed": "Ostatnio użyto {{when}}",
     "remove": "Usuń token {{name}}",
     "adminOnly": "Tokenami dostępu zarządzają tylko administratorzy."
+  },
+  "automation": {
+    "title": "Automatyzacja",
+    "description": "Uruchamiaj akcje według harmonogramu lub przez webhook.",
+    "name": "Nazwa",
+    "action": "Akcja",
+    "prompt": "Polecenie",
+    "promptHelp": "Nikt nie zatwierdza, więc asystent może tylko sprawdzać, niczego nie zmienia. Odpowiedź zostaje jako czat.",
+    "when": "Wyzwalacz",
+    "schedule": "Harmonogram",
+    "webhook": "Webhook",
+    "cron": "Wyrażenie cron",
+    "cronHelp": "Pięć pól: minuta, godzina, dzień, miesiąc, dzień tygodnia. Czas serwera.",
+    "create": "Dodaj wyzwalacz",
+    "copyNow": "Skopiuj adres teraz. Nie zostanie pokazany ponownie. Wyślij na niego żądanie POST.",
+    "enabled": "Włącz lub wyłącz {{name}}",
+    "run": "Uruchom teraz {{name}}",
+    "remove": "Usuń {{name}}",
+    "adminOnly": "Automatyzacją zarządzają tylko administratorzy.",
+    "actions": {
+      "check_for_updates": "Sprawdź aktualizacje",
+      "ask_assistant": "Zapytaj asystenta"
+    },
+    "status": {
+      "running": "W toku",
+      "succeeded": "Powodzenie",
+      "failed": "Błąd"
+    }
   }
 }

@@ -132,7 +132,8 @@
     "users": "Users",
     "updates": "Updates",
     "audit": "Audit log",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "Automation"
   },
   "audit": {
     "title": "Audit log",
@@ -158,5 +159,33 @@
     "lastUsed": "Last used {{when}}",
     "remove": "Delete token {{name}}",
     "adminOnly": "Only admins can manage access tokens."
+  },
+  "automation": {
+    "title": "Automation",
+    "description": "Run actions on a schedule or when a webhook is called.",
+    "name": "Name",
+    "action": "Action",
+    "prompt": "Prompt",
+    "promptHelp": "Nobody is there to approve, so the assistant can look things up but change nothing. The answer is kept as a chat.",
+    "when": "Trigger",
+    "schedule": "Schedule",
+    "webhook": "Webhook",
+    "cron": "Cron expression",
+    "cronHelp": "Five fields: minute, hour, day, month, weekday. Server time.",
+    "create": "Add trigger",
+    "copyNow": "Copy this address now. It isn't shown again. Send it a POST request.",
+    "enabled": "Turn {{name}} on or off",
+    "run": "Run {{name}} now",
+    "remove": "Delete {{name}}",
+    "adminOnly": "Only admins can manage automation.",
+    "actions": {
+      "check_for_updates": "Check for updates",
+      "ask_assistant": "Ask the assistant"
+    },
+    "status": {
+      "running": "Running",
+      "succeeded": "Succeeded",
+      "failed": "Failed"
+    }
   }
 }

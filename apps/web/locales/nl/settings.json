@@ -121,7 +121,8 @@
     "users": "Gebruikers",
     "updates": "Updates",
     "audit": "Auditlog",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "Automatisering"
   },
   "audit": {
     "title": "Auditlog",
@@ -147,5 +148,33 @@
     "lastUsed": "Laatst gebruikt {{when}}",
     "remove": "Token {{name}} verwijderen",
     "adminOnly": "Alleen beheerders kunnen toegangstokens beheren."
+  },
+  "automation": {
+    "title": "Automatisering",
+    "description": "Voer acties uit volgens een schema of via een webhook.",
+    "name": "Naam",
+    "action": "Actie",
+    "prompt": "Prompt",
+    "promptHelp": "Niemand kan goedkeuren, dus de assistent kan alleen kijken en niets wijzigen. Het antwoord wordt als chat bewaard.",
+    "when": "Trigger",
+    "schedule": "Schema",
+    "webhook": "Webhook",
+    "cron": "Cron-expressie",
+    "cronHelp": "Vijf velden: minuut, uur, dag, maand, weekdag. Servertijd.",
+    "create": "Trigger toevoegen",
+    "copyNow": "Kopieer dit adres nu. Het wordt niet opnieuw getoond. Stuur er een POST-verzoek naartoe.",
+    "enabled": "{{name}} aan- of uitzetten",
+    "run": "{{name}} nu uitvoeren",
+    "remove": "{{name}} verwijderen",
+    "adminOnly": "Alleen beheerders kunnen automatisering beheren.",
+    "actions": {
+      "check_for_updates": "Op updates controleren",
+      "ask_assistant": "De assistent vragen"
+    },
+    "status": {
+      "running": "Bezig",
+      "succeeded": "Geslaagd",
+      "failed": "Mislukt"
+    }
   }
 }

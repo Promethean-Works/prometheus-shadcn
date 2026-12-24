@@ -18,6 +18,7 @@ dependencies = [
     "pydantic-ai-slim[anthropic,mcp,openai]>=2.84",
     "httpx2>=2.16.0",
     "packaging>=24",
+    "croniter>=6",
 ]
 
 [project.scripts]

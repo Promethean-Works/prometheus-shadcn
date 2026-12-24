@@ -125,7 +125,8 @@
     "users": "Uživatelé",
     "updates": "Aktualizace",
     "audit": "Audit",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "Automatizace"
   },
   "audit": {
     "title": "Protokol auditu",
@@ -151,5 +152,33 @@
     "lastUsed": "Naposledy použit {{when}}",
     "remove": "Smazat token {{name}}",
     "adminOnly": "Přístupové tokeny mohou spravovat jen správci."
+  },
+  "automation": {
+    "title": "Automatizace",
+    "description": "Spouštějte akce podle plánu nebo voláním webhooku.",
+    "name": "Název",
+    "action": "Akce",
+    "prompt": "Zadání",
+    "promptHelp": "Nikdo nic neschvaluje, takže asistent může jen zjišťovat, ale nic neměnit. Odpověď se uloží jako chat.",
+    "when": "Spouštěč",
+    "schedule": "Plán",
+    "webhook": "Webhook",
+    "cron": "Výraz cron",
+    "cronHelp": "Pět polí: minuta, hodina, den, měsíc, den v týdnu. Čas serveru.",
+    "create": "Přidat spouštěč",
+    "copyNow": "Zkopírujte adresu teď. Znovu se nezobrazí. Pošlete na ni požadavek POST.",
+    "enabled": "Zapnout nebo vypnout {{name}}",
+    "run": "Spustit {{name}} nyní",
+    "remove": "Smazat {{name}}",
+    "adminOnly": "Automatizaci mohou spravovat jen správci.",
+    "actions": {
+      "check_for_updates": "Zkontrolovat aktualizace",
+      "ask_assistant": "Zeptat se asistenta"
+    },
+    "status": {
+      "running": "Probíhá",
+      "succeeded": "Úspěch",
+      "failed": "Selhalo"
+    }
   }
 }

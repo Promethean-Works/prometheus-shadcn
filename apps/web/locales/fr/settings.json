@@ -121,7 +121,8 @@
     "users": "Utilisateurs",
     "updates": "Mises à jour",
     "audit": "Audit",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "Automatisation"
   },
   "audit": {
     "title": "Journal d'audit",
@@ -147,5 +148,33 @@
     "lastUsed": "Dernière utilisation {{when}}",
     "remove": "Supprimer le jeton {{name}}",
     "adminOnly": "Seuls les administrateurs gèrent les jetons d’accès."
+  },
+  "automation": {
+    "title": "Automatisation",
+    "description": "Exécutez des actions selon un horaire ou à l’appel d’un webhook.",
+    "name": "Nom",
+    "action": "Action",
+    "prompt": "Consigne",
+    "promptHelp": "Personne n’est là pour approuver : l’assistant peut consulter mais rien modifier. La réponse est gardée comme discussion.",
+    "when": "Déclencheur",
+    "schedule": "Horaire",
+    "webhook": "Webhook",
+    "cron": "Expression cron",
+    "cronHelp": "Cinq champs : minute, heure, jour, mois, jour de semaine. Heure du serveur.",
+    "create": "Ajouter un déclencheur",
+    "copyNow": "Copiez cette adresse maintenant. Elle ne sera plus affichée. Envoyez-lui une requête POST.",
+    "enabled": "Activer ou désactiver {{name}}",
+    "run": "Exécuter {{name}} maintenant",
+    "remove": "Supprimer {{name}}",
+    "adminOnly": "Seuls les administrateurs gèrent l’automatisation.",
+    "actions": {
+      "check_for_updates": "Rechercher des mises à jour",
+      "ask_assistant": "Demander à l’assistant"
+    },
+    "status": {
+      "running": "En cours",
+      "succeeded": "Réussi",
+      "failed": "Échec"
+    }
   }
 }

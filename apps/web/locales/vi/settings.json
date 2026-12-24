@@ -121,7 +121,8 @@
     "users": "Người dùng",
     "updates": "Cập nhật",
     "audit": "Nhật ký",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "Tự động hóa"
   },
   "audit": {
     "title": "Nhật ký kiểm tra",
@@ -147,5 +148,33 @@
     "lastUsed": "Dùng lần cuối {{when}}",
     "remove": "Xóa mã {{name}}",
     "adminOnly": "Chỉ quản trị viên quản lý được mã truy cập."
+  },
+  "automation": {
+    "title": "Tự động hóa",
+    "description": "Chạy tác vụ theo lịch hoặc khi webhook được gọi.",
+    "name": "Tên",
+    "action": "Tác vụ",
+    "prompt": "Yêu cầu",
+    "promptHelp": "Không ai phê duyệt nên trợ lý chỉ xem, không thay đổi gì. Câu trả lời được lưu thành cuộc trò chuyện.",
+    "when": "Trình kích hoạt",
+    "schedule": "Lịch",
+    "webhook": "Webhook",
+    "cron": "Biểu thức cron",
+    "cronHelp": "Năm trường: phút, giờ, ngày, tháng, thứ. Theo giờ máy chủ.",
+    "create": "Thêm trình kích hoạt",
+    "copyNow": "Sao chép địa chỉ ngay. Địa chỉ sẽ không hiển thị lại. Gửi yêu cầu POST đến đó.",
+    "enabled": "Bật hoặc tắt {{name}}",
+    "run": "Chạy {{name}} ngay",
+    "remove": "Xóa {{name}}",
+    "adminOnly": "Chỉ quản trị viên quản lý được tự động hóa.",
+    "actions": {
+      "check_for_updates": "Kiểm tra cập nhật",
+      "ask_assistant": "Hỏi trợ lý"
+    },
+    "status": {
+      "running": "Đang chạy",
+      "succeeded": "Thành công",
+      "failed": "Thất bại"
+    }
   }
 }

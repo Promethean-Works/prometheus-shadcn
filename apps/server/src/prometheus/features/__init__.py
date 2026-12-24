@@ -17,6 +17,7 @@ from fastapi import APIRouter, FastAPI
 from pydantic_ai import Tool
 from starlette.types import ASGIApp
 
+from prometheus.automation import Action
 from prometheus.tooling import ToolContext
 
 
@@ -32,6 +33,8 @@ class Feature:
     """(path, ASGI app) pairs, which authenticate for themselves."""
     lifespan: Callable[[FastAPI], AbstractAsyncContextManager[None]] | None = None
     """Runs while the app does, for background work."""
+    actions: tuple[Action, ...] = ()
+    """What automation triggers can run."""
 
 
 def available() -> list[str]:

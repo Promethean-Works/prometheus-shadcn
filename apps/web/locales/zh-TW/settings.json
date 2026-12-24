@@ -121,7 +121,8 @@
     "users": "使用者",
     "updates": "更新",
     "audit": "稽核記錄",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "自動化"
   },
   "audit": {
     "title": "稽核記錄",
@@ -147,5 +148,33 @@
     "lastUsed": "上次使用 {{when}}",
     "remove": "刪除權杖 {{name}}",
     "adminOnly": "只有管理員可以管理存取權杖。"
+  },
+  "automation": {
+    "title": "自動化",
+    "description": "依排程或在呼叫 Webhook 時執行動作。",
+    "name": "名稱",
+    "action": "動作",
+    "prompt": "提示詞",
+    "promptHelp": "沒有人進行核准，因此助理只能查看，不能變更任何內容。回答會保存為對話。",
+    "when": "觸發器",
+    "schedule": "排程",
+    "webhook": "Webhook",
+    "cron": "cron 運算式",
+    "cronHelp": "五個欄位：分、時、日、月、星期。使用伺服器時間。",
+    "create": "新增觸發器",
+    "copyNow": "請立即複製此位址，之後不會再顯示。向它傳送 POST 請求。",
+    "enabled": "開啟或關閉 {{name}}",
+    "run": "立即執行 {{name}}",
+    "remove": "刪除 {{name}}",
+    "adminOnly": "只有管理員可以管理自動化。",
+    "actions": {
+      "check_for_updates": "檢查更新",
+      "ask_assistant": "詢問助理"
+    },
+    "status": {
+      "running": "執行中",
+      "succeeded": "成功",
+      "failed": "失敗"
+    }
   }
 }

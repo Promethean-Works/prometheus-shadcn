@@ -15,6 +15,7 @@ Base Next.js + shadcn/ui admin template for Promethean Works projects.
 
 ```
 apps/web/          Next.js app
+apps/server/       FastAPI backend (see its README)
 packages/ui/       shadcn components package (@workspace/ui)
 scripts/           theme generation (gen-theme-css.mjs)
 ```
@@ -27,6 +28,7 @@ scripts/           theme generation (gen-theme-css.mjs)
 | Dev server | `pnpm dev` (Next on :3000) |
 | Build | `pnpm build` |
 | Lint + types | `pnpm lint && pnpm typecheck` |
+| Server tests | `cd apps/server && uv run pytest -q` |
 | Regenerate theme CSS | `pnpm gen:theme` |
 | Add a shadcn component | `pnpm dlx shadcn@latest add <name> -c apps/web` |
 

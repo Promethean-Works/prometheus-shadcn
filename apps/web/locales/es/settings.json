@@ -38,7 +38,7 @@
   },
   "updates": {
     "title": "Actualizaciones",
-    "description": "{{app}} comprueba una vez al día si hay una versión nueva (el interruptor de arriba). Al actualizar se reinicia {{app}}.",
+    "description": "{{app}} comprueba una vez al día si hay una versión nueva (el interruptor de arriba).",
     "readFailed": "No se pudo leer el estado de la actualización.",
     "installed": "Instalada",
     "latest": "Última",

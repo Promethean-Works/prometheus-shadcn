@@ -39,7 +39,7 @@
   },
   "updates": {
     "title": "Aktualizace",
-    "description": "{{app}} jednou denně zjišťuje, zda vyšla nová verze (přepínač výše). Aktualizace aplikaci {{app}} restartuje.",
+    "description": "{{app}} jednou denně zjišťuje, zda vyšla nová verze (přepínač výše).",
     "readFailed": "Stav aktualizací se nepodařilo přečíst.",
     "installed": "Nainstalováno",
     "latest": "Nejnovější",

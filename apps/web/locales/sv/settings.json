@@ -37,7 +37,7 @@
   },
   "updates": {
     "title": "Uppdateringar",
-    "description": "{{app}} söker efter en ny version en gång om dagen (reglaget ovan). Vid uppdatering startas {{app}} om.",
+    "description": "{{app}} söker efter en ny version en gång om dagen (reglaget ovan).",
     "readFailed": "Det gick inte att läsa uppdateringsstatusen.",
     "installed": "Installerad",
     "latest": "Senaste",

@@ -838,7 +838,7 @@ export interface paths {
         get: operations["getUpdateStatus"];
         /**
          * Set Update Notice
-         * @description Turn the update notice on or off (admins only).
+         * @description Turn the daily update check on or off (admins only).
          */
         put: operations["setUpdateNotice"];
         post?: never;
@@ -862,74 +862,6 @@ export interface paths {
          * @description Ask GitHub for the latest release and cache it (admins only).
          */
         post: operations["checkForUpdate"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/settings/update/self/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Self Update Status
-         * @description Return the current self-update status (admins can read it).
-         */
-        get: operations["getSelfUpdateStatus"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/settings/update/self": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Self Update
-         * @description Download and install the latest release (admins only).
-         *
-         *     Returns immediately; the install runs in the background.  Poll
-         *     /api/settings/update/self/status for progress.  After a successful install
-         *     The server restarts itself to run the new version.
-         */
-        post: operations["selfUpdate"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/settings/update/restart": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Restart App
-         * @description Restart the server process (admins only).
-         *
-         *     Re-execs the server so newly installed code takes effect.  The response may
-         *     not arrive before the process is replaced, so callers should treat a
-         *     connection drop as success.
-         */
-        post: operations["restartApp"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1446,26 +1378,6 @@ export interface components {
                 [key: string]: string;
             };
         };
-        /** SelfUpdateResult */
-        SelfUpdateResult: {
-            /** Started */
-            started: boolean;
-            /** Version */
-            version?: string | null;
-            /** Error */
-            error?: string | null;
-        };
-        /** SelfUpdateStatus */
-        SelfUpdateStatus: {
-            /** Status */
-            status: string;
-            /** Version */
-            version?: string | null;
-            /** Error */
-            error?: string | null;
-            /** Detail */
-            detail?: string | null;
-        };
         /** SetupRequest */
         SetupRequest: {
             /** Username */
@@ -1550,12 +1462,17 @@ export interface components {
             latest?: string | null;
             /** Last Checked */
             last_checked?: string | null;
+            /**
+             * Update Available
+             * @default false
+             */
+            update_available: boolean;
         };
         /** UpdateToggle */
         UpdateToggle: {
             /**
              * Enabled
-             * @description Turn the daily update notice on or off.
+             * @description Turn the daily update check on or off.
              */
             enabled: boolean;
         };
@@ -3278,68 +3195,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UpdateStatus"];
-                };
-            };
-        };
-    };
-    getSelfUpdateStatus: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SelfUpdateStatus"];
-                };
-            };
-        };
-    };
-    selfUpdate: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SelfUpdateResult"];
-                };
-            };
-        };
-    };
-    restartApp: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
                 };
             };
         };

@@ -39,7 +39,7 @@
   },
   "updates": {
     "title": "Aktualizacje",
-    "description": "{{app}} raz dziennie sprawdza, czy jest nowe wydanie (przełącznik powyżej). Aktualizacja uruchamia {{app}} ponownie.",
+    "description": "{{app}} raz dziennie sprawdza, czy jest nowe wydanie (przełącznik powyżej).",
     "readFailed": "Nie udało się odczytać stanu aktualizacji.",
     "installed": "Zainstalowana",
     "latest": "Najnowsza",

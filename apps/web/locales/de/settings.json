@@ -37,7 +37,7 @@
   },
   "updates": {
     "title": "Updates",
-    "description": "{{app}} sucht einmal täglich nach einer neuen Version (der Schalter oben). Beim Aktualisieren wird {{app}} neu gestartet.",
+    "description": "{{app}} sucht einmal täglich nach einer neuen Version (der Schalter oben).",
     "readFailed": "Update-Status konnte nicht gelesen werden.",
     "installed": "Installiert",
     "latest": "Neueste",

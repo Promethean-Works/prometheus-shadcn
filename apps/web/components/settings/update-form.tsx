@@ -2,10 +2,10 @@
 
 import * as React from "react"
 
-import { CheckCircle2Icon, HardDriveDownloadIcon, RefreshCwIcon, XIcon } from "lucide-react"
+import { CheckCircle2Icon, CopyIcon, RefreshCwIcon, XIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
-import { api, errorMessage, type Schemas } from "@workspace/api-client"
+import { api, type Schemas } from "@workspace/api-client"
 import { Button } from "@workspace/ui/components/button"
 import {
   Card,
@@ -21,13 +21,14 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@workspace/ui/components/field"
-import { Spinner } from "@workspace/ui/components/spinner"
 import { Switch } from "@workspace/ui/components/switch"
 import { toast } from "@workspace/ui/components/toast"
 
+import { copyText } from "@/lib/clipboard"
+
 type UpdateStatus = Schemas["UpdateStatus"]
-type SelfUpdateStatus = Schemas["SelfUpdateStatus"]
-type SelfUpdateResult = Schemas["SelfUpdateResult"]
+
+const UPDATE_COMMAND = "docker compose pull && docker compose up -d"
 
 /** Settings → Updates: whether you are told about new releases, and when it last checked. */
 export function UpdateForm() {
@@ -35,11 +36,6 @@ export function UpdateForm() {
   const [status, setStatus] = React.useState<UpdateStatus | null>(null)
   const [checking, setChecking] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
-
-  // Self-update state
-  const [selfUpdating, setSelfUpdating] = React.useState(false)
-  const [selfUpdateStatus, setSelfUpdateStatus] = React.useState<SelfUpdateStatus | null>(null)
-  const [selfUpdateResult, setSelfUpdateResult] = React.useState<SelfUpdateResult | null>(null)
 
   async function load() {
     setError(null)
@@ -89,89 +85,13 @@ export function UpdateForm() {
     }
   }
 
-  // ---- self-update ----
-
-  async function pollSelfUpdateStatus() {
-    const { data, error: err } = await api.GET(
-      "/api/settings/update/self/status"
-    )
-    if (err || !data) {
-      // Server may be restarting (or unreachable). Keep retrying.
-      setSelfUpdateStatus((prev) => prev ?? { status: "installing", version: null, error: null, detail: null })
-      setTimeout(() => void pollSelfUpdateStatus(), 2000)
-      return
-    }
-    setSelfUpdateStatus(data)
-    if (data.status === "done") {
-      // The server is about to restart itself; wait for it to come back.
-      setSelfUpdating(true)
-      void toast.add({
-        type: "success",
-        title: t("updates.updated", { version: data.version ?? "" }),
-        description: t("updates.restarting"),
-      })
-      // Wait for the server to restart, then reload the page.
-      let attempts = 0
-      const waitForRestart = async () => {
-        attempts++
-        try {
-          const res = await api.GET("/api/settings/update")
-          if (res.data && res.data.installed === data.version) {
-            // New version is running; reload the page.
-            window.location.reload()
-            return
-          }
-        } catch {
-          // Server still down; keep waiting.
-        }
-        if (attempts < 60) {
-          setTimeout(() => void waitForRestart(), 2000)
-        } else {
-          setSelfUpdating(false)
-          void toast.add({
-            type: "destructive",
-            title: t("updates.notBackYet"),
-            description: t("updates.reloadPage"),
-          })
-        }
-      }
-      setTimeout(() => void waitForRestart(), 3000)
-    } else if (data.status === "failed") {
-      setSelfUpdating(false)
-      void toast.add({
-        type: "destructive",
-        title: t("updates.updateFailed"),
-        description: data.error ?? data.detail ?? t("updates.unknownError"),
-      })
-    } else {
-      // Keep polling while the update is in flight.
-      setTimeout(() => void pollSelfUpdateStatus(), 2000)
-    }
-  }
-
-  async function updateSelf() {
-    setError(null)
-    setSelfUpdateResult(null)
-    setSelfUpdateStatus(null)
-    const { data, error: err } = await api.POST(
-      "/api/settings/update/self"
-    )
-    if (err) {
-      setSelfUpdateResult({ started: false, version: null, error: errorMessage(err, t("updates.updateFailed")) })
-      return
-    }
-    setSelfUpdateResult(data)
-    if (!data || !data.started) {
-      return
-    }
-    setSelfUpdating(true)
-    void pollSelfUpdateStatus()
-  }
-
   if (!status) return null
 
-  const outOfDate =
-    status.latest !== null && status.latest !== status.installed
+  async function copy() {
+    if (await copyText(UPDATE_COMMAND)) {
+      void toast.add({ type: "success", title: t("updates.copied") })
+    }
+  }
 
   return (
     <div className="flex flex-col gap-4 md:gap-6">
@@ -240,7 +160,7 @@ export function UpdateForm() {
         </CardContent>
         {status.latest !== null && (
           <CardAction>
-            {outOfDate ? (
+            {status.update_available ? (
               <div className="flex items-center gap-2 text-sm text-foreground">
                 <XIcon data-icon="inline-start" />
                 {t("updates.updateAvailable")}
@@ -255,7 +175,7 @@ export function UpdateForm() {
         )}
       </Card>
 
-      {outOfDate && (
+      {status.update_available && (
         <Card>
           <CardHeader>
             <CardTitle>{t("updates.installTitle")}</CardTitle>
@@ -263,38 +183,14 @@ export function UpdateForm() {
           </CardHeader>
           <CardContent>
             <Field orientation="horizontal">
-              <Button
-                type="button"
-                onClick={updateSelf}
-                disabled={selfUpdating}
-                variant={selfUpdating ? "default" : "outline"}
-              >
-                {selfUpdating ? (
-                  <>
-                    <Spinner data-icon="inline-start" className="mr-2" />
-                    {t("updates.installing")}
-                  </>
-                ) : (
-                  <>
-                    <HardDriveDownloadIcon data-icon="inline-start" className="mr-2" />
-                    {t("updates.updateNow")}
-                  </>
-                )}
+              <code className="min-w-0 flex-1 overflow-x-auto rounded-md bg-muted px-3 py-2 text-xs">
+                {UPDATE_COMMAND}
+              </code>
+              <Button type="button" onClick={copy} variant="outline">
+                <CopyIcon data-icon="inline-start" />
+                {t("updates.copy")}
               </Button>
             </Field>
-            {selfUpdateStatus && (
-              <div className="mt-3 text-xs text-muted-foreground">
-                {t("updates.status", { status: selfUpdateStatus.status })}
-                {selfUpdateStatus.version && (
-                  <span className="ml-2">({selfUpdateStatus.version})</span>
-                )}
-              </div>
-            )}
-            {selfUpdateResult && !selfUpdateResult.started && selfUpdateResult.error && (
-              <div className="mt-3 rounded-md border border-destructive/50 bg-destructive/10 p-2 text-[12px] text-destructive">
-                {selfUpdateResult.error}
-              </div>
-            )}
           </CardContent>
         </Card>
       )}

@@ -115,6 +115,9 @@ edit("apps/server/pyproject.toml", (text) =>
 edit("apps/server/uv.lock", (text) =>
   text.replaceAll('name = "prometheus-server"', `name = "${slug}-server"`)
 )
+edit("compose.yaml", (text) =>
+  text.replace(/image: ghcr\.io\/\S+/, () => `image: ghcr.io/${repo.toLowerCase()}:latest`)
+)
 for (const file of ["apps/server/README.md", ".vscode/launch.json", ".vscode/tasks.json"]) {
   edit(file, commands)
 }
@@ -134,6 +137,15 @@ pnpm install
 cd apps/server && uv run ${slug} serve --data-dir ../../.dev-data/dev --reload
 pnpm dev   # in another terminal, at the repo root: http://localhost:3000
 \`\`\`
+
+## Run it
+
+\`\`\`sh
+docker compose up -d --build   # http://localhost:8420
+\`\`\`
+
+Push a tag such as \`v0.1.0\` to publish the image to \`ghcr.io/${repo.toLowerCase()}\` and create
+the release. After that, \`docker compose pull && docker compose up -d\` updates an install.
 
 ## Make it yours
 

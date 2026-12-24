@@ -37,7 +37,7 @@
   },
   "updates": {
     "title": "更新",
-    "description": "{{app}} 每天檢查一次新版本（上方開關）。更新時會重新啟動 {{app}}。",
+    "description": "{{app}} 每天檢查一次新版本（上方開關）。",
     "readFailed": "無法讀取更新狀態。",
     "installed": "已安裝",
     "latest": "最新",

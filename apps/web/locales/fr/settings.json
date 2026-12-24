@@ -37,7 +37,7 @@
   },
   "updates": {
     "title": "Mises à jour",
-    "description": "{{app}} recherche une nouvelle version une fois par jour (l'interrupteur ci-dessus). La mise à jour redémarre {{app}}.",
+    "description": "{{app}} recherche une nouvelle version une fois par jour (l'interrupteur ci-dessus).",
     "readFailed": "Impossible de lire l'état des mises à jour.",
     "installed": "Installée",
     "latest": "Dernière",

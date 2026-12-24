@@ -20,7 +20,6 @@ USER_OPERATIONS = {
     "getCapabilities",
     "getVersion",
     "getUpdateStatus",
-    "getSelfUpdateStatus",
 }
 
 

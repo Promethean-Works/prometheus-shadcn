@@ -37,7 +37,7 @@
   },
   "updates": {
     "title": "Updates",
-    "description": "{{app}} checks for a new release once a day (the switch above). Updating restarts {{app}}.",
+    "description": "{{app}} checks for a new release once a day (the switch above).",
     "readFailed": "Couldn't read the update status.",
     "installed": "Installed",
     "latest": "Latest",
@@ -50,17 +50,10 @@
     "checkNow": "Check now",
     "checked": "Checked for updates",
     "checkFailed": "Couldn't check for updates",
-    "updateNow": "Update now",
     "installTitle": "Install the update",
-    "installDescription": "Downloads the new release, installs it, and restarts {{app}}. Your data and settings stay as they are.",
-    "installing": "Installing…",
-    "updated": "Updated to {{version}}",
-    "updateFailed": "Update failed",
-    "unknownError": "An unknown error occurred",
-    "status": "Status: {{status}}",
-    "restarting": "Restarting {{app}}…",
-    "notBackYet": "{{app}} hasn't come back yet",
-    "reloadPage": "Reload the page"
+    "installDescription": "Run this in the folder with {{app}}'s compose.yaml. Your data and settings stay as they are.",
+    "copy": "Copy command",
+    "copied": "Command copied"
   },
   "localAi": {
     "list": "{{head}} and {{last}}",

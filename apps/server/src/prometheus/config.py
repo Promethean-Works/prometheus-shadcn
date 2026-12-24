@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     # SQLite database file (relative to data_dir).
     database_file: str = f"{APP.slug}.db"
 
+    # The built web UI (`pnpm build` writes apps/web/out), served at "/" when present.
+    web_dir: Path = Path(__file__).parent / "web"
+
     # Session lifetime (seconds).
     session_ttl_seconds: int = 30 * 24 * 60 * 60  # 30 days
 

@@ -26,6 +26,11 @@ The API is served under `/api`. First visit `/api/auth/status` — if `setup_req
 
 Environment variables are prefixed with `PROMETHEUS_`, e.g.
 `PROMETHEUS_PORT=8420 PROMETHEUS_DATA_DIR=~/.local/share/prometheus`.
+To serve the web UI from the same server, run `pnpm build` and set
+`PROMETHEUS_WEB_DIR` to `apps/web/out`.
+
+Signed-in admins find the API docs at `/api/docs`.
+
 `prometheus serve` also takes `--host`, `--port` and `--data-dir`, which win over the environment.
 
 ## Secrets

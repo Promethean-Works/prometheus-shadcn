@@ -45,7 +45,13 @@
     "advisorModelSaved": "Modelo asesor guardado",
     "advisorOff": "Desactivar",
     "advisorTurnedOff": "Asesor desactivado",
-    "advisorHelp": "Opcional. Un modelo más potente al que el asistente puede pedir una segunda opinión, una vez por respuesta. Su proveedor ve la pregunta que escribe el asistente, no todo el chat."
+    "advisorHelp": "Opcional. Un modelo más potente al que el asistente puede pedir una segunda opinión, una vez por respuesta. Su proveedor ve la pregunta que escribe el asistente, no todo el chat.",
+    "limitInvalid": "Introduce una cantidad mayor que 0 o déjalo vacío",
+    "limitSet": "Los chats se detienen en ${{value}}",
+    "limitNone": "Sin límite de gasto",
+    "spendLimit": "Límite de gasto por chat (USD)",
+    "spendLimitPlaceholder": "Sin límite",
+    "spendLimitHelp": "Un chat se detiene al alcanzar este coste. Solo se aplica a modelos con precios conocidos; los modelos locales son gratis."
   },
   "tools": {
     "title": "Memoria e investigación",
@@ -114,5 +120,33 @@
     "token": "Token",
     "tokenPlaceholder": "Token de API o token de acceso OAuth",
     "tokenHelp": "Si lo dejas vacío al editar, se conserva el token guardado."
+  },
+  "review": {
+    "title": "Revisar llamadas a herramientas",
+    "description": "Un segundo modelo comprueba cada acción antes de que llegue a tu tarjeta Aprobar/Denegar y aprueba las claramente seguras, para que solo veas las arriesgadas.",
+    "model": "Modelo de revisión",
+    "clear": "Borrar",
+    "modelHelp": "Su proveedor ve el nombre y los argumentos de cada llamada, no todo el chat. Cada comprobación es una llamada más al modelo y cuenta para el límite de gasto.",
+    "modelSaved": "Modelo de revisión guardado",
+    "modelOff": "Revisión desactivada",
+    "toggle": "Revisar antes de preguntarme",
+    "toggleOn": "Revisión de llamadas a herramientas activada",
+    "toggleOff": "Revisión de llamadas a herramientas desactivada",
+    "helpWithModel": "Las acciones seguras se aprueban por ti; las arriesgadas siguen llegando a tu tarjeta.",
+    "helpNoModel": "Elige primero un modelo de revisión."
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "Permite que el asistente pida ejecutar comandos en este servidor, con el usuario con el que se ejecuta {{app}}. Apruebas cada comando antes de que se ejecute y todos quedan en el registro de auditoría.",
+    "enabled": "Shell del asistente",
+    "enabledHelp": "Desactivado de forma predeterminada. Las herramientas propias de {{app}} no lo necesitan.",
+    "enabledOn": "Shell del asistente activado",
+    "enabledOff": "Shell del asistente desactivado",
+    "allowed": "Programas permitidos",
+    "allowedHelp": "Uno por línea. Esto protege de errores, no de un modelo decidido: un programa permitido puede iniciar otros, así que lee cada comando antes de aprobarlo. Vacío significa sin shell.",
+    "badName": "“{{name}}” no es un nombre de programa",
+    "badNameHelp": "Indica solo programas, uno por línea, sin operadores de shell como ; | & > o $.",
+    "saved": "Lista de permitidos guardada",
+    "emptied": "Lista de permitidos vaciada"
   }
 }

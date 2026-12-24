@@ -45,7 +45,13 @@
     "advisorModelSaved": "已儲存顧問模型",
     "advisorOff": "關閉",
     "advisorTurnedOff": "已關閉顧問",
-    "advisorHelp": "選填。助理每次回覆可向這個更強的模型徵詢一次第二意見。其供應商只會看到助理寫的問題，看不到整段對話。"
+    "advisorHelp": "選填。助理每次回覆可向這個更強的模型徵詢一次第二意見。其供應商只會看到助理寫的問題，看不到整段對話。",
+    "limitInvalid": "請輸入大於 0 的金額，或留空",
+    "limitSet": "對話花費達 ${{value}} 時停止",
+    "limitNone": "無花費上限",
+    "spendLimit": "每個對話的花費上限（美元）",
+    "spendLimitPlaceholder": "無上限",
+    "spendLimitHelp": "對話花費達此金額時即停止。僅適用於價格已知的模型；本機模型免費。"
   },
   "tools": {
     "title": "記憶與研究",
@@ -114,5 +120,33 @@
     "token": "權杖",
     "tokenPlaceholder": "API 權杖或 OAuth 存取權杖",
     "tokenHelp": "編輯時留空，會保留已儲存的權杖不變。"
+  },
+  "review": {
+    "title": "審查工具呼叫",
+    "description": "第二個模型會在每個動作送到你的核准／拒絕卡片之前先檢查，並核准明顯安全的動作，讓你只需看到有風險的動作。",
+    "model": "審查模型",
+    "clear": "清除",
+    "modelHelp": "其供應商會看到每次呼叫的名稱與引數，而非整個對話。每次檢查都是多一次模型呼叫，並計入花費上限。",
+    "modelSaved": "已儲存審查模型",
+    "modelOff": "已關閉審查",
+    "toggle": "詢問我之前先審查",
+    "toggleOn": "已開啟工具呼叫審查",
+    "toggleOff": "已關閉工具呼叫審查",
+    "helpWithModel": "安全的動作會自動替你核准；有風險的仍會送到你的卡片。",
+    "helpNoModel": "請先選擇審查模型。"
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "讓助理可以請求在這台伺服器上執行指令，並以執行 {{app}} 的使用者身分運作。每個指令執行前都需要你核准，且每一個都會寫入稽核記錄。",
+    "enabled": "助理 Shell",
+    "enabledHelp": "預設關閉。{{app}} 內建的工具不需要它。",
+    "enabledOn": "已開啟助理 Shell",
+    "enabledOff": "已關閉助理 Shell",
+    "allowed": "允許的程式",
+    "allowedHelp": "每行一個。這能防範失誤，但擋不住意圖明確的模型：被允許的程式可以啟動其他程式，所以核准前請先閱讀每個指令。留空代表沒有 Shell。",
+    "badName": "「{{name}}」不是程式名稱",
+    "badNameHelp": "只列出程式，每行一個，不含 ; | & > 或 $ 等 Shell 運算子。",
+    "saved": "已儲存允許清單",
+    "emptied": "已清空允許清單"
   }
 }

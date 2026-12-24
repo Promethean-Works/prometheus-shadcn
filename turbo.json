@@ -9,12 +9,20 @@
         ".next/**",
         "dist/**",
         "out/**"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/server/src/prometheus/app.json"
       ]
     },
     "lint": {},
     "typecheck": {
       "dependsOn": [
         "^typecheck"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/server/src/prometheus/app.json"
       ]
     },
     "dev": {

@@ -40,7 +40,8 @@ pnpm create-app ../notes --name "Notes" --slug notes --repo acme/notes
 ```
 
 Optional: `--description "..."`, and `--features assistant,updates` to choose the optional
-features (all by default, `--features ""` for none). The slug names the server command, data
+features (those in `app.json` by default, `--features ""` for none). `shell` lets the
+assistant run allowed programs on the server, and is off unless you name it. The slug names the server command, data
 folder, database, cookie and environment variables; `{{app}}` in a translation becomes the
 name. The Python package stays `prometheus`, so template changes are easy to bring over.
 Then replace the logo in `apps/web/components/logo.tsx` and `apps/web/app/icon.svg`.

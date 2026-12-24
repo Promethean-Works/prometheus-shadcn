@@ -45,7 +45,13 @@
     "advisorModelSaved": "Advisor model saved",
     "advisorOff": "Turn off",
     "advisorTurnedOff": "Advisor turned off",
-    "advisorHelp": "Optional. A stronger model the assistant can ask for a second opinion, once per reply. Its provider sees the question the assistant writes, not the whole chat."
+    "advisorHelp": "Optional. A stronger model the assistant can ask for a second opinion, once per reply. Its provider sees the question the assistant writes, not the whole chat.",
+    "limitInvalid": "Enter an amount above 0, or leave it empty",
+    "limitSet": "Chats stop at ${{value}}",
+    "limitNone": "No spend limit",
+    "spendLimit": "Spend limit per chat (USD)",
+    "spendLimitPlaceholder": "No limit",
+    "spendLimitHelp": "A chat stops once it has cost this much. Only applies to models with known prices; local models are free."
   },
   "tools": {
     "title": "Memory and research",
@@ -114,5 +120,33 @@
     "token": "Token",
     "tokenPlaceholder": "API token or OAuth access token",
     "tokenHelp": "Left empty when editing, the stored token is kept unchanged."
+  },
+  "review": {
+    "title": "Review tool calls",
+    "description": "A second model checks each action before it reaches your Approve/Deny card and approves the clearly safe ones, so you only see the risky ones.",
+    "model": "Review model",
+    "clear": "Clear",
+    "modelHelp": "Its provider sees each call's name and arguments, not the whole chat. Every check is one more model call and counts toward the spend limit.",
+    "modelSaved": "Review model saved",
+    "modelOff": "Review turned off",
+    "toggle": "Review before asking me",
+    "toggleOn": "Tool-call reviewing turned on",
+    "toggleOff": "Tool-call reviewing turned off",
+    "helpWithModel": "Safe actions are approved for you; risky ones still reach your card.",
+    "helpNoModel": "Pick a review model first."
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "Let the assistant ask to run commands on this server, as the user {{app}} runs as. You approve every command before it runs, and each one is written to the audit log.",
+    "enabled": "Assistant shell",
+    "enabledHelp": "Off by default. {{app}}'s own tools don't need it.",
+    "enabledOn": "Assistant shell turned on",
+    "enabledOff": "Assistant shell turned off",
+    "allowed": "Allowed programs",
+    "allowedHelp": "One per line. This guards against mistakes, not a determined model: an allowed program can start others, so read each command before you approve it. Empty means no shell.",
+    "badName": "“{{name}}” isn't a program name",
+    "badNameHelp": "List programs only, one per line, without shell operators like ; | & > or $.",
+    "saved": "Allowlist saved",
+    "emptied": "Allowlist emptied"
   }
 }

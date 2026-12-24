@@ -45,7 +45,13 @@
     "advisorModelSaved": "Model consilier salvat",
     "advisorOff": "Dezactivează",
     "advisorTurnedOff": "Consilier dezactivat",
-    "advisorHelp": "Opțional. Un model mai puternic căruia asistentul îi poate cere o a doua opinie, o dată per răspuns. Furnizorul lui vede întrebarea scrisă de asistent, nu toată conversația."
+    "advisorHelp": "Opțional. Un model mai puternic căruia asistentul îi poate cere o a doua opinie, o dată per răspuns. Furnizorul lui vede întrebarea scrisă de asistent, nu toată conversația.",
+    "limitInvalid": "Introdu o sumă mai mare de 0 sau lasă gol",
+    "limitSet": "Conversațiile se opresc la ${{value}}",
+    "limitNone": "Fără limită de cheltuieli",
+    "spendLimit": "Limită de cheltuieli per conversație (USD)",
+    "spendLimitPlaceholder": "Fără limită",
+    "spendLimitHelp": "O conversație se oprește după ce a costat atât. Se aplică doar modelelor cu prețuri cunoscute; modelele locale sunt gratuite."
   },
   "tools": {
     "title": "Memorie și cercetare",
@@ -114,5 +120,33 @@
     "token": "Token",
     "tokenPlaceholder": "Token API sau token de acces OAuth",
     "tokenHelp": "Lăsat gol la editare, token-ul stocat rămâne neschimbat."
+  },
+  "review": {
+    "title": "Verifică apelurile de instrumente",
+    "description": "Un al doilea model verifică fiecare acțiune înainte să ajungă la cardul tău Aprobă/Refuză și le aprobă pe cele clar sigure, ca să le vezi doar pe cele riscante.",
+    "model": "Model de verificare",
+    "clear": "Șterge",
+    "modelHelp": "Furnizorul lui vede numele și argumentele fiecărui apel, nu toată conversația. Fiecare verificare este încă un apel către model și intră în limita de cheltuieli.",
+    "modelSaved": "Model de verificare salvat",
+    "modelOff": "Verificare dezactivată",
+    "toggle": "Verifică înainte să mă întrebi",
+    "toggleOn": "Verificarea apelurilor de instrumente activată",
+    "toggleOff": "Verificarea apelurilor de instrumente dezactivată",
+    "helpWithModel": "Acțiunile sigure sunt aprobate pentru tine; cele riscante ajung tot la cardul tău.",
+    "helpNoModel": "Alege mai întâi un model de verificare."
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "Permite asistentului să ceară rularea de comenzi pe acest server, cu utilizatorul sub care rulează {{app}}. Aprobi fiecare comandă înainte să ruleze, iar fiecare este scrisă în jurnalul de audit.",
+    "enabled": "Shell pentru asistent",
+    "enabledHelp": "Dezactivat implicit. Instrumentele proprii {{app}} nu au nevoie de el.",
+    "enabledOn": "Shell pentru asistent activat",
+    "enabledOff": "Shell pentru asistent dezactivat",
+    "allowed": "Programe permise",
+    "allowedHelp": "Unul pe linie. Aceasta protejează împotriva greșelilor, nu împotriva unui model hotărât: un program permis poate porni altele, așa că citește fiecare comandă înainte de a o aproba. Gol înseamnă fără shell.",
+    "badName": "„{{name}}” nu este un nume de program",
+    "badNameHelp": "Listează doar programe, unul pe linie, fără operatori shell precum ; | & > sau $.",
+    "saved": "Lista de programe permise salvată",
+    "emptied": "Lista de programe permise golită"
   }
 }

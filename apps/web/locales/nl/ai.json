@@ -45,7 +45,13 @@
     "advisorModelSaved": "Adviseursmodel opgeslagen",
     "advisorOff": "Uitschakelen",
     "advisorTurnedOff": "Adviseur uitgeschakeld",
-    "advisorHelp": "Optioneel. Een sterker model waaraan de assistent één keer per antwoord een tweede mening kan vragen. De aanbieder ervan ziet de vraag van de assistent, niet de hele chat."
+    "advisorHelp": "Optioneel. Een sterker model waaraan de assistent één keer per antwoord een tweede mening kan vragen. De aanbieder ervan ziet de vraag van de assistent, niet de hele chat.",
+    "limitInvalid": "Voer een bedrag boven 0 in, of laat het leeg",
+    "limitSet": "Chats stoppen bij ${{value}}",
+    "limitNone": "Geen bestedingslimiet",
+    "spendLimit": "Bestedingslimiet per chat (USD)",
+    "spendLimitPlaceholder": "Geen limiet",
+    "spendLimitHelp": "Een chat stopt zodra hij zoveel heeft gekost. Geldt alleen voor modellen met bekende prijzen; lokale modellen zijn gratis."
   },
   "tools": {
     "title": "Geheugen en onderzoek",
@@ -114,5 +120,33 @@
     "token": "Token",
     "tokenPlaceholder": "API-token of OAuth-toegangstoken",
     "tokenHelp": "Leeg gelaten bij bewerken blijft het bewaarde token ongewijzigd."
+  },
+  "review": {
+    "title": "Toolaanroepen controleren",
+    "description": "Een tweede model controleert elke actie voordat die je kaart Goedkeuren/Weigeren bereikt en keurt de duidelijk veilige goed, zodat je alleen de riskante ziet.",
+    "model": "Controlemodel",
+    "clear": "Wissen",
+    "modelHelp": "De provider ervan ziet de naam en argumenten van elke aanroep, niet de hele chat. Elke controle is één extra modelaanroep en telt mee voor de bestedingslimiet.",
+    "modelSaved": "Controlemodel opgeslagen",
+    "modelOff": "Controle uitgeschakeld",
+    "toggle": "Controleren voordat het mij wordt gevraagd",
+    "toggleOn": "Controle van toolaanroepen ingeschakeld",
+    "toggleOff": "Controle van toolaanroepen uitgeschakeld",
+    "helpWithModel": "Veilige acties worden voor je goedgekeurd; riskante bereiken nog steeds je kaart.",
+    "helpNoModel": "Kies eerst een controlemodel."
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "Laat de assistent vragen om commando's uit te voeren op deze server, als de gebruiker waarmee {{app}} draait. Je keurt elk commando goed voordat het draait, en elk wordt vastgelegd in het auditlog.",
+    "enabled": "Assistent-shell",
+    "enabledHelp": "Standaard uit. De eigen tools van {{app}} hebben dit niet nodig.",
+    "enabledOn": "Assistent-shell ingeschakeld",
+    "enabledOff": "Assistent-shell uitgeschakeld",
+    "allowed": "Toegestane programma's",
+    "allowedHelp": "Eén per regel. Dit beschermt tegen vergissingen, niet tegen een vastberaden model: een toegestaan programma kan andere starten, dus lees elk commando voordat je het goedkeurt. Leeg betekent geen shell.",
+    "badName": "“{{name}}” is geen programmanaam",
+    "badNameHelp": "Vermeld alleen programma's, één per regel, zonder shell-operators zoals ; | & > of $.",
+    "saved": "Toestaanlijst opgeslagen",
+    "emptied": "Toestaanlijst geleegd"
   }
 }

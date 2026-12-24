@@ -45,7 +45,13 @@
     "advisorModelSaved": "Modèle conseiller enregistré",
     "advisorOff": "Désactiver",
     "advisorTurnedOff": "Conseiller désactivé",
-    "advisorHelp": "Facultatif. Un modèle plus puissant auquel l’assistant peut demander un second avis, une fois par réponse. Son fournisseur voit la question rédigée par l’assistant, pas toute la discussion."
+    "advisorHelp": "Facultatif. Un modèle plus puissant auquel l’assistant peut demander un second avis, une fois par réponse. Son fournisseur voit la question rédigée par l’assistant, pas toute la discussion.",
+    "limitInvalid": "Saisissez un montant supérieur à 0, ou laissez vide",
+    "limitSet": "Les discussions s'arrêtent à ${{value}}",
+    "limitNone": "Aucune limite de dépense",
+    "spendLimit": "Limite de dépense par discussion (USD)",
+    "spendLimitPlaceholder": "Aucune limite",
+    "spendLimitHelp": "Une discussion s'arrête dès qu'elle a coûté ce montant. S'applique uniquement aux modèles dont les tarifs sont connus ; les modèles locaux sont gratuits."
   },
   "tools": {
     "title": "Mémoire et recherche",
@@ -114,5 +120,33 @@
     "token": "Jeton",
     "tokenPlaceholder": "Jeton d'API ou jeton d'accès OAuth",
     "tokenHelp": "Laissé vide lors de la modification, le jeton enregistré reste inchangé."
+  },
+  "review": {
+    "title": "Relire les appels d'outils",
+    "description": "Un second modèle vérifie chaque action avant qu'elle n'atteigne votre carte Approuver/Refuser et approuve celles qui sont clairement sûres, pour que vous ne voyiez que les risquées.",
+    "model": "Modèle de relecture",
+    "clear": "Effacer",
+    "modelHelp": "Son fournisseur voit le nom et les arguments de chaque appel, pas toute la discussion. Chaque vérification est un appel de modèle de plus et compte dans la limite de dépense.",
+    "modelSaved": "Modèle de relecture enregistré",
+    "modelOff": "Relecture désactivée",
+    "toggle": "Relire avant de me demander",
+    "toggleOn": "Relecture des appels d'outils activée",
+    "toggleOff": "Relecture des appels d'outils désactivée",
+    "helpWithModel": "Les actions sûres sont approuvées pour vous ; les risquées arrivent toujours sur votre carte.",
+    "helpNoModel": "Choisissez d'abord un modèle de relecture."
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "Permet à l'assistant de demander à exécuter des commandes sur ce serveur, avec l'utilisateur sous lequel {{app}} s'exécute. Vous approuvez chaque commande avant son exécution, et chacune est inscrite dans le journal d'audit.",
+    "enabled": "Shell de l'assistant",
+    "enabledHelp": "Désactivé par défaut. Les outils propres à {{app}} n'en ont pas besoin.",
+    "enabledOn": "Shell de l'assistant activé",
+    "enabledOff": "Shell de l'assistant désactivé",
+    "allowed": "Programmes autorisés",
+    "allowedHelp": "Un par ligne. Cela protège des erreurs, pas d'un modèle déterminé : un programme autorisé peut en lancer d'autres, lisez donc chaque commande avant de l'approuver. Vide signifie aucun shell.",
+    "badName": "« {{name}} » n'est pas un nom de programme",
+    "badNameHelp": "Indiquez uniquement des programmes, un par ligne, sans opérateurs de shell comme ; | & > ou $.",
+    "saved": "Liste d'autorisation enregistrée",
+    "emptied": "Liste d'autorisation vidée"
   }
 }

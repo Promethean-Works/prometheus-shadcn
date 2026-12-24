@@ -114,6 +114,10 @@ def set_system(body: SystemSettings, me: AdminUser, db: DbSession) -> SystemSett
 
 # --------------------------------------------------------------------------- AI
 
+Program = Annotated[str, Field(min_length=1, max_length=255, pattern=r"^[^\s;&|<>()`$]+$")]
+"""A program's name or path: no spaces or shell operators."""
+
+
 class ModelRef(BaseModel):
     provider_id: str = Field(min_length=1, max_length=32)
     model: str = Field(min_length=1, max_length=255)
@@ -130,6 +134,14 @@ class AiSettings(BaseModel):
     """Lets the assistant keep notes across chats."""
     web_research_enabled: bool = False
     """Lets the assistant search the web."""
+    spend_limit_usd: float | None = Field(default=None, gt=0, le=10_000)
+    """Stops a chat once it has cost this much, for models with known prices."""
+    review_model: ModelRef | None = None
+    review_tool_calls: bool = False
+    """Lets the review model approve clearly safe actions before the admin sees them."""
+    shell_enabled: bool = False
+    """Lets the assistant ask to run programs (only with the "shell" feature)."""
+    shell_commands: list[Program] = Field(default_factory=list, max_length=200)
 
 
 def load_ai_settings(db: Session) -> AiSettings:

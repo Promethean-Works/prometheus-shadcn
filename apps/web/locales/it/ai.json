@@ -45,7 +45,13 @@
     "advisorModelSaved": "Modello consulente salvato",
     "advisorOff": "Disattiva",
     "advisorTurnedOff": "Consulente disattivato",
-    "advisorHelp": "Facoltativo. Un modello più potente a cui l’assistente può chiedere un secondo parere, una volta per risposta. Il suo provider vede la domanda scritta dall’assistente, non l’intera chat."
+    "advisorHelp": "Facoltativo. Un modello più potente a cui l’assistente può chiedere un secondo parere, una volta per risposta. Il suo provider vede la domanda scritta dall’assistente, non l’intera chat.",
+    "limitInvalid": "Inserisci un importo maggiore di 0, oppure lascia vuoto",
+    "limitSet": "Le chat si fermano a ${{value}}",
+    "limitNone": "Nessun limite di spesa",
+    "spendLimit": "Limite di spesa per chat (USD)",
+    "spendLimitPlaceholder": "Nessun limite",
+    "spendLimitHelp": "Una chat si ferma quando ha raggiunto questo costo. Vale solo per i modelli con prezzi noti; i modelli locali sono gratuiti."
   },
   "tools": {
     "title": "Memoria e ricerca",
@@ -114,5 +120,33 @@
     "token": "Token",
     "tokenPlaceholder": "Token API o token di accesso OAuth",
     "tokenHelp": "Se lasciato vuoto durante la modifica, il token salvato resta invariato."
+  },
+  "review": {
+    "title": "Revisiona le chiamate agli strumenti",
+    "description": "Un secondo modello controlla ogni azione prima che arrivi alla tua scheda Approva/Rifiuta e approva quelle chiaramente sicure, così vedi solo quelle rischiose.",
+    "model": "Modello di revisione",
+    "clear": "Cancella",
+    "modelHelp": "Il suo provider vede nome e argomenti di ogni chiamata, non l'intera chat. Ogni controllo è una chiamata al modello in più e rientra nel limite di spesa.",
+    "modelSaved": "Modello di revisione salvato",
+    "modelOff": "Revisione disattivata",
+    "toggle": "Revisiona prima di chiedermi",
+    "toggleOn": "Revisione delle chiamate agli strumenti attivata",
+    "toggleOff": "Revisione delle chiamate agli strumenti disattivata",
+    "helpWithModel": "Le azioni sicure vengono approvate per te; quelle rischiose arrivano comunque alla tua scheda.",
+    "helpNoModel": "Scegli prima un modello di revisione."
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "Permetti all'assistente di chiedere di eseguire comandi su questo server, con l'utente con cui è eseguito {{app}}. Approvi ogni comando prima che venga eseguito, e ognuno viene scritto nel registro di audit.",
+    "enabled": "Shell dell'assistente",
+    "enabledHelp": "Disattivato per impostazione predefinita. Gli strumenti di {{app}} non ne hanno bisogno.",
+    "enabledOn": "Shell dell'assistente attivata",
+    "enabledOff": "Shell dell'assistente disattivata",
+    "allowed": "Programmi consentiti",
+    "allowedHelp": "Uno per riga. Protegge dagli errori, non da un modello determinato: un programma consentito può avviarne altri, quindi leggi ogni comando prima di approvarlo. Vuoto significa nessuna shell.",
+    "badName": "“{{name}}” non è il nome di un programma",
+    "badNameHelp": "Elenca solo programmi, uno per riga, senza operatori della shell come ; | & > o $.",
+    "saved": "Elenco consentiti salvato",
+    "emptied": "Elenco consentiti svuotato"
   }
 }

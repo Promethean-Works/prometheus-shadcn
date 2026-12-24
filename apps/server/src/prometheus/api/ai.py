@@ -2,25 +2,52 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, status
-from pydantic import BaseModel, Field
-from sqlmodel import select
+import json
+import secrets
+from typing import Annotated
 
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from pydantic import BaseModel, Field
+from sqlmodel import Session, select
+
+from prometheus.ai_secrets import seal, unseal
 from prometheus.auth.deps import AdminUser, Authed, DbSession
+from prometheus.crypto import SecretBox
 from prometheus.db.models import AiConversation, AiIntegration, AiProvider
 
 router = APIRouter(prefix="/ai", tags=["ai"])
 
 
-class AiProviderIn(BaseModel):
-    id: str = Field(max_length=32, pattern=r"^[a-z0-9_-]+$")
+def _secret_box(request: Request) -> SecretBox:
+    return request.app.state.secret_box
+
+
+Secrets = Annotated[SecretBox, Depends(_secret_box)]
+
+
+Values = dict[Annotated[str, Field(max_length=64)], Annotated[str, Field(max_length=4096)]]
+
+
+class ProviderIn(BaseModel):
     kind: str = Field(max_length=32)
-    name: str = Field(max_length=64)
-    config: str = Field(default="{}")
-    secrets: str | None = None
+    name: str = Field(min_length=1, max_length=64)
+    values: Values = {}
 
 
-class AiProviderOut(AiProviderIn):
+class ProviderUpdate(BaseModel):
+    name: str = Field(min_length=1, max_length=64)
+    values: Values = {}
+    """Secrets left empty keep their stored value."""
+
+
+class ProviderOut(BaseModel):
+    id: str
+    kind: str
+    name: str
+    values: dict[str, str]
+    """Non-secret settings only."""
+    secrets_set: list[str]
+    """Which secret fields have a stored value. The values never leave the server."""
     created_at: str
 
 
@@ -41,80 +68,102 @@ class AiConversationOut(BaseModel):
     updated_at: str
 
 
-@router.get("/providers", operation_id="listAiProviders")
-def list_ai_providers(user: AdminUser, db: DbSession) -> list[AiProviderOut]:
-    """List AI providers (admin only)."""
-    rows = db.exec(select(AiProvider).order_by(AiProvider.id)).all()
-    return [
-        AiProviderOut(
-            id=r.id,
-            kind=r.kind,
-            name=r.name,
-            config=r.config,
-            secrets=r.secrets,
-            created_at=r.created_at.isoformat(),
-        )
-        for r in rows
-    ]
+def _secret_keys(kind: str) -> set[str]:
+    return {f["key"] for f in _PROVIDER_KINDS.get(kind, {}).get("fields", []) if f["secret"]}
 
 
-@router.post(
-    "/providers",
-    operation_id="createAiProvider",
-    status_code=status.HTTP_201_CREATED,
-)
-def create_ai_provider(
-    body: AiProviderIn,
-    user: AdminUser,
-    db: DbSession,
-) -> AiProviderOut:
-    """Create an AI provider (admin only)."""
-    existing = db.exec(
-        select(AiProvider).where(AiProvider.id == body.id)
-    ).first()
-    if existing is not None:
-        raise HTTPException(status.HTTP_409_CONFLICT, "Provider already exists")
-    provider = AiProvider(
-        id=body.id,
-        kind=body.kind,
-        name=body.name,
-        config=body.config,
-        secrets=body.secrets,
-    )
-    db.add(provider)
-    db.commit()
-    db.refresh(provider)
-    return AiProviderOut(
-        id=provider.id,
-        kind=provider.kind,
-        name=provider.name,
-        config=provider.config,
-        secrets=provider.secrets,
-        created_at=provider.created_at.isoformat(),
-    )
+def _config(row: AiProvider) -> dict[str, str]:
+    try:
+        config = json.loads(row.config or "{}")
+    except ValueError:
+        return {}
+    if not isinstance(config, dict):
+        return {}
+    secret = _secret_keys(row.kind)
+    return {k: str(v) for k, v in config.items() if k not in secret}
 
 
-@router.get(
-    "/providers/{provider_id}",
-    operation_id="getAiProvider",
-)
-def get_ai_provider(
-    provider_id: str,
-    user: AdminUser,
-    db: DbSession,
-) -> AiProviderOut:
-    """Get an AI provider (admin only)."""
-    row = db.get(AiProvider, provider_id)
-    if row is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Provider not found")
-    return AiProviderOut(
+def _provider_out(row: AiProvider, box: SecretBox) -> ProviderOut:
+    return ProviderOut(
         id=row.id,
         kind=row.kind,
         name=row.name,
-        config=row.config,
-        secrets=row.secrets,
+        values=_config(row),
+        secrets_set=sorted(unseal(box, row.secrets)),
         created_at=row.created_at.isoformat(),
     )
+
+
+def _get_provider(db: Session, provider_id: str) -> AiProvider:
+    row = db.get(AiProvider, provider_id)
+    if row is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Provider not found")
+    return row
+
+
+def _store_provider(row: AiProvider, values: dict[str, str], box: SecretBox) -> None:
+    """Check `values` against the kind's fields, then store them, secrets encrypted."""
+    kind = _PROVIDER_KINDS.get(row.kind)
+    if kind is None:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Unknown provider kind")
+    secret = _secret_keys(row.kind)
+    values = {k: v.strip() for k, v in values.items() if v.strip()}
+    unknown = values.keys() - {f["key"] for f in kind["fields"]}
+    if unknown:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, f"Unknown field: {', '.join(sorted(unknown))}"
+        )
+    stored = unseal(box, row.secrets)
+    values = {k: v for k, v in stored.items() if k in secret} | values
+    for field in kind["fields"]:
+        if field["required"] and field["key"] not in values:
+            raise HTTPException(
+                status.HTTP_422_UNPROCESSABLE_CONTENT, f"{field['label']} is required"
+            )
+    row.config = json.dumps({k: v for k, v in values.items() if k not in secret})
+    row.secrets = seal(box, {k: v for k, v in values.items() if k in secret})
+
+
+@router.get("/providers", operation_id="listAiProviders")
+def list_ai_providers(_user: AdminUser, db: DbSession, box: Secrets) -> list[ProviderOut]:
+    """List AI providers (admin only)."""
+    rows = db.exec(select(AiProvider).order_by(AiProvider.created_at)).all()
+    return [_provider_out(r, box) for r in rows]
+
+
+@router.post("/providers", operation_id="createAiProvider", status_code=status.HTTP_201_CREATED)
+def create_ai_provider(
+    body: ProviderIn, _user: AdminUser, db: DbSession, box: Secrets
+) -> ProviderOut:
+    """Create an AI provider (admin only)."""
+    row = AiProvider(id=secrets.token_hex(8), kind=body.kind, name=body.name.strip())
+    _store_provider(row, body.values, box)
+    db.add(row)
+    db.commit()
+    db.refresh(row)
+    return _provider_out(row, box)
+
+
+@router.get("/providers/{provider_id}", operation_id="getAiProvider")
+def get_ai_provider(
+    provider_id: str, _user: AdminUser, db: DbSession, box: Secrets
+) -> ProviderOut:
+    """Get an AI provider (admin only)."""
+    return _provider_out(_get_provider(db, provider_id), box)
+
+
+@router.put("/providers/{provider_id}", operation_id="updateAiProvider")
+def update_ai_provider(
+    provider_id: str, body: ProviderUpdate, _user: AdminUser, db: DbSession, box: Secrets
+) -> ProviderOut:
+    """Change a provider's name and settings (admin only)."""
+    row = _get_provider(db, provider_id)
+    row.name = body.name.strip()
+    _store_provider(row, body.values, box)
+    db.add(row)
+    db.commit()
+    db.refresh(row)
+    return _provider_out(row, box)
 
 
 @router.delete(
@@ -122,16 +171,9 @@ def get_ai_provider(
     operation_id="deleteAiProvider",
     status_code=status.HTTP_204_NO_CONTENT,
 )
-def delete_ai_provider(
-    provider_id: str,
-    user: AdminUser,
-    db: DbSession,
-) -> None:
+def delete_ai_provider(provider_id: str, _user: AdminUser, db: DbSession) -> None:
     """Delete an AI provider (admin only)."""
-    row = db.get(AiProvider, provider_id)
-    if row is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Provider not found")
-    db.delete(row)
+    db.delete(_get_provider(db, provider_id))
     db.commit()
 
 
@@ -312,24 +354,10 @@ def list_ai_integration_kinds(_user: AdminUser) -> list[IntegrationKindOut]:
 
 
 @router.get("/integrations", operation_id="listAiIntegrations")
-def list_ai_integrations(user: AdminUser, db: DbSession) -> list[IntegrationOut]:
+def list_ai_integrations(user: AdminUser, db: DbSession, box: Secrets) -> list[IntegrationOut]:
     """List hosted integrations (admin only)."""
     rows = db.exec(select(AiIntegration).order_by(AiIntegration.id)).all()
-    out = []
-    for r in rows:
-        transport = IntegrationTransport.model_validate_json(r.transport or "{}")
-        out.append(
-            IntegrationOut(
-                id=r.id,
-                kind=r.kind,
-                name=r.name,
-                transport=transport,
-                token_env=r.token_env,
-                token_header=r.token_header,
-                secrets_set=[],
-            )
-        )
-    return out
+    return [_integration_out(r, box) for r in rows]
 
 
 @router.post(
@@ -338,7 +366,7 @@ def list_ai_integrations(user: AdminUser, db: DbSession) -> list[IntegrationOut]
     status_code=status.HTTP_201_CREATED,
 )
 def create_ai_integration(
-    body: IntegrationIn, user: AdminUser, db: DbSession
+    body: IntegrationIn, user: AdminUser, db: DbSession, box: Secrets
 ) -> IntegrationOut:
     """Create a hosted integration (admin only)."""
     existing = db.exec(
@@ -353,12 +381,12 @@ def create_ai_integration(
         transport=body.transport.model_dump_json(),
         token_env=body.token_env,
         token_header=body.token_header,
-        secrets=body.token,
+        secrets=seal(box, {"token": body.token} if body.token else {}),
     )
     db.add(integration)
     db.commit()
     db.refresh(integration)
-    return _integration_out(integration, db)
+    return _integration_out(integration, box)
 
 
 @router.get(
@@ -366,13 +394,13 @@ def create_ai_integration(
     operation_id="getAiIntegration",
 )
 def get_ai_integration(
-    integration_id: str, user: AdminUser, db: DbSession
+    integration_id: str, user: AdminUser, db: DbSession, box: Secrets
 ) -> IntegrationOut:
     """Get a hosted integration (admin only)."""
     row = db.get(AiIntegration, integration_id)
     if row is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Integration not found")
-    return _integration_out(row, db)
+    return _integration_out(row, box)
 
 
 @router.put(
@@ -384,6 +412,7 @@ def update_ai_integration(
     body: IntegrationIn,
     user: AdminUser,
     db: DbSession,
+    box: Secrets,
 ) -> IntegrationOut:
     """Update a hosted integration (admin only)."""
     row = db.get(AiIntegration, integration_id)
@@ -394,12 +423,12 @@ def update_ai_integration(
     row.transport = body.transport.model_dump_json()
     row.token_env = body.token_env
     row.token_header = body.token_header
-    if body.token is not None:
-        row.secrets = body.token
+    if body.token:
+        row.secrets = seal(box, {"token": body.token})
     db.add(row)
     db.commit()
     db.refresh(row)
-    return _integration_out(row, db)
+    return _integration_out(row, box)
 
 
 @router.delete(
@@ -418,7 +447,7 @@ def delete_ai_integration(
     db.commit()
 
 
-def _integration_out(row: AiIntegration, db: DbSession) -> IntegrationOut:
+def _integration_out(row: AiIntegration, box: SecretBox) -> IntegrationOut:
     transport = IntegrationTransport.model_validate_json(row.transport or "{}")
     return IntegrationOut(
         id=row.id,
@@ -427,7 +456,7 @@ def _integration_out(row: AiIntegration, db: DbSession) -> IntegrationOut:
         transport=transport,
         token_env=row.token_env,
         token_header=row.token_header,
-        secrets_set=[],
+        secrets_set=sorted(unseal(box, row.secrets)),
     )
 
 
@@ -464,8 +493,6 @@ def create_ai_conversation(
     db: DbSession,
 ) -> AiConversationOut:
     """Create an AI conversation for the signed-in user."""
-    import secrets
-
     conv = AiConversation(
         id=secrets.token_urlsafe(16),
         user_id=user.user.id,

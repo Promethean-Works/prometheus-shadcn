@@ -30,10 +30,9 @@ USER_OPERATIONS = {
     "deleteAiConversation",
 }
 
-# Calls the AI settings page makes that the server doesn't answer yet. They go when the
+# Calls the AI settings page makes that the server doesn't answer yet. It goes when the
 # assistant is rebuilt as an optional feature; nothing may be added.
 KNOWN_MISSING = {
-    ("PUT", "/api/ai/providers/{provider_id}"),
     ("POST", "/api/ai/providers/{provider_id}/test"),
 }
 

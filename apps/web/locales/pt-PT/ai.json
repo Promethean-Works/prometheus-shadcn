@@ -19,10 +19,8 @@
     "description": "Configura os fornecedores uma vez e depois escolhe qualquer um dos seus modelos numa conversa.",
     "emptyTitle": "Ainda sem fornecedores",
     "emptyDescription": "Adiciona um fornecedor na nuvem com uma chave de API ou executa o Ollama, o llama.cpp ou outro servidor de IA local neste servidor para correr modelos localmente.",
-    "test": "Testar",
     "editAria": "Editar {{name}}",
     "removeAria": "Remover {{name}}",
-    "didntConnect": "{{name}} não ligou",
     "couldntRemove": "Não foi possível remover",
     "removeTitle": "Remover {{name}}?",
     "removeDescription": "A sua chave é eliminada deste servidor. As conversas que usaram os seus modelos mantêm-se e pedem outro modelo."
@@ -34,9 +32,6 @@
   "defaults": {
     "title": "Predefinições",
     "description": "As novas conversas começam com o modelo predefinido. Cada conversa pode mudar de modelo a qualquer momento.",
-    "limitInvalid": "Introduz um valor acima de 0 ou deixa vazio",
-    "limitSet": "As conversas param em ${{value}}",
-    "limitNone": "Sem limite de gastos",
     "defaultModel": "Modelo predefinido",
     "defaultModelHelp": "Só os modelos que podem usar ferramentas funcionam com o assistente.",
     "defaultModelSaved": "Modelo predefinido guardado",
@@ -51,24 +46,7 @@
     "refine": "Verificar respostas duas vezes",
     "refineHelp": "Antes de terminar, o assistente revê a sua resposta e escreve-a de novo, corrigida. Pelo menos mais um pedido ao modelo por resposta, por isso é mais lento e dispendioso; o primeiro rascunho fica recolhido na resposta.",
     "refineOn": "As respostas são verificadas duas vezes",
-    "refineOff": "As respostas já não são verificadas duas vezes",
-    "spendLimit": "Limite de gastos por conversa (USD)",
-    "spendLimitPlaceholder": "Sem limite",
-    "spendLimitHelp": "Uma conversa pára quando tiver custado este valor. Aplica-se apenas a modelos com preços conhecidos; os modelos locais são gratuitos."
-  },
-  "shell": {
-    "title": "Shell",
-    "description": "Permite que o assistente peça para executar comandos neste servidor, com o utilizador com que o {{app}} é executado. Aprovas cada comando antes de ser executado e cada um é escrito no registo de auditoria.",
-    "enabled": "Shell do assistente",
-    "enabledHelp": "Desativado por predefinição. As ferramentas do próprio {{app}} não precisam disto.",
-    "enabledOn": "Shell do assistente ativada",
-    "enabledOff": "Shell do assistente desativada",
-    "allowed": "Programas permitidos",
-    "allowedHelp": "Um por linha. Todos os programas de um comando são verificados, incluindo cada parte de um pipe (<pipe/>) ou de uma cadeia (<and/>, <semi/>); os outros são recusados antes de te perguntarem. Isto protege contra erros, não contra um modelo determinado: um programa permitido pode iniciar outros, por isso lê cada comando antes de o aprovares. Vazio significa sem shell.",
-    "badName": "“{{name}}” não é um nome de programa",
-    "badNameHelp": "Lista apenas programas, um por linha, sem operadores de shell como ; | & > ou $.",
-    "saved": "Lista de permissões guardada",
-    "emptied": "Lista de permissões esvaziada"
+    "refineOff": "As respostas já não são verificadas duas vezes"
   },
   "tools": {
     "title": "Memória e pesquisa",
@@ -79,33 +57,6 @@
     "web": "Pesquisa na web",
     "webHelp": "Pesquisa na web com o <exa>Exa</exa> e lê as páginas que encontra. O servidor precisa de uma variável de ambiente <code>EXA_API_KEY</code> para qualquer pesquisa funcionar.",
     "skills": "As competências são instruções que o assistente carrega quando uma tarefa precisa delas. Adiciona uma como uma pasta com um ficheiro <code>SKILL.md</code> em <code>assistant/skills</code>, dentro da pasta de dados do {{app}}."
-  },
-  "advanced": {
-    "docker": "Sandbox Docker",
-    "dockerHelp": "Executa comandos e edita ficheiros num contentor isolado em vez de neste servidor. Transfere uma pequena imagem Python na primeira utilização.",
-    "dockerNeeds": "Precisa primeiro de {{engine}} pronto.",
-    "dockerNeedsFallback": "um motor de contentores",
-    "coding": "Stack de programação",
-    "codingHelp": "Lê <code>AGENTS.md</code> e <code>CLAUDE.md</code> de <code>assistant/code-workspace</code> na pasta de dados do {{app}}, e lê ou escreve ficheiros aí. Ler é livre; cada escrita mostra primeiro um cartão Aprovar/Recusar.",
-    "durable": "Execução durável (experimental)",
-    "durableName": "Execução durável",
-    "durableHelp": "Guarda um ponto de controlo de cada pedido ao modelo e chamada de ferramenta, para que uma conversa interrompida retome em vez de repetir trabalho pago. Precisa do pgtask e de uma base de dados Postgres (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); sem eles, não altera nada. Experimental: uma falha seguida de retoma ainda não foi testada de ponta a ponta.",
-    "browser": "Agente de navegador",
-    "browserHelp": "Ainda não disponível: aguarda uma versão do browser-use que se instale juntamente com o resto do servidor. Mantém desativado."
-  },
-  "review": {
-    "title": "Rever chamadas de ferramentas",
-    "description": "Um segundo modelo verifica cada ação antes de chegar ao teu cartão Aprovar/Recusar e aprova as claramente seguras, para que só vejas as arriscadas.",
-    "model": "Modelo de revisão",
-    "clear": "Limpar",
-    "modelHelp": "O seu fornecedor vê o nome e os argumentos de cada chamada, não a conversa toda. Cada verificação é mais uma chamada ao modelo e conta para o limite de gastos.",
-    "modelSaved": "Modelo de revisão guardado",
-    "modelOff": "Revisão desativada",
-    "toggle": "Rever antes de me perguntar",
-    "toggleOn": "Revisão de chamadas de ferramentas ativada",
-    "toggleOff": "Revisão de chamadas de ferramentas desativada",
-    "helpWithModel": "As ações seguras são aprovadas por ti; as arriscadas continuam a chegar ao teu cartão.",
-    "helpNoModel": "Escolhe primeiro um modelo de revisão."
   },
   "integrations": {
     "title": "Integrações alojadas",

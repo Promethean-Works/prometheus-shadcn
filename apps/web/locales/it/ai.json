@@ -19,10 +19,8 @@
     "description": "Configura i provider una volta, poi scegli uno qualsiasi dei loro modelli in una chat.",
     "emptyTitle": "Ancora nessun provider",
     "emptyDescription": "Aggiungi un provider cloud con una chiave API, oppure esegui Ollama, llama.cpp o un altro server AI locale su questo server per usare modelli in locale.",
-    "test": "Prova",
     "editAria": "Modifica {{name}}",
     "removeAria": "Rimuovi {{name}}",
-    "didntConnect": "{{name}} non si è connesso",
     "couldntRemove": "Impossibile rimuovere",
     "removeTitle": "Rimuovere {{name}}?",
     "removeDescription": "La sua chiave viene eliminata da questo server. Le chat che usavano i suoi modelli restano e chiedono un altro modello."
@@ -34,9 +32,6 @@
   "defaults": {
     "title": "Predefiniti",
     "description": "Le nuove chat iniziano con il modello predefinito. Ogni chat può cambiare modello in qualsiasi momento.",
-    "limitInvalid": "Inserisci un importo maggiore di 0, oppure lascia vuoto",
-    "limitSet": "Le chat si fermano a ${{value}}",
-    "limitNone": "Nessun limite di spesa",
     "defaultModel": "Modello predefinito",
     "defaultModelHelp": "Con l'assistente funzionano solo i modelli che possono usare strumenti.",
     "defaultModelSaved": "Modello predefinito salvato",
@@ -51,24 +46,7 @@
     "refine": "Ricontrolla le risposte",
     "refineHelp": "Prima di finire, l'assistente rivede la sua risposta e la riscrive corretta. Almeno una richiesta in più al modello per risposta, quindi più lento e costoso; la prima bozza resta ripiegata nella risposta.",
     "refineOn": "Le risposte vengono ricontrollate",
-    "refineOff": "Le risposte non vengono più ricontrollate",
-    "spendLimit": "Limite di spesa per chat (USD)",
-    "spendLimitPlaceholder": "Nessun limite",
-    "spendLimitHelp": "Una chat si ferma quando ha raggiunto questo costo. Vale solo per i modelli con prezzi noti; i modelli locali sono gratuiti."
-  },
-  "shell": {
-    "title": "Shell",
-    "description": "Permetti all'assistente di chiedere di eseguire comandi su questo server, con l'utente con cui è eseguito {{app}}. Approvi ogni comando prima che venga eseguito, e ognuno viene scritto nel registro di audit.",
-    "enabled": "Shell dell'assistente",
-    "enabledHelp": "Disattivato per impostazione predefinita. Gli strumenti di {{app}} non ne hanno bisogno.",
-    "enabledOn": "Shell dell'assistente attivata",
-    "enabledOff": "Shell dell'assistente disattivata",
-    "allowed": "Programmi consentiti",
-    "allowedHelp": "Uno per riga. Ogni programma di un comando viene controllato, comprese le parti di una pipe (<pipe/>) o di una catena (<and/>, <semi/>); gli altri vengono rifiutati prima che ti venga chiesto. Protegge dagli errori, non da un modello determinato: un programma consentito può avviarne altri, quindi leggi ogni comando prima di approvarlo. Vuoto significa nessuna shell.",
-    "badName": "“{{name}}” non è il nome di un programma",
-    "badNameHelp": "Elenca solo programmi, uno per riga, senza operatori della shell come ; | & > o $.",
-    "saved": "Elenco consentiti salvato",
-    "emptied": "Elenco consentiti svuotato"
+    "refineOff": "Le risposte non vengono più ricontrollate"
   },
   "tools": {
     "title": "Memoria e ricerca",
@@ -79,33 +57,6 @@
     "web": "Ricerca sul web",
     "webHelp": "Cerca sul web con <exa>Exa</exa> e legge le pagine che trova. Il server richiede la variabile d'ambiente <code>EXA_API_KEY</code> perché una ricerca funzioni.",
     "skills": "Le skill sono istruzioni che l'assistente carica quando un compito le richiede. Aggiungine una come cartella con un file <code>SKILL.md</code> in <code>assistant/skills</code> dentro la cartella dei dati di {{app}}."
-  },
-  "advanced": {
-    "docker": "Sandbox Docker",
-    "dockerHelp": "Esegue comandi e modifica file in un container isolato invece che su questo server. Scarica una piccola immagine Python al primo utilizzo.",
-    "dockerNeeds": "Richiede prima che {{engine}} sia pronto.",
-    "dockerNeedsFallback": "un motore di container",
-    "coding": "Stack di programmazione",
-    "codingHelp": "Legge <code>AGENTS.md</code> e <code>CLAUDE.md</code> da <code>assistant/code-workspace</code> nella cartella dei dati di {{app}}, e lì legge o scrive file. La lettura è libera; ogni scrittura mostra prima una scheda Approva/Rifiuta.",
-    "durable": "Esecuzione durevole (sperimentale)",
-    "durableName": "Esecuzione durevole",
-    "durableHelp": "Salva un checkpoint a ogni richiesta al modello e chiamata a strumenti, così una chat interrotta riprende invece di ripetere lavoro a pagamento. Richiede pgtask e un database Postgres (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); senza di essi non cambia nulla. Sperimentale: un arresto anomalo con ripresa non è ancora stato testato end to end.",
-    "browser": "Agente browser",
-    "browserHelp": "Non ancora disponibile: attende una release di browser-use che si installi insieme al resto del server. Tienilo disattivato."
-  },
-  "review": {
-    "title": "Revisiona le chiamate agli strumenti",
-    "description": "Un secondo modello controlla ogni azione prima che arrivi alla tua scheda Approva/Rifiuta e approva quelle chiaramente sicure, così vedi solo quelle rischiose.",
-    "model": "Modello di revisione",
-    "clear": "Cancella",
-    "modelHelp": "Il suo provider vede nome e argomenti di ogni chiamata, non l'intera chat. Ogni controllo è una chiamata al modello in più e rientra nel limite di spesa.",
-    "modelSaved": "Modello di revisione salvato",
-    "modelOff": "Revisione disattivata",
-    "toggle": "Revisiona prima di chiedermi",
-    "toggleOn": "Revisione delle chiamate agli strumenti attivata",
-    "toggleOff": "Revisione delle chiamate agli strumenti disattivata",
-    "helpWithModel": "Le azioni sicure vengono approvate per te; quelle rischiose arrivano comunque alla tua scheda.",
-    "helpNoModel": "Scegli prima un modello di revisione."
   },
   "integrations": {
     "title": "Integrazioni ospitate",

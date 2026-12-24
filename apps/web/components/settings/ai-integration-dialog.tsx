@@ -154,11 +154,11 @@ function IntegrationForm({
     }
 
     const result = existing
-      ? await api.PUT<Integration>("/api/ai/integrations/{integration_id}", {
+      ? await api.PUT("/api/ai/integrations/{integration_id}", {
           params: { path: { integration_id: existing.id } },
           body,
         })
-      : await api.POST<Integration>("/api/ai/integrations", { body })
+      : await api.POST("/api/ai/integrations", { body })
     setSaving(false)
     if (result.data) onSaved(result.data)
     else setError(errorMessage(result.error))

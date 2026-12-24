@@ -77,11 +77,11 @@ export function ProviderDialog({
     setSaving(true)
     setError(null)
     const result = existing
-      ? await api.PUT<Provider>("/api/ai/providers/{provider_id}", {
+      ? await api.PUT("/api/ai/providers/{provider_id}", {
           params: { path: { provider_id: existing.id } },
           body: { name, values },
         })
-      : await api.POST<Provider>("/api/ai/providers", {
+      : await api.POST("/api/ai/providers", {
           body: { kind: kind.id, name, values },
         })
     setSaving(false)

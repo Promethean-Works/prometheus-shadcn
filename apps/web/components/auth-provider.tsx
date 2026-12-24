@@ -4,10 +4,10 @@ import * as React from "react"
 import { useRouter } from "next/navigation"
 
 import { api, setCsrfToken } from "@workspace/api-client"
-import type { UserOut } from "@workspace/api-client"
+import type { Schemas } from "@workspace/api-client"
 import { Spinner } from "@workspace/ui/components/spinner"
 
-export type User = UserOut
+export type User = Schemas["UserOut"]
 
 type AuthState = {
   user: User
@@ -26,7 +26,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   React.useEffect(() => {
     let cancelled = false
-    api.GET<{ setup_required: boolean; user: User | null; csrf_token: string | null }>(
+    api.GET(
       "/api/auth/status"
     ).then(({ data }) => {
       if (cancelled) return

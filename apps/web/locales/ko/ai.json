@@ -19,10 +19,8 @@
     "description": "제공자를 한 번 설정해 두면 대화에서 해당 제공자의 모델을 골라 쓸 수 있어요.",
     "emptyTitle": "아직 제공자가 없어요",
     "emptyDescription": "API 키를 쓰는 클라우드 제공자를 추가하거나, 이 서버에서 Ollama, llama.cpp 같은 로컬 AI 서버를 실행해 모델을 로컬로 돌리세요.",
-    "test": "테스트",
     "editAria": "{{name}} 편집",
     "removeAria": "{{name}} 삭제",
-    "didntConnect": "{{name}}에 연결하지 못했어요",
     "couldntRemove": "삭제할 수 없어요",
     "removeTitle": "{{name}}을(를) 삭제할까요?",
     "removeDescription": "이 서버에서 키가 삭제돼요. 해당 모델을 쓴 대화는 남아 있고 다른 모델을 요청해요."
@@ -34,9 +32,6 @@
   "defaults": {
     "title": "기본값",
     "description": "새 대화는 기본 모델로 시작해요. 각 대화에서 언제든 모델을 바꿀 수 있어요.",
-    "limitInvalid": "0보다 큰 금액을 입력하거나 비워 두세요",
-    "limitSet": "대화는 ${{value}}에서 중지돼요",
-    "limitNone": "지출 한도 없음",
     "defaultModel": "기본 모델",
     "defaultModelHelp": "도구를 사용할 수 있는 모델만 어시스턴트와 함께 작동해요.",
     "defaultModelSaved": "기본 모델을 저장했어요",
@@ -51,24 +46,7 @@
     "refine": "답변 재검토",
     "refineHelp": "어시스턴트가 마치기 전에 답변을 검토하고 고쳐서 다시 작성해요. 답변마다 모델 요청이 최소 한 번 더 늘어 더 느리고 비용도 더 들어요. 첫 초안은 답변 안에 접혀서 남아요.",
     "refineOn": "답변을 재검토해요",
-    "refineOff": "더 이상 답변을 재검토하지 않아요",
-    "spendLimit": "대화당 지출 한도 (USD)",
-    "spendLimitPlaceholder": "한도 없음",
-    "spendLimitHelp": "비용이 이 금액에 도달하면 대화가 중지돼요. 가격을 아는 모델에만 적용되며, 로컬 모델은 무료예요."
-  },
-  "shell": {
-    "title": "셸",
-    "description": "어시스턴트가 {{app}}를 실행하는 사용자 권한으로 이 서버에서 명령 실행을 요청할 수 있게 해요. 모든 명령은 실행 전에 승인해야 하고, 각 명령은 감사 로그에 기록돼요.",
-    "enabled": "어시스턴트 셸",
-    "enabledHelp": "기본적으로 꺼져 있습니다. {{app}} 자체 도구에는 필요하지 않습니다.",
-    "enabledOn": "어시스턴트 셸을 켰어요",
-    "enabledOff": "어시스턴트 셸을 껐어요",
-    "allowed": "허용된 프로그램",
-    "allowedHelp": "한 줄에 하나씩 입력하세요. 파이프(<pipe/>)나 체인(<and/>, <semi/>)의 각 부분을 포함해 명령의 모든 프로그램을 확인하고, 목록에 없으면 묻기 전에 거부해요. 실수를 막기 위한 장치이며 작정한 모델을 막지는 못해요. 허용된 프로그램이 다른 프로그램을 실행할 수 있으니 승인하기 전에 각 명령을 읽어 보세요. 비어 있으면 셸을 쓸 수 없어요.",
-    "badName": "“{{name}}”은(는) 프로그램 이름이 아니에요",
-    "badNameHelp": "프로그램만 한 줄에 하나씩 입력하세요. ; | & > $ 같은 셸 연산자는 쓰지 마세요.",
-    "saved": "허용 목록을 저장했어요",
-    "emptied": "허용 목록을 비웠어요"
+    "refineOff": "더 이상 답변을 재검토하지 않아요"
   },
   "tools": {
     "title": "메모리와 조사",
@@ -79,33 +57,6 @@
     "web": "웹 조사",
     "webHelp": "<exa>Exa</exa>로 웹을 검색하고 찾은 페이지를 읽어요. 검색하려면 서버에 <code>EXA_API_KEY</code> 환경 변수가 필요해요.",
     "skills": "스킬은 작업에 필요할 때 어시스턴트가 불러오는 지침이에요. {{app}} 데이터 폴더의 <code>assistant/skills</code>에 <code>SKILL.md</code> 파일이 있는 폴더로 추가하세요."
-  },
-  "advanced": {
-    "docker": "Docker 샌드박스",
-    "dockerHelp": "이 서버가 아니라 격리된 컨테이너에서 명령을 실행하고 파일을 편집해요. 처음 사용할 때 작은 Python 이미지를 가져와요.",
-    "dockerNeeds": "먼저 {{engine}}이(가) 준비되어야 해요.",
-    "dockerNeedsFallback": "컨테이너 엔진",
-    "coding": "코딩 스택",
-    "codingHelp": "{{app}} 데이터 폴더의 <code>assistant/code-workspace</code>에서 <code>AGENTS.md</code>와 <code>CLAUDE.md</code>를 읽고, 그곳의 파일을 읽거나 써요. 읽기는 자유롭고, 쓰기는 항상 먼저 승인/거부 카드가 표시돼요.",
-    "durable": "내구성 있는 실행 (실험적)",
-    "durableName": "내구성 있는 실행",
-    "durableHelp": "모델 요청과 도구 호출마다 체크포인트를 남겨서, 중단된 대화가 유료 작업을 반복하지 않고 이어져요. pgtask와 Postgres 데이터베이스(<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>)가 필요하며, 없으면 아무것도 바뀌지 않아요. 실험적 기능이에요. 충돌 후 재개는 아직 전체 과정을 테스트하지 않았어요.",
-    "browser": "브라우저 에이전트",
-    "browserHelp": "아직 사용할 수 없어요. 서버의 나머지 구성 요소와 함께 설치되는 browser-use 릴리스를 기다리고 있어요. 꺼 두세요."
-  },
-  "review": {
-    "title": "도구 호출 검토",
-    "description": "두 번째 모델이 승인/거부 카드에 도달하기 전에 각 작업을 확인하고, 명백히 안전한 작업은 승인해요. 그래서 위험한 작업만 보게 돼요.",
-    "model": "검토 모델",
-    "clear": "지우기",
-    "modelHelp": "해당 제공자는 대화 전체가 아니라 각 호출의 이름과 인수만 볼 수 있어요. 확인할 때마다 모델 호출이 한 번 더 늘고 지출 한도에 포함돼요.",
-    "modelSaved": "검토 모델을 저장했어요",
-    "modelOff": "검토를 껐어요",
-    "toggle": "묻기 전에 검토",
-    "toggleOn": "도구 호출 검토를 켰어요",
-    "toggleOff": "도구 호출 검토를 껐어요",
-    "helpWithModel": "안전한 작업은 자동으로 승인되고, 위험한 작업은 계속 카드로 표시돼요.",
-    "helpNoModel": "먼저 검토 모델을 선택하세요."
   },
   "integrations": {
     "title": "호스팅 통합",

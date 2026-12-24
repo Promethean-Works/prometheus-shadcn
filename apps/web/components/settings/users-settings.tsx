@@ -72,7 +72,7 @@ export function UsersSettings() {
   const [removing, setRemoving] = React.useState<Row | null>(null)
 
   const load = React.useCallback(async () => {
-    const { data, error } = await api.GET<Row[]>("/api/users")
+    const { data, error } = await api.GET("/api/users")
     if (Array.isArray(data)) {
       setUsers(data)
       setLoadError(null)

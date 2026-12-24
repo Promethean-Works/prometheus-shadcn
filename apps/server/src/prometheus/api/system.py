@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from typing import Literal
 
 from fastapi import APIRouter
 from pydantic import BaseModel
@@ -29,7 +30,7 @@ _CAPABILITIES = [
 class Capability(BaseModel):
     id: str
     label: str
-    status: str
+    status: Literal["ready", "stopped", "missing", "unsupported", "needs_privilege"]
     endpoint: str | None = None
     provider: str | None = None
     detail: str | None = None

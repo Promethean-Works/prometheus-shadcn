@@ -19,10 +19,8 @@
     "description": "Set up providers once, then pick any of their models in a chat.",
     "emptyTitle": "No providers yet",
     "emptyDescription": "Add a cloud provider with an API key, or run Ollama, llama.cpp or another local AI server on this server to run models locally.",
-    "test": "Test",
     "editAria": "Edit {{name}}",
     "removeAria": "Remove {{name}}",
-    "didntConnect": "{{name}} didn't connect",
     "couldntRemove": "Couldn't remove",
     "removeTitle": "Remove {{name}}?",
     "removeDescription": "Its key is deleted from this server. Chats that used its models stay, and ask for another model."
@@ -34,9 +32,6 @@
   "defaults": {
     "title": "Defaults",
     "description": "New chats start with the default model. Each chat can switch model at any time.",
-    "limitInvalid": "Enter an amount above 0, or leave it empty",
-    "limitSet": "Chats stop at ${{value}}",
-    "limitNone": "No spend limit",
     "defaultModel": "Default model",
     "defaultModelHelp": "Only models that can use tools work with the assistant.",
     "defaultModelSaved": "Default model saved",
@@ -51,24 +46,7 @@
     "refine": "Double-check answers",
     "refineHelp": "Before it finishes, the assistant reviews its answer and writes it again, fixed. At least one more model request per reply, so slower and costlier; the first draft stays folded in the reply.",
     "refineOn": "Answers are double-checked",
-    "refineOff": "Answers are no longer double-checked",
-    "spendLimit": "Spend limit per chat (USD)",
-    "spendLimitPlaceholder": "No limit",
-    "spendLimitHelp": "A chat stops once it has cost this much. Only applies to models with known prices; local models are free."
-  },
-  "shell": {
-    "title": "Shell",
-    "description": "Let the assistant ask to run commands on this server, as the user {{app}} runs as. You approve every command before it runs, and each one is written to the audit log.",
-    "enabled": "Assistant shell",
-    "enabledHelp": "Off by default. {{app}}'s own tools don't need it.",
-    "enabledOn": "Assistant shell turned on",
-    "enabledOff": "Assistant shell turned off",
-    "allowed": "Allowed programs",
-    "allowedHelp": "One per line. Every program in a command is checked, including each part of a pipe (<pipe/>) or chain (<and/>, <semi/>); others are refused before you're asked. This guards against mistakes, not a determined model: an allowed program can start others, so read each command before you approve it. Empty means no shell.",
-    "badName": "“{{name}}” isn't a program name",
-    "badNameHelp": "List programs only, one per line, without shell operators like ; | & > or $.",
-    "saved": "Allowlist saved",
-    "emptied": "Allowlist emptied"
+    "refineOff": "Answers are no longer double-checked"
   },
   "tools": {
     "title": "Memory and research",
@@ -79,33 +57,6 @@
     "web": "Web research",
     "webHelp": "Searches the web with <exa>Exa</exa> and reads the pages it finds. The server needs an <code>EXA_API_KEY</code> environment variable before any search works.",
     "skills": "Skills are instructions the assistant loads when a task needs them. Add one as a folder with a <code>SKILL.md</code> file in <code>assistant/skills</code> inside {{app}}'s data folder."
-  },
-  "advanced": {
-    "docker": "Docker sandbox",
-    "dockerHelp": "Runs commands and edits files in an isolated container instead of on this server. Pulls a small Python image on first use.",
-    "dockerNeeds": "Needs {{engine}} ready first.",
-    "dockerNeedsFallback": "a container engine",
-    "coding": "Coding stack",
-    "codingHelp": "Reads <code>AGENTS.md</code> and <code>CLAUDE.md</code> from <code>assistant/code-workspace</code> in {{app}}'s data folder, and reads or writes files there. Reading is free; every write shows an Approve/Deny card first.",
-    "durable": "Durable execution (experimental)",
-    "durableName": "Durable execution",
-    "durableHelp": "Checkpoints each model request and tool call, so an interrupted chat resumes instead of repeating paid work. Needs pgtask and a Postgres database (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); without them it changes nothing. Experimental: a crash and resume hasn't been tested end to end yet.",
-    "browser": "Browser agent",
-    "browserHelp": "Not available yet: it waits for a browser-use release that installs alongside the rest of the server. Turn it off."
-  },
-  "review": {
-    "title": "Review tool calls",
-    "description": "A second model checks each action before it reaches your Approve/Deny card and approves the clearly safe ones, so you only see the risky ones.",
-    "model": "Review model",
-    "clear": "Clear",
-    "modelHelp": "Its provider sees each call's name and arguments, not the whole chat. Every check is one more model call and counts toward the spend limit.",
-    "modelSaved": "Review model saved",
-    "modelOff": "Review turned off",
-    "toggle": "Review before asking me",
-    "toggleOn": "Tool-call reviewing turned on",
-    "toggleOff": "Tool-call reviewing turned off",
-    "helpWithModel": "Safe actions are approved for you; risky ones still reach your card.",
-    "helpNoModel": "Pick a review model first."
   },
   "integrations": {
     "title": "Hosted integrations",

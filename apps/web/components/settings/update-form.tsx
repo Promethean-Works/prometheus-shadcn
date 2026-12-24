@@ -5,7 +5,7 @@ import * as React from "react"
 import { CheckCircle2Icon, HardDriveDownloadIcon, RefreshCwIcon, XIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
-import { api, errorMessage, type SelfUpdateResult, type SelfUpdateStatus } from "@workspace/api-client"
+import { api, errorMessage, type Schemas } from "@workspace/api-client"
 import { Button } from "@workspace/ui/components/button"
 import {
   Card,
@@ -25,12 +25,9 @@ import { Spinner } from "@workspace/ui/components/spinner"
 import { Switch } from "@workspace/ui/components/switch"
 import { toast } from "@workspace/ui/components/toast"
 
-type UpdateStatus = {
-  enabled: boolean
-  installed: string
-  latest: string | null
-  last_checked: string | null
-}
+type UpdateStatus = Schemas["UpdateStatus"]
+type SelfUpdateStatus = Schemas["SelfUpdateStatus"]
+type SelfUpdateResult = Schemas["SelfUpdateResult"]
 
 /** Settings → Updates: whether you are told about new releases, and when it last checked. */
 export function UpdateForm() {
@@ -46,7 +43,7 @@ export function UpdateForm() {
 
   async function load() {
     setError(null)
-    const { data, error: err } = await api.GET<UpdateStatus>(
+    const { data, error: err } = await api.GET(
       "/api/settings/update"
     )
     if (err) {
@@ -75,7 +72,7 @@ export function UpdateForm() {
   async function check() {
     setChecking(true)
     setError(null)
-    const { data, error: err } = await api.POST<UpdateStatus>(
+    const { data, error: err } = await api.POST(
       "/api/settings/update/check"
     )
     setChecking(false)
@@ -95,7 +92,7 @@ export function UpdateForm() {
   // ---- self-update ----
 
   async function pollSelfUpdateStatus() {
-    const { data, error: err } = await api.GET<SelfUpdateStatus>(
+    const { data, error: err } = await api.GET(
       "/api/settings/update/self/status"
     )
     if (err || !data) {
@@ -118,7 +115,7 @@ export function UpdateForm() {
       const waitForRestart = async () => {
         attempts++
         try {
-          const res = await api.GET<UpdateStatus>("/api/settings/update")
+          const res = await api.GET("/api/settings/update")
           if (res.data && res.data.installed === data.version) {
             // New version is running; reload the page.
             window.location.reload()
@@ -156,7 +153,7 @@ export function UpdateForm() {
     setError(null)
     setSelfUpdateResult(null)
     setSelfUpdateStatus(null)
-    const { data, error: err } = await api.POST<SelfUpdateResult>(
+    const { data, error: err } = await api.POST(
       "/api/settings/update/self"
     )
     if (err) {
@@ -213,13 +210,13 @@ export function UpdateForm() {
             <Field>
               <FieldLabel>{t("updates.latest")}</FieldLabel>
               <p className="text-sm">
-                {status.latest === null ? t("updates.unknown") : status.latest}
+                {status.latest ?? t("updates.unknown")}
               </p>
             </Field>
             <Field>
               <FieldLabel>{t("updates.lastChecked")}</FieldLabel>
               <p className="text-sm">
-                {status.last_checked === null
+                {!status.last_checked
                   ? t("updates.never")
                   : new Date(status.last_checked).toLocaleString()}
               </p>

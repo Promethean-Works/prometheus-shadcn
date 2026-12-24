@@ -19,10 +19,8 @@
     "description": "Siapkan penyedia sekali, lalu pilih model mana pun darinya di obrolan.",
     "emptyTitle": "Belum ada penyedia",
     "emptyDescription": "Tambahkan penyedia cloud dengan kunci API, atau jalankan Ollama, llama.cpp, atau server AI lokal lain di server ini untuk menjalankan model secara lokal.",
-    "test": "Uji",
     "editAria": "Edit {{name}}",
     "removeAria": "Hapus {{name}}",
-    "didntConnect": "{{name}} tidak terhubung",
     "couldntRemove": "Tidak dapat menghapus",
     "removeTitle": "Hapus {{name}}?",
     "removeDescription": "Kuncinya dihapus dari server ini. Obrolan yang memakai modelnya tetap ada, dan akan meminta model lain."
@@ -34,9 +32,6 @@
   "defaults": {
     "title": "Bawaan",
     "description": "Obrolan baru dimulai dengan model bawaan. Setiap obrolan dapat berganti model kapan saja.",
-    "limitInvalid": "Masukkan jumlah di atas 0, atau kosongkan",
-    "limitSet": "Obrolan berhenti di ${{value}}",
-    "limitNone": "Tanpa batas biaya",
     "defaultModel": "Model bawaan",
     "defaultModelHelp": "Hanya model yang dapat memakai alat yang berfungsi dengan asisten.",
     "defaultModelSaved": "Model bawaan disimpan",
@@ -51,24 +46,7 @@
     "refine": "Periksa ulang jawaban",
     "refineHelp": "Sebelum selesai, asisten meninjau jawabannya dan menulisnya lagi dengan perbaikan. Minimal satu permintaan model tambahan per balasan, jadi lebih lambat dan mahal; draf pertama tetap terlipat di dalam balasan.",
     "refineOn": "Jawaban diperiksa ulang",
-    "refineOff": "Jawaban tidak lagi diperiksa ulang",
-    "spendLimit": "Batas biaya per obrolan (USD)",
-    "spendLimitPlaceholder": "Tanpa batas",
-    "spendLimitHelp": "Obrolan berhenti setelah biayanya mencapai jumlah ini. Hanya berlaku untuk model dengan harga yang diketahui; model lokal gratis."
-  },
-  "shell": {
-    "title": "Shell",
-    "description": "Izinkan asisten meminta menjalankan perintah di server ini, sebagai pengguna yang menjalankan {{app}}. Anda menyetujui setiap perintah sebelum dijalankan, dan masing-masing dicatat di log audit.",
-    "enabled": "Shell asisten",
-    "enabledHelp": "Nonaktif secara default. Alat bawaan {{app}} tidak memerlukannya.",
-    "enabledOn": "Shell asisten diaktifkan",
-    "enabledOff": "Shell asisten dinonaktifkan",
-    "allowed": "Program yang diizinkan",
-    "allowedHelp": "Satu per baris. Setiap program dalam perintah diperiksa, termasuk tiap bagian pipe (<pipe/>) atau rantai (<and/>, <semi/>); yang lain ditolak sebelum Anda ditanya. Ini mencegah kesalahan, bukan model yang berniat buruk: program yang diizinkan dapat menjalankan program lain, jadi baca setiap perintah sebelum menyetujuinya. Kosong berarti tanpa shell.",
-    "badName": "“{{name}}” bukan nama program",
-    "badNameHelp": "Cantumkan hanya program, satu per baris, tanpa operator shell seperti ; | & > atau $.",
-    "saved": "Daftar izin disimpan",
-    "emptied": "Daftar izin dikosongkan"
+    "refineOff": "Jawaban tidak lagi diperiksa ulang"
   },
   "tools": {
     "title": "Memori dan riset",
@@ -79,33 +57,6 @@
     "web": "Riset web",
     "webHelp": "Mencari di web dengan <exa>Exa</exa> dan membaca halaman yang ditemukan. Server memerlukan variabel lingkungan <code>EXA_API_KEY</code> sebelum pencarian apa pun berfungsi.",
     "skills": "Skill adalah instruksi yang dimuat asisten saat tugas memerlukannya. Tambahkan satu sebagai folder berisi file <code>SKILL.md</code> di <code>assistant/skills</code> dalam folder data {{app}}."
-  },
-  "advanced": {
-    "docker": "Sandbox Docker",
-    "dockerHelp": "Menjalankan perintah dan mengedit file di kontainer terisolasi, bukan di server ini. Menarik image Python kecil saat pertama dipakai.",
-    "dockerNeeds": "Memerlukan {{engine}} siap terlebih dahulu.",
-    "dockerNeedsFallback": "mesin kontainer",
-    "coding": "Stack coding",
-    "codingHelp": "Membaca <code>AGENTS.md</code> dan <code>CLAUDE.md</code> dari <code>assistant/code-workspace</code> di folder data {{app}}, dan membaca atau menulis file di sana. Membaca gratis; setiap penulisan menampilkan kartu Setujui/Tolak terlebih dahulu.",
-    "durable": "Eksekusi tahan lama (eksperimental)",
-    "durableName": "Eksekusi tahan lama",
-    "durableHelp": "Membuat checkpoint pada setiap permintaan model dan panggilan alat, sehingga obrolan yang terputus dilanjutkan, bukan mengulang pekerjaan berbayar. Memerlukan pgtask dan database Postgres (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); tanpa keduanya tidak mengubah apa pun. Eksperimental: crash dan pemulihan belum diuji secara menyeluruh.",
-    "browser": "Agen browser",
-    "browserHelp": "Belum tersedia: menunggu rilis browser-use yang dapat dipasang bersama bagian server lainnya. Biarkan nonaktif."
-  },
-  "review": {
-    "title": "Tinjau panggilan alat",
-    "description": "Model kedua memeriksa setiap aksi sebelum mencapai kartu Setujui/Tolak Anda dan menyetujui yang jelas aman, sehingga Anda hanya melihat yang berisiko.",
-    "model": "Model peninjau",
-    "clear": "Hapus",
-    "modelHelp": "Penyedianya melihat nama dan argumen setiap panggilan, bukan seluruh obrolan. Setiap pemeriksaan adalah satu panggilan model tambahan dan dihitung dalam batas biaya.",
-    "modelSaved": "Model peninjau disimpan",
-    "modelOff": "Peninjauan dinonaktifkan",
-    "toggle": "Tinjau sebelum bertanya kepada saya",
-    "toggleOn": "Peninjauan panggilan alat diaktifkan",
-    "toggleOff": "Peninjauan panggilan alat dinonaktifkan",
-    "helpWithModel": "Aksi yang aman disetujui untuk Anda; yang berisiko tetap sampai ke kartu Anda.",
-    "helpNoModel": "Pilih model peninjau terlebih dahulu."
   },
   "integrations": {
     "title": "Integrasi terhosting",

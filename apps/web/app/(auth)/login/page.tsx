@@ -20,7 +20,7 @@ export default function LoginPage() {
   const { t } = useTranslation("auth")
 
   React.useEffect(() => {
-    api.GET<{ setup_required: boolean; user: { username: string } | null }>(
+    api.GET(
       "/api/auth/status"
     ).then(({ data }) => {
       if (data?.setup_required) router.replace("/setup/")
@@ -40,7 +40,7 @@ export default function LoginPage() {
             mode="login"
             submitLabel={t("login.submit")}
             onSubmit={async (credentials) => {
-              const { data, error } = await api.POST<{ csrf_token: string | null }>(
+              const { data, error } = await api.POST(
                 "/api/auth/login",
                 { body: credentials }
               )

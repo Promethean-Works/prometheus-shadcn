@@ -19,10 +19,8 @@
     "description": "設定一次供應商，之後即可在對話中選用其任何模型。",
     "emptyTitle": "尚無供應商",
     "emptyDescription": "新增使用 API 金鑰的雲端供應商，或在這台伺服器上執行 Ollama、llama.cpp 或其他本機 AI 伺服器，以在本機執行模型。",
-    "test": "測試",
     "editAria": "編輯 {{name}}",
     "removeAria": "移除 {{name}}",
-    "didntConnect": "{{name}} 無法連線",
     "couldntRemove": "無法移除",
     "removeTitle": "要移除 {{name}} 嗎？",
     "removeDescription": "它的金鑰會從這台伺服器刪除。使用過其模型的對話會保留，並要求選擇其他模型。"
@@ -34,9 +32,6 @@
   "defaults": {
     "title": "預設值",
     "description": "新對話會使用預設模型開始。每個對話隨時都可以切換模型。",
-    "limitInvalid": "請輸入大於 0 的金額，或留空",
-    "limitSet": "對話花費達 ${{value}} 時停止",
-    "limitNone": "無花費上限",
     "defaultModel": "預設模型",
     "defaultModelHelp": "只有能使用工具的模型才適用於助理。",
     "defaultModelSaved": "已儲存預設模型",
@@ -51,24 +46,7 @@
     "refine": "再次檢查回答",
     "refineHelp": "助理在完成前會檢視自己的回答，並修正後重寫一次。每次回覆至少多一次模型請求，因此較慢也較貴；初稿會摺疊保留在回覆中。",
     "refineOn": "已開啟回答再次檢查",
-    "refineOff": "已關閉回答再次檢查",
-    "spendLimit": "每個對話的花費上限（美元）",
-    "spendLimitPlaceholder": "無上限",
-    "spendLimitHelp": "對話花費達此金額時即停止。僅適用於價格已知的模型；本機模型免費。"
-  },
-  "shell": {
-    "title": "Shell",
-    "description": "讓助理可以請求在這台伺服器上執行指令，並以執行 {{app}} 的使用者身分運作。每個指令執行前都需要你核准，且每一個都會寫入稽核記錄。",
-    "enabled": "助理 Shell",
-    "enabledHelp": "預設關閉。{{app}} 內建的工具不需要它。",
-    "enabledOn": "已開啟助理 Shell",
-    "enabledOff": "已關閉助理 Shell",
-    "allowed": "允許的程式",
-    "allowedHelp": "每行一個。指令中的每個程式都會被檢查，包括管線（<pipe/>）或串接（<and/>、<semi/>）的每個部分；其他程式在詢問你之前就會被拒絕。這能防範失誤，但擋不住意圖明確的模型：被允許的程式可以啟動其他程式，所以核准前請先閱讀每個指令。留空代表沒有 Shell。",
-    "badName": "「{{name}}」不是程式名稱",
-    "badNameHelp": "只列出程式，每行一個，不含 ; | & > 或 $ 等 Shell 運算子。",
-    "saved": "已儲存允許清單",
-    "emptied": "已清空允許清單"
+    "refineOff": "已關閉回答再次檢查"
   },
   "tools": {
     "title": "記憶與研究",
@@ -79,33 +57,6 @@
     "web": "網路研究",
     "webHelp": "使用 <exa>Exa</exa> 搜尋網路並讀取找到的網頁。伺服器需要先設定 <code>EXA_API_KEY</code> 環境變數，搜尋才能運作。",
     "skills": "技能是助理在任務需要時載入的指令。請將技能以含有 <code>SKILL.md</code> 檔案的資料夾形式，新增到 {{app}} 資料資料夾內的 <code>assistant/skills</code>。"
-  },
-  "advanced": {
-    "docker": "Docker 沙箱",
-    "dockerHelp": "在隔離的容器中而非這台伺服器上執行指令與編輯檔案。首次使用時會拉取一個小型 Python 映像檔。",
-    "dockerNeeds": "需要先讓 {{engine}} 就緒。",
-    "dockerNeedsFallback": "容器引擎",
-    "coding": "程式開發環境",
-    "codingHelp": "從 {{app}} 資料資料夾內的 <code>assistant/code-workspace</code> 讀取 <code>AGENTS.md</code> 與 <code>CLAUDE.md</code>，並在該處讀取或寫入檔案。讀取不需核准；每次寫入都會先顯示核准／拒絕卡片。",
-    "durable": "持久執行（實驗性）",
-    "durableName": "持久執行",
-    "durableHelp": "為每個模型請求與工具呼叫建立檢查點，讓中斷的對話可以接續，而不必重複已付費的工作。需要 pgtask 與 Postgres 資料庫（<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>）；沒有它們就不會有任何作用。實驗性：當機後接續的流程尚未完整測試。",
-    "browser": "瀏覽器代理程式",
-    "browserHelp": "尚無法使用：需等待能與伺服器其餘部分一併安裝的 browser-use 版本。請保持關閉。"
-  },
-  "review": {
-    "title": "審查工具呼叫",
-    "description": "第二個模型會在每個動作送到你的核准／拒絕卡片之前先檢查，並核准明顯安全的動作，讓你只需看到有風險的動作。",
-    "model": "審查模型",
-    "clear": "清除",
-    "modelHelp": "其供應商會看到每次呼叫的名稱與引數，而非整個對話。每次檢查都是多一次模型呼叫，並計入花費上限。",
-    "modelSaved": "已儲存審查模型",
-    "modelOff": "已關閉審查",
-    "toggle": "詢問我之前先審查",
-    "toggleOn": "已開啟工具呼叫審查",
-    "toggleOff": "已關閉工具呼叫審查",
-    "helpWithModel": "安全的動作會自動替你核准；有風險的仍會送到你的卡片。",
-    "helpNoModel": "請先選擇審查模型。"
   },
   "integrations": {
     "title": "託管整合",

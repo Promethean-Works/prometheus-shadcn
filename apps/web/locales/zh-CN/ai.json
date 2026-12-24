@@ -19,10 +19,8 @@
     "description": "只需设置一次提供商，之后即可在对话中选用它们的任意模型。",
     "emptyTitle": "还没有提供商",
     "emptyDescription": "添加使用 API 密钥的云端提供商，或在此服务器上运行 Ollama、llama.cpp 或其他本地 AI 服务器，以在本地运行模型。",
-    "test": "测试",
     "editAria": "编辑 {{name}}",
     "removeAria": "移除 {{name}}",
-    "didntConnect": "{{name}} 连接失败",
     "couldntRemove": "无法移除",
     "removeTitle": "移除 {{name}}？",
     "removeDescription": "它的密钥将从此服务器删除。使用过它的模型的对话会保留，并要求选择其他模型。"
@@ -34,9 +32,6 @@
   "defaults": {
     "title": "默认设置",
     "description": "新对话使用默认模型开始。每个对话都可以随时切换模型。",
-    "limitInvalid": "请输入大于 0 的金额，或留空",
-    "limitSet": "对话花费达到 ${{value}} 时停止",
-    "limitNone": "无花费上限",
     "defaultModel": "默认模型",
     "defaultModelHelp": "只有支持工具的模型才能用于助手。",
     "defaultModelSaved": "默认模型已保存",
@@ -51,24 +46,7 @@
     "refine": "复核回答",
     "refineHelp": "助手在完成之前会检查自己的回答，并修正后重写。每次回复至少多一次模型请求，因此更慢也更贵；初稿会折叠保留在回复中。",
     "refineOn": "已开启回答复核",
-    "refineOff": "已关闭回答复核",
-    "spendLimit": "每个对话的花费上限（美元）",
-    "spendLimitPlaceholder": "无上限",
-    "spendLimitHelp": "对话花费达到此金额后停止。仅适用于价格已知的模型；本地模型免费。"
-  },
-  "shell": {
-    "title": "Shell",
-    "description": "允许助手请求在此服务器上以运行 {{app}} 的用户身份执行命令。每条命令运行前都需要你批准，并会写入审计日志。",
-    "enabled": "助手 Shell",
-    "enabledHelp": "默认关闭。{{app}} 自带的工具不需要它。",
-    "enabledOn": "助手 Shell 已开启",
-    "enabledOff": "助手 Shell 已关闭",
-    "allowed": "允许的程序",
-    "allowedHelp": "每行一个。命令中的每个程序都会被检查，包括管道（<pipe/>）或链式命令（<and/>、<semi/>）的每个部分；其他程序在询问你之前就会被拒绝。这能防止失误，但防不住蓄意的模型：允许的程序可以启动其他程序，所以批准前请阅读每条命令。留空表示没有 Shell。",
-    "badName": "“{{name}}”不是程序名称",
-    "badNameHelp": "只列出程序，每行一个，不要包含 ; | & > 或 $ 等 shell 运算符。",
-    "saved": "允许列表已保存",
-    "emptied": "允许列表已清空"
+    "refineOff": "已关闭回答复核"
   },
   "tools": {
     "title": "记忆与研究",
@@ -79,33 +57,6 @@
     "web": "网络搜索",
     "webHelp": "使用 <exa>Exa</exa> 搜索网络并读取找到的页面。服务器需要先设置 <code>EXA_API_KEY</code> 环境变量，搜索才能工作。",
     "skills": "技能是助手在任务需要时加载的说明。将其作为包含 <code>SKILL.md</code> 文件的文件夹，添加到 {{app}} 数据文件夹内的 <code>assistant/skills</code> 中。"
-  },
-  "advanced": {
-    "docker": "Docker 沙箱",
-    "dockerHelp": "在隔离的容器中运行命令和编辑文件，而不是在此服务器上。首次使用时会拉取一个小型 Python 镜像。",
-    "dockerNeeds": "需要先让 {{engine}} 就绪。",
-    "dockerNeedsFallback": "容器引擎",
-    "coding": "编程套件",
-    "codingHelp": "从 {{app}} 数据文件夹中的 <code>assistant/code-workspace</code> 读取 <code>AGENTS.md</code> 和 <code>CLAUDE.md</code>，并在其中读写文件。读取无需确认；每次写入都会先显示“批准/拒绝”卡片。",
-    "durable": "持久化执行（实验性）",
-    "durableName": "持久化执行",
-    "durableHelp": "为每次模型请求和工具调用设置检查点，使中断的对话可以继续，而不是重复付费的工作。需要 pgtask 和 Postgres 数据库（<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>）；没有它们则不起任何作用。实验性：崩溃后恢复的完整流程尚未测试。",
-    "browser": "浏览器代理",
-    "browserHelp": "暂不可用：它在等待可与服务器其余部分一同安装的 browser-use 版本。请保持关闭。"
-  },
-  "review": {
-    "title": "审查工具调用",
-    "description": "第二个模型会在每个操作到达你的“批准/拒绝”卡片之前检查，并批准明显安全的操作，这样你只会看到有风险的。",
-    "model": "审查模型",
-    "clear": "清除",
-    "modelHelp": "其提供商会看到每次调用的名称和参数，而不是整个对话。每次检查都会多一次模型调用，并计入花费上限。",
-    "modelSaved": "审查模型已保存",
-    "modelOff": "审查已关闭",
-    "toggle": "询问我之前先审查",
-    "toggleOn": "工具调用审查已开启",
-    "toggleOff": "工具调用审查已关闭",
-    "helpWithModel": "安全的操作会自动为你批准；有风险的仍会显示在你的卡片上。",
-    "helpNoModel": "请先选择审查模型。"
   },
   "integrations": {
     "title": "托管集成",

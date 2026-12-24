@@ -25,7 +25,17 @@ jobs:
         with:
           node-version: lts/*
           cache: pnpm
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
       - run: pnpm install --frozen-lockfile
+      - name: API client is up to date with the server
+        run: |
+          pnpm gen:api
+          git diff --exit-code -- packages/api-client || {
+            echo "::error::Run 'pnpm gen:api' and commit the result."
+            exit 1
+          }
       - run: pnpm lint
       - run: pnpm check:i18n
       - run: pnpm typecheck

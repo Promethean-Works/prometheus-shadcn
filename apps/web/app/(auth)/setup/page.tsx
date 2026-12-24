@@ -23,7 +23,7 @@ export default function SetupPage() {
   const [step, setStep] = React.useState<"choose" | "account">("choose")
 
   React.useEffect(() => {
-    api.GET<{ setup_required: boolean; user: { username: string } | null }>(
+    api.GET(
       "/api/auth/status"
     ).then(({ data }) => {
       if (!data?.setup_required) router.replace("/login/")
@@ -42,7 +42,7 @@ export default function SetupPage() {
             mode="setup"
             submitLabel={t("setup.createAccount")}
             onSubmit={async (credentials) => {
-              const { data, error } = await api.POST<{ csrf_token: string | null }>(
+              const { data, error } = await api.POST(
                 "/api/auth/setup",
                 { body: credentials }
               )

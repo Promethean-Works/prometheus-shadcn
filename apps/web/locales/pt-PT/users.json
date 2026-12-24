@@ -1,6 +1,6 @@
 {
   "title": "Utilizadores",
-  "description": "Pessoas que podem iniciar sessão neste Athena. Os administradores podem alterar tudo; os utilizadores podem executar as suas aplicações, explorar a loja, usar ficheiros e organizar o seu próprio painel.",
+  "description": "Pessoas que podem iniciar sessão no {{app}}. Os administradores podem alterar tudo; os utilizadores gerem apenas a própria conta, aspeto e conversas.",
   "add": "Adicionar utilizador",
   "you": "Tu",
   "created": "Adicionado em {{date}}",
@@ -13,7 +13,7 @@
   "removeFailed": "Não foi possível remover o utilizador",
   "removed": "{{name}} removido",
   "removeTitle": "Remover {{name}}?",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "A sessão é terminada e a pessoa não pode voltar a entrar. As definições e conversas dela são eliminadas.",
   "removeConfirm": "Remover",
   "cancel": "Cancelar",
   "createTitle": "Adicionar um utilizador",

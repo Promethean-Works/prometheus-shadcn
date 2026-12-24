@@ -1,4 +1,5 @@
 import { Logo } from "@/components/logo"
+import { APP } from "@/lib/app"
 
 // /setup and /login: outside the app shell, no session required.
 export default function AuthLayout({
@@ -11,7 +12,7 @@ export default function AuthLayout({
       <div className="flex w-full max-w-sm flex-col gap-6">
         <div className="flex items-center gap-2 self-center font-(family-name:--font-libre-baskerville) font-bold">
           <Logo className="size-6" />
-          Template
+          {APP.name}
         </div>
         {children}
       </div>

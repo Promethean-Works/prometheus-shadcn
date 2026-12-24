@@ -10,16 +10,17 @@ from pathlib import Path
 import uvicorn
 
 from prometheus.config import Settings
+from prometheus.identity import APP
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="prometheus")
+    parser = argparse.ArgumentParser(prog=APP.slug)
     commands = parser.add_subparsers(dest="command", required=True)
     serve = commands.add_parser("serve", help="run the API server")
-    serve.add_argument("--host", help="address to listen on (PROMETHEUS_HOST)")
-    serve.add_argument("--port", type=int, help="port to listen on (PROMETHEUS_PORT)")
+    serve.add_argument("--host", help=f"address to listen on ({APP.env_prefix}HOST)")
+    serve.add_argument("--port", type=int, help=f"port to listen on ({APP.env_prefix}PORT)")
     serve.add_argument(
-        "--data-dir", type=Path, help="folder for the database (PROMETHEUS_DATA_DIR)"
+        "--data-dir", type=Path, help=f"folder for the database ({APP.env_prefix}DATA_DIR)"
     )
     serve.add_argument("--reload", action="store_true", help="restart on code changes")
     return parser
@@ -32,7 +33,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     for name in ("host", "port", "data_dir"):
         value = getattr(args, name)
         if value is not None:
-            os.environ[f"PROMETHEUS_{name.upper()}"] = str(value)
+            os.environ[f"{APP.env_prefix}{name.upper()}"] = str(value)
     settings = Settings()
     uvicorn.run(
         "prometheus.main:create_app",

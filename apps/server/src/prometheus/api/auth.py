@@ -15,6 +15,7 @@ from sqlmodel import Session
 from prometheus.auth import service
 from prometheus.auth.deps import COOKIE_NAME, Authed, DbSession
 from prometheus.db.models import User
+from prometheus.identity import APP
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -120,7 +121,7 @@ def setup(
 ) -> AuthStatus:
     """Create the first admin account and sign in. Only works while no account exists."""
     if service.user_count(db) > 0:
-        raise HTTPException(status.HTTP_409_CONFLICT, "Prometheus is already set up")
+        raise HTTPException(status.HTTP_409_CONFLICT, f"{APP.name} is already set up")
     user = service.create_user(db, body.username, body.password)
     return _signed_in(request, response, db, user)
 

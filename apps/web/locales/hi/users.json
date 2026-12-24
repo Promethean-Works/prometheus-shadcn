@@ -1,6 +1,6 @@
 {
   "title": "उपयोगकर्ता",
-  "description": "वे लोग जो इस Athena में साइन इन कर सकते हैं। एडमिन सब कुछ बदल सकते हैं; उपयोगकर्ता अपने ऐप चला सकते हैं, स्टोर देख सकते हैं, फ़ाइलें इस्तेमाल कर सकते हैं और अपना डैशबोर्ड सजा सकते हैं।",
+  "description": "वे लोग जो {{app}} में साइन इन कर सकते हैं। एडमिन सब कुछ बदल सकते हैं; उपयोगकर्ता केवल अपना खाता, रूप-रंग और चैट प्रबंधित करते हैं।",
   "add": "उपयोगकर्ता जोड़ें",
   "you": "आप",
   "created": "{{date}} को जोड़ा गया",
@@ -13,7 +13,7 @@
   "removeFailed": "उपयोगकर्ता को हटाया नहीं जा सका",
   "removed": "{{name}} हटा दिया गया",
   "removeTitle": "{{name}} को हटाएँ?",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "उन्हें साइन आउट कर दिया जाएगा और वे दोबारा साइन इन नहीं कर पाएँगे। उनकी सेटिंग और चैट मिटा दी जाती हैं।",
   "removeConfirm": "हटाएँ",
   "cancel": "रद्द करें",
   "createTitle": "उपयोगकर्ता जोड़ें",

@@ -32,7 +32,7 @@ type UpdateStatus = {
   last_checked: string | null
 }
 
-/** Settings → Updates: whether Athena tells you about new releases, and when it last checked. */
+/** Settings → Updates: whether you are told about new releases, and when it last checked. */
 export function UpdateForm() {
   const { t } = useTranslation("settings")
   const [status, setStatus] = React.useState<UpdateStatus | null>(null)
@@ -106,14 +106,14 @@ export function UpdateForm() {
     }
     setSelfUpdateStatus(data)
     if (data.status === "done") {
-      // Athena is about to restart itself; wait for it to come back.
+      // The server is about to restart itself; wait for it to come back.
       setSelfUpdating(true)
       void toast.add({
         type: "success",
         title: t("updates.updated", { version: data.version ?? "" }),
         description: t("updates.restarting"),
       })
-      // Wait for Athena to restart, then reload the page.
+      // Wait for the server to restart, then reload the page.
       let attempts = 0
       const waitForRestart = async () => {
         attempts++

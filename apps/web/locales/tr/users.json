@@ -1,6 +1,6 @@
 {
   "title": "Kullanıcılar",
-  "description": "Bu Athena'ya giriş yapabilen kişiler. Yöneticiler her şeyi değiştirebilir; kullanıcılar uygulamalarını çalıştırabilir, mağazaya göz atabilir, dosyaları kullanabilir ve kendi panolarını düzenleyebilir.",
+  "description": "{{app}} uygulamasında oturum açabilen kişiler. Yöneticiler her şeyi değiştirebilir; kullanıcılar yalnızca kendi hesaplarını, görünümlerini ve sohbetlerini yönetir.",
   "add": "Kullanıcı ekle",
   "you": "Siz",
   "created": "{{date}} tarihinde eklendi",
@@ -13,7 +13,7 @@
   "removeFailed": "Kullanıcı kaldırılamadı",
   "removed": "{{name}} kaldırıldı",
   "removeTitle": "{{name}} kaldırılsın mı?",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "Oturumu kapatılır ve yeniden açamaz. Ayarları ve sohbetleri silinir.",
   "removeConfirm": "Kaldır",
   "cancel": "İptal",
   "createTitle": "Kullanıcı ekle",

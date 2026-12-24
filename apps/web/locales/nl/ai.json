@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "Shell",
-    "description": "Laat de assistent vragen om commando's uit te voeren op deze server, als de gebruiker waarmee Athena draait. Je keurt elk commando goed voordat het draait, en elk wordt vastgelegd in het auditlog.",
+    "description": "Laat de assistent vragen om commando's uit te voeren op deze server, als de gebruiker waarmee {{app}} draait. Je keurt elk commando goed voordat het draait, en elk wordt vastgelegd in het auditlog.",
     "enabled": "Assistent-shell",
-    "enabledHelp": "Standaard uit. De eigen tools van Athena (apps, pakketten, bestanden) hebben het niet nodig.",
+    "enabledHelp": "Standaard uit. De eigen tools van {{app}} hebben dit niet nodig.",
     "enabledOn": "Assistent-shell ingeschakeld",
     "enabledOff": "Assistent-shell uitgeschakeld",
     "allowed": "Toegestane programma's",
@@ -78,7 +78,7 @@
     "memoryHelp": "Bewaart notities die latere chats lezen, zoals hoe deze server is ingesteld. Elke beheerder heeft een eigen geheugen. Uitschakelen bewaart de notities; de assistent gebruikt ze alleen niet meer. Notities die op verborgen instructies lijken worden geweigerd en vastgelegd in het auditlog.",
     "web": "Webonderzoek",
     "webHelp": "Zoekt op het web met <exa>Exa</exa> en leest de pagina's die het vindt. De server heeft een omgevingsvariabele <code>EXA_API_KEY</code> nodig voordat zoeken werkt.",
-    "skills": "Skills zijn instructies die de assistent laadt wanneer een taak ze nodig heeft. Voeg er een toe als map met een <code>SKILL.md</code>-bestand in <code>assistant/skills</code> in de gegevensmap van Athena."
+    "skills": "Skills zijn instructies die de assistent laadt wanneer een taak ze nodig heeft. Voeg er een toe als map met een <code>SKILL.md</code>-bestand in <code>assistant/skills</code> in de gegevensmap van {{app}}."
   },
   "advanced": {
     "docker": "Docker-sandbox",
@@ -86,10 +86,10 @@
     "dockerNeeds": "{{engine}} moet eerst gereed zijn.",
     "dockerNeedsFallback": "een container-engine",
     "coding": "Codeerstack",
-    "codingHelp": "Leest <code>AGENTS.md</code> en <code>CLAUDE.md</code> uit <code>assistant/code-workspace</code> in de gegevensmap van Athena, en leest of schrijft daar bestanden. Lezen is vrij; elke schrijfactie toont eerst een kaart Goedkeuren/Weigeren.",
+    "codingHelp": "Leest <code>AGENTS.md</code> en <code>CLAUDE.md</code> uit <code>assistant/code-workspace</code> in de gegevensmap van {{app}}, en leest of schrijft daar bestanden. Lezen is vrij; elke schrijfactie toont eerst een kaart Goedkeuren/Weigeren.",
     "durable": "Duurzame uitvoering (experimenteel)",
     "durableName": "Duurzame uitvoering",
-    "durableHelp": "Legt van elk modelverzoek en elke toolaanroep een checkpoint vast, zodat een onderbroken chat hervat in plaats van betaald werk te herhalen. Vereist pgtask en een Postgres-database (<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>); zonder die verandert het niets. Experimenteel: een crash en hervatting zijn nog niet end-to-end getest.",
+    "durableHelp": "Legt van elk modelverzoek en elke toolaanroep een checkpoint vast, zodat een onderbroken chat hervat in plaats van betaald werk te herhalen. Vereist pgtask en een Postgres-database (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); zonder die verandert het niets. Experimenteel: een crash en hervatting zijn nog niet end-to-end getest.",
     "browser": "Browseragent",
     "browserHelp": "Nog niet beschikbaar: wacht op een browser-use-release die samen met de rest van de server te installeren is. Schakel het uit."
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "Gehoste integraties",
-    "description": "MCP-servers die Athena voor de assistent draait (GitHub, Linear, Notion, …). Elk heeft een versleuteld token, en de acties lopen via je kaart Goedkeuren/Weigeren.",
+    "description": "MCP-servers die {{app}} voor de assistent draait (GitHub, Linear, Notion, …). Elk heeft een versleuteld token, en de acties lopen via je kaart Goedkeuren/Weigeren.",
     "add": "Integratie toevoegen",
     "emptyTitle": "Nog geen integraties",
     "tokenSet": "token ingesteld",
@@ -120,7 +120,7 @@
     "models": "Modellen",
     "modelsDescription": "Waar de modellen van de assistent vandaan komen en welke hij gebruikt.",
     "tools": "Tools",
-    "toolsDescription": "Wat de assistent kan doen naast het beheren van apps, pakketten en bestanden.",
+    "toolsDescription": "Wat de assistent verder kan.",
     "advanced": "Geavanceerd",
     "advancedDescription": "Standaard uit. Elk heeft iets extra's nodig op de server."
   },
@@ -165,22 +165,5 @@
     "token": "Token",
     "tokenPlaceholder": "API-token of OAuth-toegangstoken",
     "tokenHelp": "Leeg gelaten bij bewerken blijft het bewaarde token ongewijzigd."
-  },
-  "setup": {
-    "title": "De AI-assistent instellen",
-    "description": "Optioneel. De assistent beantwoordt vragen over deze server en installeert, met jouw goedkeuring, apps en beheert pakketten en bestanden.",
-    "addHint": "Voeg een cloudprovider met een API-sleutel toe, of een lokale zoals Ollama, LM Studio of llama.cpp.",
-    "couldntConnect": "Verbinden mislukt",
-    "couldntSave": "Het standaardmodel kon niet worden opgeslagen",
-    "connecting": "Verbinden met {{name}}…",
-    "connected": "{{name}} is verbonden",
-    "didntConnect": "{{name}} kon geen verbinding maken",
-    "editProvider": "Provider bewerken",
-    "defaultModel": "Standaardmodel",
-    "defaultModelHelp": "Nieuwe chats starten ermee. Alleen modellen die tools kunnen gebruiken werken met de assistent.",
-    "finish": "Voltooien",
-    "skipModel": "Het standaardmodel overslaan",
-    "skip": "Nu overslaan",
-    "later": "Je kunt dit later wijzigen in Instellingen → AI."
   }
 }

@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "Powłoka",
-    "description": "Pozwól asystentowi prosić o uruchamianie poleceń na tym serwerze, jako użytkownik, na którym działa Athena. Każde polecenie zatwierdzasz przed uruchomieniem, a każde jest zapisywane w dzienniku audytu.",
+    "description": "Pozwól asystentowi prosić o uruchamianie poleceń na tym serwerze, jako użytkownik, na którym działa {{app}}. Każde polecenie zatwierdzasz przed uruchomieniem, a każde jest zapisywane w dzienniku audytu.",
     "enabled": "Powłoka asystenta",
-    "enabledHelp": "Domyślnie wyłączona. Własne narzędzia Athena (aplikacje, pakiety, pliki) jej nie potrzebują.",
+    "enabledHelp": "Domyślnie wyłączone. Własne narzędzia {{app}} tego nie potrzebują.",
     "enabledOn": "Włączono powłokę asystenta",
     "enabledOff": "Wyłączono powłokę asystenta",
     "allowed": "Dozwolone programy",
@@ -78,7 +78,7 @@
     "memoryHelp": "Zachowuje notatki, które czytają późniejsze czaty, np. jak skonfigurowany jest ten serwer. Każdy administrator ma własne. Wyłączenie zachowuje notatki; asystent po prostu przestaje z nich korzystać. Notatki wyglądające na ukryte instrukcje są odrzucane i zapisywane w dzienniku audytu.",
     "web": "Wyszukiwanie w sieci",
     "webHelp": "Przeszukuje sieć przez <exa>Exa</exa> i czyta znalezione strony. Serwer potrzebuje zmiennej środowiskowej <code>EXA_API_KEY</code>, aby wyszukiwanie działało.",
-    "skills": "Umiejętności to instrukcje, które asystent wczytuje, gdy zadanie ich wymaga. Dodaj jedną jako folder z plikiem <code>SKILL.md</code> w <code>assistant/skills</code> wewnątrz folderu danych Athena."
+    "skills": "Umiejętności to instrukcje, które asystent wczytuje, gdy zadanie ich wymaga. Dodaj jedną jako folder z plikiem <code>SKILL.md</code> w <code>assistant/skills</code> wewnątrz folderu danych {{app}}."
   },
   "advanced": {
     "docker": "Piaskownica Docker",
@@ -86,10 +86,10 @@
     "dockerNeeds": "Najpierw {{engine}} musi być gotowy.",
     "dockerNeedsFallback": "silnik kontenerów",
     "coding": "Stos programistyczny",
-    "codingHelp": "Czyta <code>AGENTS.md</code> i <code>CLAUDE.md</code> z <code>assistant/code-workspace</code> w folderze danych Athena oraz czyta i zapisuje tam pliki. Odczyt jest swobodny; każdy zapis najpierw pokazuje kartę Zatwierdź/Odrzuć.",
+    "codingHelp": "Czyta <code>AGENTS.md</code> i <code>CLAUDE.md</code> z <code>assistant/code-workspace</code> w folderze danych {{app}} oraz czyta i zapisuje tam pliki. Odczyt jest swobodny; każdy zapis najpierw pokazuje kartę Zatwierdź/Odrzuć.",
     "durable": "Trwałe wykonywanie (eksperymentalne)",
     "durableName": "Trwałe wykonywanie",
-    "durableHelp": "Tworzy punkt kontrolny przy każdym zapytaniu do modelu i wywołaniu narzędzia, więc przerwany czat wznawia się zamiast powtarzać płatną pracę. Wymaga pgtask i bazy Postgres (<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>); bez nich nic nie zmienia. Eksperymentalne: awaria i wznowienie nie zostały jeszcze przetestowane od początku do końca.",
+    "durableHelp": "Tworzy punkt kontrolny przy każdym zapytaniu do modelu i wywołaniu narzędzia, więc przerwany czat wznawia się zamiast powtarzać płatną pracę. Wymaga pgtask i bazy Postgres (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); bez nich nic nie zmienia. Eksperymentalne: awaria i wznowienie nie zostały jeszcze przetestowane od początku do końca.",
     "browser": "Agent przeglądarki",
     "browserHelp": "Jeszcze niedostępny: czeka na wydanie browser-use, które instaluje się razem z resztą serwera. Wyłącz go."
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "Hostowane integracje",
-    "description": "Serwery MCP uruchamiane przez Athenę dla asystenta (GitHub, Linear, Notion, …). Każdy ma zaszyfrowany token, a jego akcje przechodzą przez Twoją kartę Zatwierdź/Odrzuć.",
+    "description": "Serwery MCP uruchamiane przez {{app}} dla asystenta (GitHub, Linear, Notion, …). Każdy ma zaszyfrowany token, a jego akcje przechodzą przez Twoją kartę Zatwierdź/Odrzuć.",
     "add": "Dodaj integrację",
     "emptyTitle": "Brak integracji",
     "tokenSet": "token ustawiony",
@@ -120,7 +120,7 @@
     "models": "Modele",
     "modelsDescription": "Skąd pochodzą modele asystenta i których używa.",
     "tools": "Narzędzia",
-    "toolsDescription": "Co asystent potrafi poza zarządzaniem aplikacjami, pakietami i plikami.",
+    "toolsDescription": "Co jeszcze potrafi asystent.",
     "advanced": "Zaawansowane",
     "advancedDescription": "Domyślnie wyłączone. Każde wymaga czegoś dodatkowego na serwerze."
   },
@@ -165,22 +165,5 @@
     "token": "Token",
     "tokenPlaceholder": "Token API lub token dostępu OAuth",
     "tokenHelp": "Pozostawiony pusty przy edycji, zapisany token zostaje bez zmian."
-  },
-  "setup": {
-    "title": "Skonfiguruj asystenta AI",
-    "description": "Opcjonalnie. Asystent odpowiada na pytania o ten serwer i, za Twoją zgodą, instaluje aplikacje oraz zarządza pakietami i plikami.",
-    "addHint": "Dodaj dostawcę chmurowego z kluczem API albo lokalnego, jak Ollama, LM Studio lub llama.cpp.",
-    "couldntConnect": "Nie udało się połączyć",
-    "couldntSave": "Nie udało się zapisać modelu domyślnego",
-    "connecting": "Łączenie z {{name}}…",
-    "connected": "{{name}} jest połączony",
-    "didntConnect": "{{name}} nie połączył się",
-    "editProvider": "Edytuj dostawcę",
-    "defaultModel": "Model domyślny",
-    "defaultModelHelp": "Od niego zaczynają nowe czaty. Z asystentem działają tylko modele, które potrafią używać narzędzi.",
-    "finish": "Zakończ",
-    "skipModel": "Pomiń model domyślny",
-    "skip": "Pomiń na razie",
-    "later": "Możesz to później zmienić w Ustawienia → AI."
   }
 }

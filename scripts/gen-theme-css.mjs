@@ -38,7 +38,7 @@ const {
   PRESET_FONTS,
 } = preset
 
-// Everything that isn't a color stays at the preset Athena is built with (b0).
+// Everything that isn't a color stays at the preset this template is built with (b0).
 const FIXED = {
   base: "base",
   style: DEF.style,

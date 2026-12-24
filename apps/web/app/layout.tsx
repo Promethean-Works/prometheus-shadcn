@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import "@workspace/ui/globals.css"
 import { I18nProvider } from "@/components/i18n-provider"
 import { ThemeProvider } from "@/components/theme-provider"
+import { APP } from "@/lib/app"
 import { APPEARANCE_SCRIPT, DEFAULT_ATTRIBUTES } from "@/lib/appearance"
 import { fontVariables } from "@/lib/fonts"
 import { Toaster } from "@workspace/ui/components/toast"
@@ -10,8 +11,8 @@ import { TooltipProvider } from "@workspace/ui/components/tooltip"
 import { cn } from "@workspace/ui/lib/utils"
 
 export const metadata: Metadata = {
-  title: { default: "Template", template: "%s · Template" },
-  description: "Base Next.js + shadcn/ui admin template",
+  title: { default: APP.name, template: `%s · ${APP.name}` },
+  description: APP.description,
 }
 
 export default function RootLayout({

@@ -1,6 +1,6 @@
 {
   "title": "Utilisateurs",
-  "description": "Les personnes qui peuvent se connecter à cet Athena. Les administrateurs peuvent tout modifier ; les utilisateurs peuvent lancer leurs applications, parcourir la boutique, utiliser les fichiers et organiser leur propre tableau de bord.",
+  "description": "Les personnes qui peuvent se connecter à {{app}}. Les administrateurs peuvent tout modifier ; les utilisateurs gèrent uniquement leur compte, leur apparence et leurs discussions.",
   "add": "Ajouter un utilisateur",
   "you": "Vous",
   "created": "Ajouté le {{date}}",
@@ -13,7 +13,7 @@
   "removeFailed": "Impossible de supprimer l'utilisateur",
   "removed": "{{name}} supprimé",
   "removeTitle": "Supprimer {{name}} ?",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "La personne est déconnectée et ne peut plus se connecter. Ses paramètres et discussions sont supprimés.",
   "removeConfirm": "Supprimer",
   "cancel": "Annuler",
   "createTitle": "Ajouter un utilisateur",

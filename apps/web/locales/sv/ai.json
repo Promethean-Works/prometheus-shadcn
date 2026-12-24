@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "Skal",
-    "description": "Låt assistenten be om att få köra kommandon på den här servern, som den användare Athena körs som. Du godkänner varje kommando innan det körs, och varje kommando skrivs till granskningsloggen.",
+    "description": "Låt assistenten be om att få köra kommandon på den här servern, som den användare {{app}} körs som. Du godkänner varje kommando innan det körs, och varje kommando skrivs till granskningsloggen.",
     "enabled": "Assistentskal",
-    "enabledHelp": "Av som standard. Athenas egna verktyg (appar, paket, filer) behöver det inte.",
+    "enabledHelp": "Avstängt som standard. {{app}}s egna verktyg behöver det inte.",
     "enabledOn": "Assistentskalet slogs på",
     "enabledOff": "Assistentskalet stängdes av",
     "allowed": "Tillåtna program",
@@ -78,7 +78,7 @@
     "memoryHelp": "Sparar anteckningar som senare chattar läser, till exempel hur den här servern är konfigurerad. Varje administratör har sina egna. Om du stänger av det finns anteckningarna kvar; assistenten slutar bara använda dem. Anteckningar som ser ut som dolda instruktioner avvisas och skrivs till granskningsloggen.",
     "web": "Webbsökning",
     "webHelp": "Söker på webben med <exa>Exa</exa> och läser sidorna den hittar. Servern behöver en miljövariabel <code>EXA_API_KEY</code> innan någon sökning fungerar.",
-    "skills": "Färdigheter är instruktioner som assistenten läser in när en uppgift kräver dem. Lägg till en som en mapp med en <code>SKILL.md</code>-fil i <code>assistant/skills</code> i Athenas datamapp."
+    "skills": "Färdigheter är instruktioner som assistenten läser in när en uppgift kräver dem. Lägg till en som en mapp med en <code>SKILL.md</code>-fil i <code>assistant/skills</code> i {{app}}s datamapp."
   },
   "advanced": {
     "docker": "Docker-sandlåda",
@@ -86,10 +86,10 @@
     "dockerNeeds": "Kräver att {{engine}} är redo först.",
     "dockerNeedsFallback": "en behållarmotor",
     "coding": "Kodningsstack",
-    "codingHelp": "Läser <code>AGENTS.md</code> och <code>CLAUDE.md</code> från <code>assistant/code-workspace</code> i Athenas datamapp, och läser eller skriver filer där. Att läsa är gratis; varje skrivning visar först ett Godkänn/Neka-kort.",
+    "codingHelp": "Läser <code>AGENTS.md</code> och <code>CLAUDE.md</code> från <code>assistant/code-workspace</code> i {{app}}s datamapp, och läser eller skriver filer där. Att läsa är gratis; varje skrivning visar först ett Godkänn/Neka-kort.",
     "durable": "Beständig körning (experimentell)",
     "durableName": "Beständig körning",
-    "durableHelp": "Sparar kontrollpunkter för varje modellförfrågan och verktygsanrop, så att en avbruten chatt återupptas i stället för att upprepa betalt arbete. Kräver pgtask och en Postgres-databas (<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>); utan dem ändras inget. Experimentell: en krasch och återupptagning har inte testats från början till slut än.",
+    "durableHelp": "Sparar kontrollpunkter för varje modellförfrågan och verktygsanrop, så att en avbruten chatt återupptas i stället för att upprepa betalt arbete. Kräver pgtask och en Postgres-databas (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); utan dem ändras inget. Experimentell: en krasch och återupptagning har inte testats från början till slut än.",
     "browser": "Webbläsaragent",
     "browserHelp": "Inte tillgänglig än: den väntar på en browser-use-version som kan installeras tillsammans med resten av servern. Håll den avstängd."
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "Värdbaserade integrationer",
-    "description": "MCP-servrar som Athena kör åt assistenten (GitHub, Linear, Notion, …). Varje har en krypterad token, och dess åtgärder går via ditt Godkänn/Neka-kort.",
+    "description": "MCP-servrar som {{app}} kör åt assistenten (GitHub, Linear, Notion, …). Varje har en krypterad token, och dess åtgärder går via ditt Godkänn/Neka-kort.",
     "add": "Lägg till integration",
     "emptyTitle": "Inga integrationer än",
     "tokenSet": "token inställd",
@@ -120,7 +120,7 @@
     "models": "Modeller",
     "modelsDescription": "Var assistentens modeller kommer ifrån och vilka den använder.",
     "tools": "Verktyg",
-    "toolsDescription": "Det assistenten kan göra utöver att hantera appar, paket och filer.",
+    "toolsDescription": "Vad assistenten mer kan göra.",
     "advanced": "Avancerat",
     "advancedDescription": "Av som standard. Var och en kräver något extra på servern."
   },
@@ -165,22 +165,5 @@
     "token": "Token",
     "tokenPlaceholder": "API-token eller OAuth-åtkomsttoken",
     "tokenHelp": "Om den lämnas tom vid redigering behålls den lagrade token oförändrad."
-  },
-  "setup": {
-    "title": "Ställ in AI-assistenten",
-    "description": "Valfritt. Assistenten svarar på frågor om den här servern och installerar, med ditt godkännande, appar och hanterar paket och filer.",
-    "addHint": "Lägg till en molnleverantör med en API-nyckel, eller en lokal som Ollama, LM Studio eller llama.cpp.",
-    "couldntConnect": "Det gick inte att ansluta",
-    "couldntSave": "Det gick inte att spara standardmodellen",
-    "connecting": "Ansluter till {{name}}…",
-    "connected": "{{name}} är ansluten",
-    "didntConnect": "{{name}} kunde inte ansluta",
-    "editProvider": "Redigera leverantör",
-    "defaultModel": "Standardmodell",
-    "defaultModelHelp": "Nya chattar startar med den. Bara modeller som kan använda verktyg fungerar med assistenten.",
-    "finish": "Slutför",
-    "skipModel": "Hoppa över standardmodellen",
-    "skip": "Hoppa över för nu",
-    "later": "Du kan ändra detta senare under Inställningar → AI."
   }
 }

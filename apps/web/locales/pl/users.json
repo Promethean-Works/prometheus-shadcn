@@ -1,6 +1,6 @@
 {
   "title": "Użytkownicy",
-  "description": "Osoby, które mogą się zalogować do tej instancji Athena. Administratorzy mogą zmieniać wszystko; użytkownicy mogą uruchamiać swoje aplikacje, przeglądać sklep, korzystać z plików i układać własny pulpit.",
+  "description": "Osoby, które mogą zalogować się do {{app}}. Administratorzy mogą zmieniać wszystko; użytkownicy zarządzają tylko własnym kontem, wyglądem i czatami.",
   "add": "Dodaj użytkownika",
   "you": "Ty",
   "created": "Dodano {{date}}",
@@ -13,7 +13,7 @@
   "removeFailed": "Nie udało się usunąć użytkownika",
   "removed": "Usunięto użytkownika {{name}}",
   "removeTitle": "Usunąć użytkownika {{name}}?",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "Ta osoba zostanie wylogowana i nie będzie mogła się ponownie zalogować. Jej ustawienia i czaty zostaną usunięte.",
   "removeConfirm": "Usuń",
   "cancel": "Anuluj",
   "createTitle": "Dodaj użytkownika",

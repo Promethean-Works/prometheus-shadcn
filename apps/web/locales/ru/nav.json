@@ -1,25 +1,12 @@
 {
   "dashboard": "Панель",
-  "apps": "Приложения",
-  "store": "Магазин",
-  "packages": "Пакеты",
-  "automation": "Автоматизация",
   "files": "Файлы",
-  "networkShares": "Сетевые папки",
   "cloud": "Облако",
   "containers": "Контейнеры",
-  "terminal": "Терминал",
   "assistant": "Ассистент",
-  "backups": "Резервные копии",
   "settings": "Настройки",
   "help": "Справка",
   "roleAdmin": "Администратор",
   "roleUser": "Пользователь",
-  "tunnelAddress": "Адрес туннеля",
-  "restartAthena": "Перезапустить Athena",
-  "logOut": "Выйти",
-  "adminOnly": {
-    "title": "Только для администраторов",
-    "description": "Если это нужно, обратитесь к администратору."
-  }
+  "logOut": "Выйти"
 }

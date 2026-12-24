@@ -38,5 +38,9 @@ Copy this directory, then:
 
 1. `pnpm install`
 2. `pnpm dev`
-3. Customize `apps/web/components/nav.ts`, `app/(app)/layout.tsx`, and the locales.
-4. Add shadcn components as needed: `pnpm dlx shadcn@latest add <name> -c apps/web`
+3. Set the app's name, slug, description and GitHub repo in
+   `apps/server/src/prometheus/app.json`. The slug names the data folder, database, cookie
+   and environment variables; `{{app}}` in a translation becomes the name.
+4. Replace the logo in `apps/web/components/logo.tsx` and `apps/web/app/icon.svg`.
+5. Customize `apps/web/components/nav.ts`, `app/(app)/layout.tsx`, and the locales.
+6. Add shadcn components as needed: `pnpm dlx shadcn@latest add <name> -c apps/web`

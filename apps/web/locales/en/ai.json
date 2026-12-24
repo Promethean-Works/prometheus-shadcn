@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "Shell",
-    "description": "Let the assistant ask to run commands on this server, as the user Athena runs as. You approve every command before it runs, and each one is written to the audit log.",
+    "description": "Let the assistant ask to run commands on this server, as the user {{app}} runs as. You approve every command before it runs, and each one is written to the audit log.",
     "enabled": "Assistant shell",
-    "enabledHelp": "Off by default. Athena's own tools (apps, packages, files) don't need it.",
+    "enabledHelp": "Off by default. {{app}}'s own tools don't need it.",
     "enabledOn": "Assistant shell turned on",
     "enabledOff": "Assistant shell turned off",
     "allowed": "Allowed programs",
@@ -78,7 +78,7 @@
     "memoryHelp": "Keeps notes that later chats read, such as how this server is set up. Each admin has their own. Turning it off keeps the notes; the assistant just stops using them. Notes that look like hidden instructions are refused and written to the audit log.",
     "web": "Web research",
     "webHelp": "Searches the web with <exa>Exa</exa> and reads the pages it finds. The server needs an <code>EXA_API_KEY</code> environment variable before any search works.",
-    "skills": "Skills are instructions the assistant loads when a task needs them. Add one as a folder with a <code>SKILL.md</code> file in <code>assistant/skills</code> inside Athena's data folder."
+    "skills": "Skills are instructions the assistant loads when a task needs them. Add one as a folder with a <code>SKILL.md</code> file in <code>assistant/skills</code> inside {{app}}'s data folder."
   },
   "advanced": {
     "docker": "Docker sandbox",
@@ -86,10 +86,10 @@
     "dockerNeeds": "Needs {{engine}} ready first.",
     "dockerNeedsFallback": "a container engine",
     "coding": "Coding stack",
-    "codingHelp": "Reads <code>AGENTS.md</code> and <code>CLAUDE.md</code> from <code>assistant/code-workspace</code> in Athena's data folder, and reads or writes files there. Reading is free; every write shows an Approve/Deny card first.",
+    "codingHelp": "Reads <code>AGENTS.md</code> and <code>CLAUDE.md</code> from <code>assistant/code-workspace</code> in {{app}}'s data folder, and reads or writes files there. Reading is free; every write shows an Approve/Deny card first.",
     "durable": "Durable execution (experimental)",
     "durableName": "Durable execution",
-    "durableHelp": "Checkpoints each model request and tool call, so an interrupted chat resumes instead of repeating paid work. Needs pgtask and a Postgres database (<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>); without them it changes nothing. Experimental: a crash and resume hasn't been tested end to end yet.",
+    "durableHelp": "Checkpoints each model request and tool call, so an interrupted chat resumes instead of repeating paid work. Needs pgtask and a Postgres database (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); without them it changes nothing. Experimental: a crash and resume hasn't been tested end to end yet.",
     "browser": "Browser agent",
     "browserHelp": "Not available yet: it waits for a browser-use release that installs alongside the rest of the server. Turn it off."
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "Hosted integrations",
-    "description": "MCP servers Athena runs for the assistant (GitHub, Linear, Notion, …). Each has an encrypted token, and its actions go through your Approve/Deny card.",
+    "description": "MCP servers {{app}} runs for the assistant (GitHub, Linear, Notion, …). Each has an encrypted token, and its actions go through your Approve/Deny card.",
     "add": "Add integration",
     "emptyTitle": "No integrations yet",
     "tokenSet": "token set",
@@ -120,7 +120,7 @@
     "models": "Models",
     "modelsDescription": "Where the assistant's models come from and which ones it uses.",
     "tools": "Tools",
-    "toolsDescription": "What the assistant can do besides managing apps, packages and files.",
+    "toolsDescription": "What else the assistant can do.",
     "advanced": "Advanced",
     "advancedDescription": "Off by default. Each one needs something extra on the server."
   },
@@ -165,22 +165,5 @@
     "token": "Token",
     "tokenPlaceholder": "API token or OAuth access token",
     "tokenHelp": "Left empty when editing, the stored token is kept unchanged."
-  },
-  "setup": {
-    "title": "Set up the AI assistant",
-    "description": "Optional. The assistant answers questions about this server and, with your approval, installs apps and manages packages and files.",
-    "addHint": "Add a cloud provider with an API key, or a local one such as Ollama, LM Studio or llama.cpp.",
-    "couldntConnect": "Couldn't connect",
-    "couldntSave": "Couldn't save the default model",
-    "connecting": "Connecting to {{name}}…",
-    "connected": "{{name}} is connected",
-    "didntConnect": "{{name}} didn't connect",
-    "editProvider": "Edit provider",
-    "defaultModel": "Default model",
-    "defaultModelHelp": "New chats start with it. Only models that can use tools work with the assistant.",
-    "finish": "Finish",
-    "skipModel": "Skip the default model",
-    "skip": "Skip for now",
-    "later": "You can change this later in Settings → AI."
   }
 }

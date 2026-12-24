@@ -1,25 +1,12 @@
 {
   "dashboard": "Översikt",
-  "apps": "Appar",
-  "store": "Butik",
-  "packages": "Paket",
-  "automation": "Automation",
   "files": "Filer",
-  "networkShares": "Nätverksdelningar",
   "cloud": "Moln",
   "containers": "Behållare",
-  "terminal": "Terminal",
   "assistant": "Assistent",
-  "backups": "Säkerhetskopior",
   "settings": "Inställningar",
   "help": "Hjälp",
   "roleAdmin": "Administratör",
   "roleUser": "Användare",
-  "tunnelAddress": "Tunneladress",
-  "restartAthena": "Starta om Athena",
-  "logOut": "Logga ut",
-  "adminOnly": {
-    "title": "Bara för administratörer",
-    "description": "Fråga en administratör om du behöver det här."
-  }
+  "logOut": "Logga ut"
 }

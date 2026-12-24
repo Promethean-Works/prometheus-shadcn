@@ -50,7 +50,7 @@ def _private(path: Path) -> None:
             mode = path.parent.stat().st_mode & 0o777
             if mode & 0o077:
                 log.warning(
-                    "Prometheus data folder %s can be read by other users (mode %o). "
+                    "Data folder %s can be read by other users (mode %o). "
                     "Consider restricting it with chmod 700.",
                     path.parent,
                     mode,

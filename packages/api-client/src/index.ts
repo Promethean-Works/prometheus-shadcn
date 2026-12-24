@@ -1,5 +1,5 @@
 /**
- * Lightweight typed fetch client for the Athena backend.
+ * Lightweight typed fetch client for the app's backend.
  *
  * Same-origin: in production FastAPI serves the UI, and in development
  * `next dev` proxies /api to the server.

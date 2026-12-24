@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "Shell",
-    "description": "Der Assistent darf anfragen, Befehle auf diesem Server auszuführen, als der Benutzer, unter dem Athena läuft. Du genehmigst jeden Befehl, bevor er läuft, und jeder wird im Audit-Log festgehalten.",
+    "description": "Der Assistent darf anfragen, Befehle auf diesem Server auszuführen, als der Benutzer, unter dem {{app}} läuft. Du genehmigst jeden Befehl, bevor er läuft, und jeder wird im Audit-Log festgehalten.",
     "enabled": "Assistenten-Shell",
-    "enabledHelp": "Standardmäßig aus. Athenas eigene Tools (Apps, Pakete, Dateien) brauchen sie nicht.",
+    "enabledHelp": "Standardmäßig aus. Die eigenen Werkzeuge von {{app}} brauchen es nicht.",
     "enabledOn": "Assistenten-Shell eingeschaltet",
     "enabledOff": "Assistenten-Shell ausgeschaltet",
     "allowed": "Erlaubte Programme",
@@ -78,7 +78,7 @@
     "memoryHelp": "Führt Notizen, die spätere Chats lesen, etwa wie dieser Server eingerichtet ist. Jeder Admin hat seine eigenen. Beim Ausschalten bleiben die Notizen erhalten; der Assistent nutzt sie nur nicht mehr. Notizen, die wie versteckte Anweisungen aussehen, werden abgelehnt und im Audit-Log festgehalten.",
     "web": "Web-Recherche",
     "webHelp": "Durchsucht das Web mit <exa>Exa</exa> und liest die gefundenen Seiten. Der Server braucht die Umgebungsvariable <code>EXA_API_KEY</code>, bevor eine Suche funktioniert.",
-    "skills": "Skills sind Anweisungen, die der Assistent lädt, wenn eine Aufgabe sie braucht. Füge einen als Ordner mit einer <code>SKILL.md</code>-Datei in <code>assistant/skills</code> im Datenordner von Athena hinzu."
+    "skills": "Skills sind Anweisungen, die der Assistent lädt, wenn eine Aufgabe sie braucht. Füge einen als Ordner mit einer <code>SKILL.md</code>-Datei in <code>assistant/skills</code> im Datenordner von {{app}} hinzu."
   },
   "advanced": {
     "docker": "Docker-Sandbox",
@@ -86,10 +86,10 @@
     "dockerNeeds": "Benötigt zuerst eine bereite {{engine}}.",
     "dockerNeedsFallback": "eine Container-Engine",
     "coding": "Coding-Stack",
-    "codingHelp": "Liest <code>AGENTS.md</code> und <code>CLAUDE.md</code> aus <code>assistant/code-workspace</code> im Datenordner von Athena und liest oder schreibt dort Dateien. Lesen ist frei; jedes Schreiben zeigt zuerst eine Genehmigen/Ablehnen-Karte.",
+    "codingHelp": "Liest <code>AGENTS.md</code> und <code>CLAUDE.md</code> aus <code>assistant/code-workspace</code> im Datenordner von {{app}} und liest oder schreibt dort Dateien. Lesen ist frei; jedes Schreiben zeigt zuerst eine Genehmigen/Ablehnen-Karte.",
     "durable": "Dauerhafte Ausführung (experimentell)",
     "durableName": "Dauerhafte Ausführung",
-    "durableHelp": "Legt für jede Modellanfrage und jeden Tool-Aufruf einen Checkpoint an, damit ein unterbrochener Chat fortgesetzt wird, statt bezahlte Arbeit zu wiederholen. Benötigt pgtask und eine Postgres-Datenbank (<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>); ohne sie ändert sich nichts. Experimentell: Absturz und Fortsetzung wurden noch nicht durchgängig getestet.",
+    "durableHelp": "Legt für jede Modellanfrage und jeden Tool-Aufruf einen Checkpoint an, damit ein unterbrochener Chat fortgesetzt wird, statt bezahlte Arbeit zu wiederholen. Benötigt pgtask und eine Postgres-Datenbank (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); ohne sie ändert sich nichts. Experimentell: Absturz und Fortsetzung wurden noch nicht durchgängig getestet.",
     "browser": "Browser-Agent",
     "browserHelp": "Noch nicht verfügbar: Er wartet auf ein browser-use-Release, das sich zusammen mit dem Rest des Servers installieren lässt. Schalte ihn aus."
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "Gehostete Integrationen",
-    "description": "MCP-Server, die Athena für den Assistenten betreibt (GitHub, Linear, Notion, …). Jeder hat ein verschlüsseltes Token, und seine Aktionen laufen über deine Genehmigen/Ablehnen-Karte.",
+    "description": "MCP-Server, die {{app}} für den Assistenten betreibt (GitHub, Linear, Notion, …). Jeder hat ein verschlüsseltes Token, und seine Aktionen laufen über deine Genehmigen/Ablehnen-Karte.",
     "add": "Integration hinzufügen",
     "emptyTitle": "Noch keine Integrationen",
     "tokenSet": "Token gesetzt",
@@ -120,7 +120,7 @@
     "models": "Modelle",
     "modelsDescription": "Woher die Modelle des Assistenten kommen und welche er nutzt.",
     "tools": "Tools",
-    "toolsDescription": "Was der Assistent außer der Verwaltung von Apps, Paketen und Dateien tun kann.",
+    "toolsDescription": "Was der Assistent sonst noch kann.",
     "advanced": "Erweitert",
     "advancedDescription": "Standardmäßig aus. Jedes braucht etwas Zusätzliches auf dem Server."
   },
@@ -165,22 +165,5 @@
     "token": "Token",
     "tokenPlaceholder": "API-Token oder OAuth-Zugriffstoken",
     "tokenHelp": "Bleibt das Feld beim Bearbeiten leer, wird das gespeicherte Token unverändert behalten."
-  },
-  "setup": {
-    "title": "KI-Assistenten einrichten",
-    "description": "Optional. Der Assistent beantwortet Fragen zu diesem Server und installiert mit deiner Genehmigung Apps und verwaltet Pakete und Dateien.",
-    "addHint": "Füge einen Cloud-Anbieter mit API-Schlüssel hinzu oder einen lokalen wie Ollama, LM Studio oder llama.cpp.",
-    "couldntConnect": "Verbindung nicht möglich",
-    "couldntSave": "Standardmodell konnte nicht gespeichert werden",
-    "connecting": "Verbindung zu {{name}} wird hergestellt…",
-    "connected": "{{name}} ist verbunden",
-    "didntConnect": "{{name}} hat keine Verbindung hergestellt",
-    "editProvider": "Anbieter bearbeiten",
-    "defaultModel": "Standardmodell",
-    "defaultModelHelp": "Neue Chats starten damit. Nur Modelle, die Tools nutzen können, funktionieren mit dem Assistenten.",
-    "finish": "Fertig",
-    "skipModel": "Standardmodell überspringen",
-    "skip": "Vorerst überspringen",
-    "later": "Du kannst das später unter Einstellungen → KI ändern."
   }
 }

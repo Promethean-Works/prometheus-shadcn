@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "Shell",
-    "description": "Izinkan asisten meminta menjalankan perintah di server ini, sebagai pengguna yang menjalankan Athena. Anda menyetujui setiap perintah sebelum dijalankan, dan masing-masing dicatat di log audit.",
+    "description": "Izinkan asisten meminta menjalankan perintah di server ini, sebagai pengguna yang menjalankan {{app}}. Anda menyetujui setiap perintah sebelum dijalankan, dan masing-masing dicatat di log audit.",
     "enabled": "Shell asisten",
-    "enabledHelp": "Nonaktif secara bawaan. Alat Athena sendiri (aplikasi, paket, file) tidak memerlukannya.",
+    "enabledHelp": "Nonaktif secara default. Alat bawaan {{app}} tidak memerlukannya.",
     "enabledOn": "Shell asisten diaktifkan",
     "enabledOff": "Shell asisten dinonaktifkan",
     "allowed": "Program yang diizinkan",
@@ -78,7 +78,7 @@
     "memoryHelp": "Menyimpan catatan yang dibaca obrolan berikutnya, seperti cara server ini disiapkan. Setiap admin punya sendiri. Menonaktifkannya tetap menyimpan catatan; asisten hanya berhenti memakainya. Catatan yang tampak seperti instruksi tersembunyi ditolak dan dicatat di log audit.",
     "web": "Riset web",
     "webHelp": "Mencari di web dengan <exa>Exa</exa> dan membaca halaman yang ditemukan. Server memerlukan variabel lingkungan <code>EXA_API_KEY</code> sebelum pencarian apa pun berfungsi.",
-    "skills": "Skill adalah instruksi yang dimuat asisten saat tugas memerlukannya. Tambahkan satu sebagai folder berisi file <code>SKILL.md</code> di <code>assistant/skills</code> dalam folder data Athena."
+    "skills": "Skill adalah instruksi yang dimuat asisten saat tugas memerlukannya. Tambahkan satu sebagai folder berisi file <code>SKILL.md</code> di <code>assistant/skills</code> dalam folder data {{app}}."
   },
   "advanced": {
     "docker": "Sandbox Docker",
@@ -86,10 +86,10 @@
     "dockerNeeds": "Memerlukan {{engine}} siap terlebih dahulu.",
     "dockerNeedsFallback": "mesin kontainer",
     "coding": "Stack coding",
-    "codingHelp": "Membaca <code>AGENTS.md</code> dan <code>CLAUDE.md</code> dari <code>assistant/code-workspace</code> di folder data Athena, dan membaca atau menulis file di sana. Membaca gratis; setiap penulisan menampilkan kartu Setujui/Tolak terlebih dahulu.",
+    "codingHelp": "Membaca <code>AGENTS.md</code> dan <code>CLAUDE.md</code> dari <code>assistant/code-workspace</code> di folder data {{app}}, dan membaca atau menulis file di sana. Membaca gratis; setiap penulisan menampilkan kartu Setujui/Tolak terlebih dahulu.",
     "durable": "Eksekusi tahan lama (eksperimental)",
     "durableName": "Eksekusi tahan lama",
-    "durableHelp": "Membuat checkpoint pada setiap permintaan model dan panggilan alat, sehingga obrolan yang terputus dilanjutkan, bukan mengulang pekerjaan berbayar. Memerlukan pgtask dan database Postgres (<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>); tanpa keduanya tidak mengubah apa pun. Eksperimental: crash dan pemulihan belum diuji secara menyeluruh.",
+    "durableHelp": "Membuat checkpoint pada setiap permintaan model dan panggilan alat, sehingga obrolan yang terputus dilanjutkan, bukan mengulang pekerjaan berbayar. Memerlukan pgtask dan database Postgres (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); tanpa keduanya tidak mengubah apa pun. Eksperimental: crash dan pemulihan belum diuji secara menyeluruh.",
     "browser": "Agen browser",
     "browserHelp": "Belum tersedia: menunggu rilis browser-use yang dapat dipasang bersama bagian server lainnya. Biarkan nonaktif."
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "Integrasi terhosting",
-    "description": "Server MCP yang dijalankan Athena untuk asisten (GitHub, Linear, Notion, …). Masing-masing punya token terenkripsi, dan aksinya melalui kartu Setujui/Tolak Anda.",
+    "description": "Server MCP yang dijalankan {{app}} untuk asisten (GitHub, Linear, Notion, …). Masing-masing punya token terenkripsi, dan aksinya melalui kartu Setujui/Tolak Anda.",
     "add": "Tambah integrasi",
     "emptyTitle": "Belum ada integrasi",
     "tokenSet": "token diatur",
@@ -120,7 +120,7 @@
     "models": "Model",
     "modelsDescription": "Asal model asisten dan mana yang dipakai.",
     "tools": "Alat",
-    "toolsDescription": "Yang dapat dilakukan asisten selain mengelola aplikasi, paket, dan file.",
+    "toolsDescription": "Apa lagi yang bisa dilakukan asisten.",
     "advanced": "Lanjutan",
     "advancedDescription": "Nonaktif secara bawaan. Masing-masing memerlukan sesuatu tambahan di server."
   },
@@ -165,22 +165,5 @@
     "token": "Token",
     "tokenPlaceholder": "Token API atau token akses OAuth",
     "tokenHelp": "Jika dikosongkan saat mengedit, token tersimpan tidak diubah."
-  },
-  "setup": {
-    "title": "Siapkan asisten AI",
-    "description": "Opsional. Asisten menjawab pertanyaan tentang server ini dan, dengan persetujuan Anda, memasang aplikasi serta mengelola paket dan file.",
-    "addHint": "Tambahkan penyedia cloud dengan kunci API, atau yang lokal seperti Ollama, LM Studio, atau llama.cpp.",
-    "couldntConnect": "Tidak dapat terhubung",
-    "couldntSave": "Tidak dapat menyimpan model bawaan",
-    "connecting": "Menghubungkan ke {{name}}…",
-    "connected": "{{name}} terhubung",
-    "didntConnect": "{{name}} tidak terhubung",
-    "editProvider": "Edit penyedia",
-    "defaultModel": "Model bawaan",
-    "defaultModelHelp": "Obrolan baru dimulai dengannya. Hanya model yang dapat memakai alat yang berfungsi dengan asisten.",
-    "finish": "Selesai",
-    "skipModel": "Lewati model bawaan",
-    "skip": "Lewati untuk sekarang",
-    "later": "Anda dapat mengubahnya nanti di Pengaturan → AI."
   }
 }

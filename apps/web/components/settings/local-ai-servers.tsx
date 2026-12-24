@@ -20,7 +20,7 @@ export type LocalAiServer = { capability: Capability; kind: ProviderKind }
 /**
  * Local AI servers detected on this host and answering (`ai.ollama` and
  * `ai.local.*` in the capability manifest), each with the provider kind that
- * talks to it. A server Athena couldn't name has the "openai-compatible" kind.
+ * talks to it. A server that couldn't be named has the "openai-compatible" kind.
  */
 export function useLocalAiServers(kinds: ProviderKind[]): LocalAiServer[] {
   const { manifest } = useCapabilities()
@@ -55,7 +55,7 @@ export function editingFor(server: LocalAiServer): ProviderEditing {
   return {
     kind,
     values: capability.endpoint ? { base_url: capability.endpoint } : undefined,
-    // A server Athena couldn't name: "OpenAI-compatible server on port 8000".
+    // A server that couldn't be named: "OpenAI-compatible server on port 8000".
     name: kind.id === "openai-compatible" ? capability.label : undefined,
   }
 }

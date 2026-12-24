@@ -19,6 +19,7 @@ from prometheus.auth.service import LoginThrottle
 from prometheus.config import Settings as SettingsConfig
 from prometheus.crypto import SecretBox
 from prometheus.db import create_database
+from prometheus.identity import APP
 
 log = logging.getLogger(__name__)
 
@@ -33,7 +34,7 @@ def create_app(settings: SettingsConfig | None = None) -> FastAPI:
     config = settings or SettingsConfig()
 
     app = FastAPI(
-        title="Prometheus",
+        title=APP.name,
         version=__version__,
         lifespan=lifespan,
     )

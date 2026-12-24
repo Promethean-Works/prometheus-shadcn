@@ -1,6 +1,7 @@
 import i18n from "i18next"
 import { initReactI18next } from "react-i18next"
 
+import { APP } from "@/lib/app"
 import en from "@/locales/en"
 
 /**
@@ -99,7 +100,10 @@ void i18n.use(initReactI18next).init({
   defaultNS: "common",
   ns: Object.keys(en),
   resources: { en },
-  interpolation: { escapeValue: false }, // React escapes
+  interpolation: {
+    escapeValue: false, // React escapes
+    defaultVariables: { app: APP.name, env: APP.envPrefix },
+  },
   returnNull: false,
 })
 

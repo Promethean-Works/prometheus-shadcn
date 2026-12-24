@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "Shell",
-    "description": "Permet à l'assistant de demander à exécuter des commandes sur ce serveur, avec l'utilisateur sous lequel Athena s'exécute. Vous approuvez chaque commande avant son exécution, et chacune est inscrite dans le journal d'audit.",
+    "description": "Permet à l'assistant de demander à exécuter des commandes sur ce serveur, avec l'utilisateur sous lequel {{app}} s'exécute. Vous approuvez chaque commande avant son exécution, et chacune est inscrite dans le journal d'audit.",
     "enabled": "Shell de l'assistant",
-    "enabledHelp": "Désactivé par défaut. Les outils propres à Athena (apps, paquets, fichiers) n'en ont pas besoin.",
+    "enabledHelp": "Désactivé par défaut. Les outils propres à {{app}} n'en ont pas besoin.",
     "enabledOn": "Shell de l'assistant activé",
     "enabledOff": "Shell de l'assistant désactivé",
     "allowed": "Programmes autorisés",
@@ -78,7 +78,7 @@
     "memoryHelp": "Conserve des notes lues par les discussions suivantes, par exemple la configuration de ce serveur. Chaque administrateur a les siennes. La désactiver conserve les notes ; l'assistant cesse simplement de les utiliser. Les notes qui ressemblent à des instructions cachées sont refusées et inscrites dans le journal d'audit.",
     "web": "Recherche sur le web",
     "webHelp": "Recherche sur le web avec <exa>Exa</exa> et lit les pages trouvées. Le serveur a besoin d'une variable d'environnement <code>EXA_API_KEY</code> pour que la recherche fonctionne.",
-    "skills": "Les skills sont des instructions que l'assistant charge quand une tâche en a besoin. Ajoutez-en une sous forme de dossier contenant un fichier <code>SKILL.md</code> dans <code>assistant/skills</code>, à l'intérieur du dossier de données d'Athena."
+    "skills": "Les skills sont des instructions que l'assistant charge quand une tâche en a besoin. Ajoutez-en une sous forme de dossier contenant un fichier <code>SKILL.md</code> dans <code>assistant/skills</code>, à l'intérieur du dossier de données d'{{app}}."
   },
   "advanced": {
     "docker": "Bac à sable Docker",
@@ -86,10 +86,10 @@
     "dockerNeeds": "Nécessite que {{engine}} soit prêt.",
     "dockerNeedsFallback": "un moteur de conteneurs",
     "coding": "Pile de développement",
-    "codingHelp": "Lit <code>AGENTS.md</code> et <code>CLAUDE.md</code> depuis <code>assistant/code-workspace</code> dans le dossier de données d'Athena, et y lit ou écrit des fichiers. La lecture est libre ; chaque écriture affiche d'abord une carte Approuver/Refuser.",
+    "codingHelp": "Lit <code>AGENTS.md</code> et <code>CLAUDE.md</code> depuis <code>assistant/code-workspace</code> dans le dossier de données d'{{app}}, et y lit ou écrit des fichiers. La lecture est libre ; chaque écriture affiche d'abord une carte Approuver/Refuser.",
     "durable": "Exécution durable (expérimental)",
     "durableName": "Exécution durable",
-    "durableHelp": "Enregistre un point de reprise à chaque requête de modèle et appel d'outil, pour qu'une discussion interrompue reprenne au lieu de refaire un travail payant. Nécessite pgtask et une base Postgres (<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>) ; sans eux, rien ne change. Expérimental : un plantage suivi d'une reprise n'a pas encore été testé de bout en bout.",
+    "durableHelp": "Enregistre un point de reprise à chaque requête de modèle et appel d'outil, pour qu'une discussion interrompue reprenne au lieu de refaire un travail payant. Nécessite pgtask et une base Postgres (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>) ; sans eux, rien ne change. Expérimental : un plantage suivi d'une reprise n'a pas encore été testé de bout en bout.",
     "browser": "Agent navigateur",
     "browserHelp": "Pas encore disponible : il attend une version de browser-use qui s'installe avec le reste du serveur. Laissez-le désactivé."
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "Intégrations hébergées",
-    "description": "Serveurs MCP qu'Athena exécute pour l'assistant (GitHub, Linear, Notion, …). Chacun a un jeton chiffré, et ses actions passent par votre carte Approuver/Refuser.",
+    "description": "Serveurs MCP qu'{{app}} exécute pour l'assistant (GitHub, Linear, Notion, …). Chacun a un jeton chiffré, et ses actions passent par votre carte Approuver/Refuser.",
     "add": "Ajouter une intégration",
     "emptyTitle": "Aucune intégration pour l'instant",
     "tokenSet": "jeton défini",
@@ -120,7 +120,7 @@
     "models": "Modèles",
     "modelsDescription": "D'où viennent les modèles de l'assistant et lesquels il utilise.",
     "tools": "Outils",
-    "toolsDescription": "Ce que l'assistant peut faire en plus de gérer les apps, les paquets et les fichiers.",
+    "toolsDescription": "Ce que l'assistant peut faire d'autre.",
     "advanced": "Avancé",
     "advancedDescription": "Désactivé par défaut. Chaque option nécessite quelque chose de plus sur le serveur."
   },
@@ -165,22 +165,5 @@
     "token": "Jeton",
     "tokenPlaceholder": "Jeton d'API ou jeton d'accès OAuth",
     "tokenHelp": "Laissé vide lors de la modification, le jeton enregistré reste inchangé."
-  },
-  "setup": {
-    "title": "Configurer l'assistant IA",
-    "description": "Facultatif. L'assistant répond aux questions sur ce serveur et, avec votre approbation, installe des apps et gère les paquets et les fichiers.",
-    "addHint": "Ajoutez un fournisseur cloud avec une clé d'API, ou un fournisseur local comme Ollama, LM Studio ou llama.cpp.",
-    "couldntConnect": "Connexion impossible",
-    "couldntSave": "Impossible d'enregistrer le modèle par défaut",
-    "connecting": "Connexion à {{name}}…",
-    "connected": "{{name}} est connecté",
-    "didntConnect": "{{name}} n'a pas pu se connecter",
-    "editProvider": "Modifier le fournisseur",
-    "defaultModel": "Modèle par défaut",
-    "defaultModelHelp": "Les nouvelles discussions démarrent avec lui. Seuls les modèles capables d'utiliser des outils fonctionnent avec l'assistant.",
-    "finish": "Terminer",
-    "skipModel": "Ignorer le modèle par défaut",
-    "skip": "Passer pour l'instant",
-    "later": "Vous pourrez le modifier plus tard dans Paramètres → IA."
   }
 }

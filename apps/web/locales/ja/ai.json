@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "シェル",
-    "description": "Athena の実行ユーザーとして、アシスタントがこのサーバーでコマンドの実行を要求できるようにします。すべてのコマンドは実行前にあなたが承認し、監査ログに記録されます。",
+    "description": "{{app}} の実行ユーザーとして、アシスタントがこのサーバーでコマンドの実行を要求できるようにします。すべてのコマンドは実行前にあなたが承認し、監査ログに記録されます。",
     "enabled": "アシスタントのシェル",
-    "enabledHelp": "デフォルトではオフです。Athena 自身のツール（アプリ、パッケージ、ファイル）には必要ありません。",
+    "enabledHelp": "初期設定はオフです。{{app}} 自体のツールには不要です。",
     "enabledOn": "アシスタントのシェルをオンにしました",
     "enabledOff": "アシスタントのシェルをオフにしました",
     "allowed": "許可するプログラム",
@@ -78,7 +78,7 @@
     "memoryHelp": "このサーバーの構成など、後のチャットが読むメモを保持します。管理者ごとに別々です。オフにしてもメモは残り、アシスタントが使わなくなるだけです。隠された指示のように見えるメモは拒否され、監査ログに記録されます。",
     "web": "ウェブリサーチ",
     "webHelp": "<exa>Exa</exa> でウェブを検索し、見つかったページを読み取ります。検索を使うには、サーバーに環境変数 <code>EXA_API_KEY</code> が必要です。",
-    "skills": "スキルは、タスクで必要になったときにアシスタントが読み込む指示です。Athena のデータフォルダー内の <code>assistant/skills</code> に、<code>SKILL.md</code> ファイルを含むフォルダーとして追加してください。"
+    "skills": "スキルは、タスクで必要になったときにアシスタントが読み込む指示です。{{app}} のデータフォルダー内の <code>assistant/skills</code> に、<code>SKILL.md</code> ファイルを含むフォルダーとして追加してください。"
   },
   "advanced": {
     "docker": "Docker サンドボックス",
@@ -86,10 +86,10 @@
     "dockerNeeds": "先に {{engine}} を利用可能にする必要があります。",
     "dockerNeedsFallback": "コンテナエンジン",
     "coding": "コーディングスタック",
-    "codingHelp": "Athena のデータフォルダー内の <code>assistant/code-workspace</code> から <code>AGENTS.md</code> と <code>CLAUDE.md</code> を読み込み、そこでファイルの読み取りと書き込みを行います。読み取りは自由で、書き込みのたびに承認/拒否カードが先に表示されます。",
+    "codingHelp": "{{app}} のデータフォルダー内の <code>assistant/code-workspace</code> から <code>AGENTS.md</code> と <code>CLAUDE.md</code> を読み込み、そこでファイルの読み取りと書き込みを行います。読み取りは自由で、書き込みのたびに承認/拒否カードが先に表示されます。",
     "durable": "耐久実行（試験的）",
     "durableName": "耐久実行",
-    "durableHelp": "モデルへの各リクエストとツール呼び出しをチェックポイントとして保存し、中断されたチャットが有料の処理を繰り返さずに再開できるようにします。pgtask と Postgres データベース (<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>) が必要で、ない場合は何も変わりません。試験的機能: クラッシュと再開のエンドツーエンドのテストはまだ行われていません。",
+    "durableHelp": "モデルへの各リクエストとツール呼び出しをチェックポイントとして保存し、中断されたチャットが有料の処理を繰り返さずに再開できるようにします。pgtask と Postgres データベース (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>) が必要で、ない場合は何も変わりません。試験的機能: クラッシュと再開のエンドツーエンドのテストはまだ行われていません。",
     "browser": "ブラウザーエージェント",
     "browserHelp": "まだ利用できません。サーバーの他の部分と一緒にインストールできる browser-use のリリースを待っています。オフにしてください。"
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "ホスト型インテグレーション",
-    "description": "Athena がアシスタント用に実行する MCP サーバー（GitHub、Linear、Notion など）。それぞれ暗号化されたトークンを持ち、その操作は承認/拒否カードを通ります。",
+    "description": "{{app}} がアシスタント用に実行する MCP サーバー（GitHub、Linear、Notion など）。それぞれ暗号化されたトークンを持ち、その操作は承認/拒否カードを通ります。",
     "add": "インテグレーションを追加",
     "emptyTitle": "インテグレーションはまだありません",
     "tokenSet": "トークン設定済み",
@@ -120,7 +120,7 @@
     "models": "モデル",
     "modelsDescription": "アシスタントのモデルの入手元と、使用するモデル。",
     "tools": "ツール",
-    "toolsDescription": "アプリ、パッケージ、ファイルの管理以外にアシスタントができること。",
+    "toolsDescription": "アシスタントがほかにできること。",
     "advanced": "詳細",
     "advancedDescription": "デフォルトではオフです。それぞれサーバーに追加の準備が必要です。"
   },
@@ -165,22 +165,5 @@
     "token": "トークン",
     "tokenPlaceholder": "API トークンまたは OAuth アクセストークン",
     "tokenHelp": "編集時に空のままにすると、保存済みのトークンは変更されません。"
-  },
-  "setup": {
-    "title": "AI アシスタントを設定",
-    "description": "任意です。アシスタントはこのサーバーに関する質問に答え、承認すればアプリのインストールやパッケージ・ファイルの管理も行います。",
-    "addHint": "API キーを使うクラウドプロバイダー、または Ollama、LM Studio、llama.cpp などのローカルプロバイダーを追加してください。",
-    "couldntConnect": "接続できませんでした",
-    "couldntSave": "デフォルトのモデルを保存できませんでした",
-    "connecting": "{{name}} に接続中…",
-    "connected": "{{name}} に接続しました",
-    "didntConnect": "{{name}} に接続できませんでした",
-    "editProvider": "プロバイダーを編集",
-    "defaultModel": "デフォルトのモデル",
-    "defaultModelHelp": "新しいチャットはこのモデルで始まります。アシスタントで使えるのは、ツールを利用できるモデルのみです。",
-    "finish": "完了",
-    "skipModel": "デフォルトのモデルをスキップ",
-    "skip": "今はスキップ",
-    "later": "後から「設定 → AI」で変更できます。"
   }
 }

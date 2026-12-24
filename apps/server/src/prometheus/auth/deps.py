@@ -12,8 +12,9 @@ from sqlmodel import Session
 from prometheus.auth.service import session_for_token
 from prometheus.config import Settings
 from prometheus.db.models import AuthSession, User
+from prometheus.identity import APP
 
-COOKIE_NAME = "prometheus_session"
+COOKIE_NAME = f"{APP.slug}_session"
 CSRF_HEADER = "X-CSRF-Token"
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 

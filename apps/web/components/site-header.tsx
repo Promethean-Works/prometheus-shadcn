@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation"
 import { useTranslation } from "react-i18next"
 
+import { APP } from "@/lib/app"
 import { titleKeyForPath } from "@/components/nav"
 import { Separator } from "@workspace/ui/components/separator"
 import { SidebarTrigger } from "@workspace/ui/components/sidebar"
@@ -17,7 +18,7 @@ export function SiteHeader() {
         <SidebarTrigger className="-ml-1" />
         <Separator orientation="vertical" className="mx-2 h-4 data-vertical:self-auto" />
         <h1 className="font-heading text-base font-bold">
-          {titleKey ? t(titleKey) : "Template"}
+          {titleKey ? t(titleKey) : APP.name}
         </h1>
       </div>
     </header>

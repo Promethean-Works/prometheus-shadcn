@@ -23,7 +23,10 @@
     "removeAria": "{{name}} entfernen",
     "couldntRemove": "Konnte nicht entfernt werden",
     "removeTitle": "{{name}} entfernen?",
-    "removeDescription": "Sein Schlüssel wird von diesem Server gelöscht. Chats, die seine Modelle genutzt haben, bleiben erhalten und fragen nach einem anderen Modell."
+    "removeDescription": "Sein Schlüssel wird von diesem Server gelöscht. Chats, die seine Modelle genutzt haben, bleiben erhalten und fragen nach einem anderen Modell.",
+    "test": "Testen",
+    "testAria": "{{name}} testen",
+    "testOk": "{{name}} antwortet. Gefundene Modelle: {{count}}"
   },
   "toggle": {
     "on": "{{name}} eingeschaltet",

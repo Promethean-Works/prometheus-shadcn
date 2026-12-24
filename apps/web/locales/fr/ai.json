@@ -23,7 +23,10 @@
     "removeAria": "Supprimer {{name}}",
     "couldntRemove": "Impossible de supprimer",
     "removeTitle": "Supprimer {{name}} ?",
-    "removeDescription": "Sa clé est supprimée de ce serveur. Les discussions qui utilisaient ses modèles restent, et demandent un autre modèle."
+    "removeDescription": "Sa clé est supprimée de ce serveur. Les discussions qui utilisaient ses modèles restent, et demandent un autre modèle.",
+    "test": "Tester",
+    "testAria": "Tester {{name}}",
+    "testOk": "{{name}} répond. Modèles trouvés : {{count}}"
   },
   "toggle": {
     "on": "{{name}} activé",

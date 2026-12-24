@@ -23,7 +23,10 @@
     "removeAria": "Remover {{name}}",
     "couldntRemove": "Não foi possível remover",
     "removeTitle": "Remover {{name}}?",
-    "removeDescription": "A sua chave é eliminada deste servidor. As conversas que usaram os seus modelos mantêm-se e pedem outro modelo."
+    "removeDescription": "A sua chave é eliminada deste servidor. As conversas que usaram os seus modelos mantêm-se e pedem outro modelo.",
+    "test": "Testar",
+    "testAria": "Testar {{name}}",
+    "testOk": "{{name}} responde. Modelos encontrados: {{count}}"
   },
   "toggle": {
     "on": "{{name}} ativado",

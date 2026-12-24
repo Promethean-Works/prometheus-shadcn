@@ -8,5 +8,27 @@
     "addProvider": "Tambahkan penyedia di Pengaturan → AI terlebih dahulu.",
     "noTools": "tidak dapat memakai alat",
     "use": "Gunakan “{{model}}”"
+  },
+  "chats": "Obrolan",
+  "newChat": "Obrolan baru",
+  "empty": "Tanyakan tentang aplikasi ini, atau minta asisten melakukan sesuatu di dalamnya.",
+  "message": "Pesan",
+  "send": "Kirim",
+  "stop": "Hentikan",
+  "replying": "Menulis balasan…",
+  "delete": "Hapus",
+  "deleteChat": "Hapus “{{title}}”",
+  "deleteDescription": "Obrolan dan pesannya akan dihapus. Ini tidak bisa dibatalkan.",
+  "loadFailed": "Gagal memuat",
+  "sendFailed": "Gagal mengirim",
+  "tool": {
+    "approve": "Setujui",
+    "deny": "Tolak",
+    "waiting": "Perlu persetujuan",
+    "running": "Berjalan",
+    "done": "Selesai",
+    "denied": "Ditolak",
+    "arguments": "Argumen",
+    "result": "Hasil"
   }
 }

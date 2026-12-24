@@ -23,7 +23,10 @@
     "removeAria": "Elimină {{name}}",
     "couldntRemove": "Nu s-a putut elimina",
     "removeTitle": "Elimini {{name}}?",
-    "removeDescription": "Cheia lui este ștearsă de pe acest server. Conversațiile care i-au folosit modelele rămân și cer un alt model."
+    "removeDescription": "Cheia lui este ștearsă de pe acest server. Conversațiile care i-au folosit modelele rămân și cer un alt model.",
+    "test": "Testează",
+    "testAria": "Testează {{name}}",
+    "testOk": "{{name}} răspunde. Modele găsite: {{count}}"
   },
   "toggle": {
     "on": "{{name}} activat",

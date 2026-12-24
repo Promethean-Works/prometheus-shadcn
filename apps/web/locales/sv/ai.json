@@ -23,7 +23,10 @@
     "removeAria": "Ta bort {{name}}",
     "couldntRemove": "Det gick inte att ta bort",
     "removeTitle": "Ta bort {{name}}?",
-    "removeDescription": "Dess nyckel raderas från den här servern. Chattar som använde dess modeller finns kvar och ber om en annan modell."
+    "removeDescription": "Dess nyckel raderas från den här servern. Chattar som använde dess modeller finns kvar och ber om en annan modell.",
+    "test": "Testa",
+    "testAria": "Testa {{name}}",
+    "testOk": "{{name}} svarar. Hittade modeller: {{count}}"
   },
   "toggle": {
     "on": "{{name}} slogs på",

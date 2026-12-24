@@ -23,7 +23,10 @@
     "removeAria": "Quitar {{name}}",
     "couldntRemove": "No se pudo quitar",
     "removeTitle": "¿Quitar {{name}}?",
-    "removeDescription": "Su clave se elimina de este servidor. Los chats que usaban sus modelos se conservan y pedirán otro modelo."
+    "removeDescription": "Su clave se elimina de este servidor. Los chats que usaban sus modelos se conservan y pedirán otro modelo.",
+    "test": "Probar",
+    "testAria": "Probar {{name}}",
+    "testOk": "{{name}} responde. Modelos encontrados: {{count}}"
   },
   "toggle": {
     "on": "{{name}} activado",

@@ -23,7 +23,10 @@
     "removeAria": "Hapus {{name}}",
     "couldntRemove": "Tidak dapat menghapus",
     "removeTitle": "Hapus {{name}}?",
-    "removeDescription": "Kuncinya dihapus dari server ini. Obrolan yang memakai modelnya tetap ada, dan akan meminta model lain."
+    "removeDescription": "Kuncinya dihapus dari server ini. Obrolan yang memakai modelnya tetap ada, dan akan meminta model lain.",
+    "test": "Uji",
+    "testAria": "Uji {{name}}",
+    "testOk": "{{name}} merespons. Model ditemukan: {{count}}"
   },
   "toggle": {
     "on": "{{name}} diaktifkan",

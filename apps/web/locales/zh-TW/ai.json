@@ -23,7 +23,10 @@
     "removeAria": "移除 {{name}}",
     "couldntRemove": "無法移除",
     "removeTitle": "要移除 {{name}} 嗎？",
-    "removeDescription": "它的金鑰會從這台伺服器刪除。使用過其模型的對話會保留，並要求選擇其他模型。"
+    "removeDescription": "它的金鑰會從這台伺服器刪除。使用過其模型的對話會保留，並要求選擇其他模型。",
+    "test": "測試",
+    "testAria": "測試 {{name}}",
+    "testOk": "{{name}} 有回應。找到的模型：{{count}}"
   },
   "toggle": {
     "on": "已開啟 {{name}}",

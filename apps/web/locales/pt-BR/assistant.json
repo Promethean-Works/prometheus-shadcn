@@ -8,5 +8,27 @@
     "addProvider": "Primeiro adicione um provedor em Configurações → IA.",
     "noTools": "não usa ferramentas",
     "use": "Usar “{{model}}”"
+  },
+  "chats": "Conversas",
+  "newChat": "Nova conversa",
+  "empty": "Pergunte sobre este app ou peça ao assistente para fazer algo nele.",
+  "message": "Mensagem",
+  "send": "Enviar",
+  "stop": "Parar",
+  "replying": "Escrevendo uma resposta…",
+  "delete": "Excluir",
+  "deleteChat": "Excluir “{{title}}”",
+  "deleteDescription": "A conversa e as mensagens serão removidas. Não dá para desfazer.",
+  "loadFailed": "Não foi possível carregar",
+  "sendFailed": "Não foi possível enviar",
+  "tool": {
+    "approve": "Aprovar",
+    "deny": "Negar",
+    "waiting": "Precisa de aprovação",
+    "running": "Em execução",
+    "done": "Concluído",
+    "denied": "Negado",
+    "arguments": "Argumentos",
+    "result": "Resultado"
   }
 }

@@ -23,7 +23,10 @@
     "removeAria": "{{name}} sağlayıcısını kaldır",
     "couldntRemove": "Kaldırılamadı",
     "removeTitle": "{{name}} kaldırılsın mı?",
-    "removeDescription": "Anahtarı bu sunucudan silinir. Modellerini kullanan sohbetler kalır ve başka bir model ister."
+    "removeDescription": "Anahtarı bu sunucudan silinir. Modellerini kullanan sohbetler kalır ve başka bir model ister.",
+    "test": "Sına",
+    "testAria": "{{name}} sına",
+    "testOk": "{{name}} yanıt veriyor. Bulunan model: {{count}}"
   },
   "toggle": {
     "on": "{{name}} açıldı",

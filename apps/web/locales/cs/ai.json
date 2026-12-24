@@ -23,7 +23,10 @@
     "removeAria": "Odebrat {{name}}",
     "couldntRemove": "Odebrání se nepovedlo",
     "removeTitle": "Odebrat {{name}}?",
-    "removeDescription": "Jeho klíč se z tohoto serveru smaže. Chaty, které používaly jeho modely, zůstanou a vyžádají si jiný model."
+    "removeDescription": "Jeho klíč se z tohoto serveru smaže. Chaty, které používaly jeho modely, zůstanou a vyžádají si jiný model.",
+    "test": "Otestovat",
+    "testAria": "Otestovat {{name}}",
+    "testOk": "{{name}} odpovídá. Nalezené modely: {{count}}"
   },
   "toggle": {
     "on": "{{name}} zapnut",

@@ -23,7 +23,10 @@
     "removeAria": "{{name}} を削除",
     "couldntRemove": "削除できませんでした",
     "removeTitle": "{{name}} を削除しますか？",
-    "removeDescription": "キーはこのサーバーから削除されます。そのモデルを使ったチャットは残りますが、別のモデルの選択を求められます。"
+    "removeDescription": "キーはこのサーバーから削除されます。そのモデルを使ったチャットは残りますが、別のモデルの選択を求められます。",
+    "test": "テスト",
+    "testAria": "{{name}} をテスト",
+    "testOk": "{{name}} が応答しました。見つかったモデル: {{count}}"
   },
   "toggle": {
     "on": "{{name}} をオンにしました",

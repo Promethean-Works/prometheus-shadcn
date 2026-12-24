@@ -8,5 +8,27 @@
     "addProvider": "Hãy thêm nhà cung cấp trong Cài đặt → AI trước.",
     "noTools": "không dùng được công cụ",
     "use": "Dùng “{{model}}”"
+  },
+  "chats": "Cuộc trò chuyện",
+  "newChat": "Trò chuyện mới",
+  "empty": "Hỏi về ứng dụng này, hoặc nhờ trợ lý làm việc gì đó trong ứng dụng.",
+  "message": "Tin nhắn",
+  "send": "Gửi",
+  "stop": "Dừng",
+  "replying": "Đang viết câu trả lời…",
+  "delete": "Xóa",
+  "deleteChat": "Xóa “{{title}}”",
+  "deleteDescription": "Cuộc trò chuyện và tin nhắn sẽ bị xóa. Không thể hoàn tác.",
+  "loadFailed": "Không tải được",
+  "sendFailed": "Không gửi được",
+  "tool": {
+    "approve": "Phê duyệt",
+    "deny": "Từ chối",
+    "waiting": "Cần phê duyệt",
+    "running": "Đang chạy",
+    "done": "Xong",
+    "denied": "Đã từ chối",
+    "arguments": "Đối số",
+    "result": "Kết quả"
   }
 }

@@ -23,7 +23,10 @@
     "removeAria": "Remove {{name}}",
     "couldntRemove": "Couldn't remove",
     "removeTitle": "Remove {{name}}?",
-    "removeDescription": "Its key is deleted from this server. Chats that used its models stay, and ask for another model."
+    "removeDescription": "Its key is deleted from this server. Chats that used its models stay, and ask for another model.",
+    "test": "Test",
+    "testAria": "Test {{name}}",
+    "testOk": "{{name}} answers. Models found: {{count}}"
   },
   "toggle": {
     "on": "{{name}} turned on",

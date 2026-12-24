@@ -37,11 +37,6 @@ export const navSecondary: NavItem[] = [
   },
 ]
 
-export function isAdminPath(pathname: string): boolean {
-  const path = pathname.endsWith("/") ? pathname : `${pathname}/`
-  return navMain.some((item) => item.adminOnly && matches(item, pathname))
-}
-
 export function titleKeyForPath(pathname: string): ParseKeys<"nav"> | null {
   return best(pathname)?.titleKey ?? null
 }

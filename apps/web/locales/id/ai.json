@@ -148,5 +148,13 @@
     "badNameHelp": "Cantumkan hanya program, satu per baris, tanpa operator shell seperti ; | & > atau $.",
     "saved": "Daftar izin disimpan",
     "emptied": "Daftar izin dikosongkan"
+  },
+  "advanced": {
+    "title": "Berkas dan sandbox",
+    "saved": "Disimpan",
+    "coding": "Alat pengodean",
+    "codingHelp": "Asisten dapat membaca dan mengubah berkas di folder kerjanya, di dalam folder data {{app}}. Anda menyetujui setiap perubahan.",
+    "sandbox": "Sandbox",
+    "sandboxHelp": "Asisten dapat menjalankan perintah di kontainer sekali pakai tanpa jaringan, dengan folder kerja terpasang. Memerlukan Docker atau Podman. Anda menyetujui setiap perintah."
   }
 }

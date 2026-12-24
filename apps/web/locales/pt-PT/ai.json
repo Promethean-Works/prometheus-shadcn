@@ -148,5 +148,13 @@
     "badNameHelp": "Lista apenas programas, um por linha, sem operadores de shell como ; | & > ou $.",
     "saved": "Lista de permissões guardada",
     "emptied": "Lista de permissões esvaziada"
+  },
+  "advanced": {
+    "title": "Ficheiros e sandbox",
+    "saved": "Guardado",
+    "coding": "Ferramentas de código",
+    "codingHelp": "Permite que o assistente leia e altere ficheiros na sua pasta de trabalho, dentro da pasta de dados do {{app}}. Aprova cada alteração.",
+    "sandbox": "Sandbox",
+    "sandboxHelp": "Permite que o assistente execute comandos num contentor descartável sem rede, com a pasta de trabalho montada. Requer Docker ou Podman. Aprova cada comando."
   }
 }

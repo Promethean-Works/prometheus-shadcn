@@ -63,7 +63,8 @@ class Runner:
                 raise CannotRunError("That action's feature is off")
             if self.running(trigger_id):
                 raise CannotRunError("It is still running")
-            context = ToolContext(self.app.state.db.engine, user.id, user.username)
+            data_dir = self.app.state.settings.data_dir
+            context = ToolContext(self.app.state.db.engine, user.id, user.username, data_dir)
             name, prompt = trigger.name, trigger.prompt
             trigger.last_run_at = utcnow()
             trigger.last_status, trigger.last_error = "running", None

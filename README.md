@@ -40,8 +40,8 @@ pnpm create-app ../notes --name "Notes" --slug notes --repo acme/notes
 ```
 
 Optional: `--description "..."`, and `--features assistant,updates` to choose the optional
-features (those in `app.json` by default, `--features ""` for none). `shell` lets the
-assistant run allowed programs on the server, and is off unless you name it. The slug names the server command, data
+features (those in `app.json` by default, `--features ""` for none). `shell`, `coding` and
+`sandbox` are off unless you name them. The slug names the server command, data
 folder, database, cookie and environment variables; `{{app}}` in a translation becomes the
 name. The Python package stays `prometheus`, so template changes are easy to bring over.
 Then replace the logo in `apps/web/components/logo.tsx` and `apps/web/app/icon.svg`.
@@ -55,4 +55,10 @@ anything must set `requires_approval=True`.
 
 The optional features are `assistant` (chat with your own model provider, admins only),
 `updates` (self-update), `mcp_server` (lets other AI tools use the app), `automation`
-(schedules and webhooks), `onboarding` (a first-run guide) and `shell`.
+(schedules and webhooks), `onboarding` (a first-run guide), `shell`, `coding` (file tools in a
+workspace folder) and `sandbox` (commands in a Docker or Podman container). The last three
+let the assistant act on the server and are off unless named.
+
+`sandbox` mounts the workspace from the data folder into the container. Where the container
+engine only shares some folders with its virtual machine (colima shares your home folder), the
+data folder has to be in one of them, or the container sees an empty folder.

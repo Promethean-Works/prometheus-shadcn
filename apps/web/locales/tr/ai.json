@@ -148,5 +148,13 @@
     "badNameHelp": "Yalnızca program yazın, satır başına bir tane; ; | & > veya $ gibi kabuk operatörleri olmadan.",
     "saved": "İzin listesi kaydedildi",
     "emptied": "İzin listesi boşaltıldı"
+  },
+  "advanced": {
+    "title": "Dosyalar ve korumalı alan",
+    "saved": "Kaydedildi",
+    "coding": "Kodlama araçları",
+    "codingHelp": "Asistanın {{app}} veri klasöründeki çalışma klasöründe bulunan dosyaları okuyup değiştirmesine izin verir. Her değişikliği siz onaylarsınız.",
+    "sandbox": "Korumalı alan",
+    "sandboxHelp": "Asistanın, çalışma klasörünün bağlandığı ağsız, tek kullanımlık bir kapsayıcıda komut çalıştırmasına izin verir. Docker veya Podman gerekir. Her komutu siz onaylarsınız."
   }
 }

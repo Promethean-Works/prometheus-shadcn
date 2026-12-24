@@ -148,5 +148,13 @@
     "badNameHelp": "Indiquez uniquement des programmes, un par ligne, sans opérateurs de shell comme ; | & > ou $.",
     "saved": "Liste d'autorisation enregistrée",
     "emptied": "Liste d'autorisation vidée"
+  },
+  "advanced": {
+    "title": "Fichiers et bac à sable",
+    "saved": "Enregistré",
+    "coding": "Outils de code",
+    "codingHelp": "Permet à l’assistant de lire et modifier des fichiers dans son dossier de travail, dans le dossier de données de {{app}}. Vous approuvez chaque modification.",
+    "sandbox": "Bac à sable",
+    "sandboxHelp": "Permet à l’assistant d’exécuter des commandes dans un conteneur jetable sans réseau, avec le dossier de travail monté. Nécessite Docker ou Podman. Vous approuvez chaque commande."
   }
 }

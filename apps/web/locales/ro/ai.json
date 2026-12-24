@@ -148,5 +148,13 @@
     "badNameHelp": "Listează doar programe, unul pe linie, fără operatori shell precum ; | & > sau $.",
     "saved": "Lista de programe permise salvată",
     "emptied": "Lista de programe permise golită"
+  },
+  "advanced": {
+    "title": "Fișiere și sandbox",
+    "saved": "Salvat",
+    "coding": "Instrumente de cod",
+    "codingHelp": "Permite asistentului să citească și să modifice fișiere din folderul său de lucru, din folderul de date al {{app}}. Aprobați fiecare modificare.",
+    "sandbox": "Sandbox",
+    "sandboxHelp": "Permite asistentului să ruleze comenzi într-un container de unică folosință fără rețea, cu folderul de lucru montat. Necesită Docker sau Podman. Aprobați fiecare comandă."
   }
 }

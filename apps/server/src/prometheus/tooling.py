@@ -6,6 +6,7 @@ Approve and Deny, and runs it only once approved.
 """
 
 from dataclasses import dataclass
+from pathlib import Path
 
 from sqlalchemy import Engine
 
@@ -16,3 +17,4 @@ class ToolContext:
     user_id: int
     username: str
     """The admin who is chatting; record changes in the audit log under this name."""
+    data_dir: Path

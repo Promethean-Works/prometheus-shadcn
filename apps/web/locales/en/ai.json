@@ -148,5 +148,13 @@
     "badNameHelp": "List programs only, one per line, without shell operators like ; | & > or $.",
     "saved": "Allowlist saved",
     "emptied": "Allowlist emptied"
+  },
+  "advanced": {
+    "title": "Files and sandbox",
+    "saved": "Saved",
+    "coding": "Coding tools",
+    "codingHelp": "Lets the assistant read and change files in its workspace folder, inside {{app}}'s data folder. You approve every change.",
+    "sandbox": "Sandbox",
+    "sandboxHelp": "Lets the assistant run commands in a throwaway container with no network, with the workspace folder mounted. Needs Docker or Podman. You approve every command."
   }
 }

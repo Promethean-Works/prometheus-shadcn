@@ -148,5 +148,13 @@
     "badNameHelp": "Chỉ liệt kê chương trình, mỗi dòng một cái, không có toán tử shell như ; | & > hoặc $.",
     "saved": "Đã lưu danh sách cho phép",
     "emptied": "Đã xóa trống danh sách cho phép"
+  },
+  "advanced": {
+    "title": "Tệp và sandbox",
+    "saved": "Đã lưu",
+    "coding": "Công cụ lập trình",
+    "codingHelp": "Cho phép trợ lý đọc và sửa tệp trong thư mục làm việc của nó, bên trong thư mục dữ liệu của {{app}}. Bạn duyệt mọi thay đổi.",
+    "sandbox": "Sandbox",
+    "sandboxHelp": "Cho phép trợ lý chạy lệnh trong container dùng một lần, không có mạng, được gắn thư mục làm việc. Cần Docker hoặc Podman. Bạn duyệt mọi lệnh."
   }
 }

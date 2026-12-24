@@ -1004,6 +1004,16 @@ export interface components {
             shell_enabled: boolean;
             /** Shell Commands */
             shell_commands?: string[];
+            /**
+             * Coding Enabled
+             * @default false
+             */
+            coding_enabled: boolean;
+            /**
+             * Sandbox Enabled
+             * @default false
+             */
+            sandbox_enabled: boolean;
         };
         /** Appearance */
         Appearance: {

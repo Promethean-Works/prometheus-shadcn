@@ -148,5 +148,13 @@
     "badNameHelp": "Wypisz tylko programy, jeden w wierszu, bez operatorów powłoki takich jak ; | & > lub $.",
     "saved": "Zapisano listę dozwolonych",
     "emptied": "Opróżniono listę dozwolonych"
+  },
+  "advanced": {
+    "title": "Pliki i piaskownica",
+    "saved": "Zapisano",
+    "coding": "Narzędzia do kodu",
+    "codingHelp": "Pozwala asystentowi czytać i zmieniać pliki w jego folderze roboczym w folderze danych aplikacji {{app}}. Każdą zmianę zatwierdzasz.",
+    "sandbox": "Piaskownica",
+    "sandboxHelp": "Pozwala asystentowi uruchamiać polecenia w jednorazowym kontenerze bez sieci, z podłączonym folderem roboczym. Wymaga Dockera lub Podmana. Każde polecenie zatwierdzasz."
   }
 }

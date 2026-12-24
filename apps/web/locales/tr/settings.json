@@ -120,7 +120,8 @@
     "label": "Ayarlar",
     "users": "Kullanıcılar",
     "updates": "Güncellemeler",
-    "audit": "Denetim"
+    "audit": "Denetim",
+    "mcp": "MCP"
   },
   "audit": {
     "title": "Denetim günlüğü",
@@ -131,5 +132,20 @@
     "who": "Kim",
     "action": "İşlem",
     "target": "Hedef"
+  },
+  "mcp": {
+    "title": "MCP erişimi",
+    "description": "Diğer yapay zekâ araçları bu uygulamayı bir erişim belirteciyle MCP üzerinden kullanabilir, adres:",
+    "name": "Belirteç adı",
+    "allowChanges": "Değişikliklere izin ver",
+    "allowChangesHelp": "Bir şeyi değiştiren araçlar size sormadan çalışır.",
+    "create": "Belirteç oluştur",
+    "copyNow": "Belirteci şimdi kopyalayın. Bir daha gösterilmez.",
+    "canChange": "Değişiklik yapabilir",
+    "readOnly": "Salt okunur",
+    "neverUsed": "Hiç kullanılmadı",
+    "lastUsed": "Son kullanım {{when}}",
+    "remove": "{{name}} belirtecini sil",
+    "adminOnly": "Erişim belirteçlerini yalnızca yöneticiler yönetebilir."
   }
 }

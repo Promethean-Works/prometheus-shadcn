@@ -131,7 +131,8 @@
     "label": "Settings",
     "users": "Users",
     "updates": "Updates",
-    "audit": "Audit log"
+    "audit": "Audit log",
+    "mcp": "MCP"
   },
   "audit": {
     "title": "Audit log",
@@ -142,5 +143,20 @@
     "who": "Who",
     "action": "Action",
     "target": "Target"
+  },
+  "mcp": {
+    "title": "MCP access",
+    "description": "Other AI tools can use this app over MCP with an access token, at",
+    "name": "Token name",
+    "allowChanges": "Allow changes",
+    "allowChangesHelp": "Tools that change something run without asking you first.",
+    "create": "Create token",
+    "copyNow": "Copy this token now. It isn't shown again.",
+    "canChange": "Can make changes",
+    "readOnly": "Read only",
+    "neverUsed": "Never used",
+    "lastUsed": "Last used {{when}}",
+    "remove": "Delete token {{name}}",
+    "adminOnly": "Only admins can manage access tokens."
   }
 }

@@ -122,7 +122,8 @@
     "label": "Setări",
     "users": "Utilizatori",
     "updates": "Actualizări",
-    "audit": "Audit"
+    "audit": "Audit",
+    "mcp": "MCP"
   },
   "audit": {
     "title": "Jurnal de audit",
@@ -133,5 +134,20 @@
     "who": "Cine",
     "action": "Acțiune",
     "target": "Țintă"
+  },
+  "mcp": {
+    "title": "Acces MCP",
+    "description": "Alte instrumente AI pot folosi această aplicație prin MCP cu un token de acces, la",
+    "name": "Numele tokenului",
+    "allowChanges": "Permite modificări",
+    "allowChangesHelp": "Instrumentele care modifică ceva rulează fără să te întrebe.",
+    "create": "Creează token",
+    "copyNow": "Copiază tokenul acum. Nu va mai fi afișat.",
+    "canChange": "Poate modifica",
+    "readOnly": "Doar citire",
+    "neverUsed": "Nefolosit",
+    "lastUsed": "Folosit ultima dată {{when}}",
+    "remove": "Șterge tokenul {{name}}",
+    "adminOnly": "Doar administratorii gestionează tokenurile de acces."
   }
 }

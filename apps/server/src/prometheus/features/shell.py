@@ -83,7 +83,7 @@ feature = Feature(
             run_program,
             requires_approval=True,
             prepare=_when_enabled,
-            metadata={"reviewable": False},
+            metadata={"reviewable": False, "remote": False},
         ),
     )
 )

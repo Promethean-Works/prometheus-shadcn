@@ -7,13 +7,15 @@ registry in apps/web/features.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass
 from importlib import import_module
 from pkgutil import iter_modules
 
-from fastapi import APIRouter
+from fastapi import APIRouter, FastAPI
 from pydantic_ai import Tool
+from starlette.types import ASGIApp
 
 from prometheus.tooling import ToolContext
 
@@ -24,6 +26,12 @@ class Feature:
     """Mounted under /api, for signed-in users; a route may ask for more."""
     tools: tuple[Tool[ToolContext], ...] = ()
     """What the assistant can do with this feature (see prometheus.tooling)."""
+    public_routers: tuple[APIRouter, ...] = ()
+    """Mounted under /api with no sign-in: each route must check its own secret."""
+    endpoints: tuple[tuple[str, ASGIApp], ...] = ()
+    """(path, ASGI app) pairs, which authenticate for themselves."""
+    lifespan: Callable[[FastAPI], AbstractAsyncContextManager[None]] | None = None
+    """Runs while the app does, for background work."""
 
 
 def available() -> list[str]:

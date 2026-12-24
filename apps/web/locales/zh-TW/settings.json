@@ -120,7 +120,8 @@
     "label": "設定",
     "users": "使用者",
     "updates": "更新",
-    "audit": "稽核記錄"
+    "audit": "稽核記錄",
+    "mcp": "MCP"
   },
   "audit": {
     "title": "稽核記錄",
@@ -131,5 +132,20 @@
     "who": "使用者",
     "action": "操作",
     "target": "對象"
+  },
+  "mcp": {
+    "title": "MCP 存取",
+    "description": "其他 AI 工具可以使用存取權杖透過 MCP 使用此應用程式，位址：",
+    "name": "權杖名稱",
+    "allowChanges": "允許變更",
+    "allowChangesHelp": "會做出變更的工具將直接執行，不再詢問。",
+    "create": "建立權杖",
+    "copyNow": "請立即複製此權杖，之後不會再顯示。",
+    "canChange": "可以變更",
+    "readOnly": "唯讀",
+    "neverUsed": "從未使用",
+    "lastUsed": "上次使用 {{when}}",
+    "remove": "刪除權杖 {{name}}",
+    "adminOnly": "只有管理員可以管理存取權杖。"
   }
 }

@@ -120,7 +120,8 @@
     "label": "设置",
     "users": "用户",
     "updates": "更新",
-    "audit": "审计日志"
+    "audit": "审计日志",
+    "mcp": "MCP"
   },
   "audit": {
     "title": "审计日志",
@@ -131,5 +132,20 @@
     "who": "用户",
     "action": "操作",
     "target": "对象"
+  },
+  "mcp": {
+    "title": "MCP 访问",
+    "description": "其他 AI 工具可以使用访问令牌通过 MCP 使用此应用，地址：",
+    "name": "令牌名称",
+    "allowChanges": "允许更改",
+    "allowChangesHelp": "会做出更改的工具将直接运行，不再询问。",
+    "create": "创建令牌",
+    "copyNow": "请立即复制此令牌，之后不会再显示。",
+    "canChange": "可以更改",
+    "readOnly": "只读",
+    "neverUsed": "从未使用",
+    "lastUsed": "上次使用 {{when}}",
+    "remove": "删除令牌 {{name}}",
+    "adminOnly": "只有管理员可以管理访问令牌。"
   }
 }

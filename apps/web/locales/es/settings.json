@@ -122,7 +122,8 @@
     "label": "Ajustes",
     "users": "Usuarios",
     "updates": "Actualizaciones",
-    "audit": "Auditoría"
+    "audit": "Auditoría",
+    "mcp": "MCP"
   },
   "audit": {
     "title": "Registro de auditoría",
@@ -133,5 +134,20 @@
     "who": "Quién",
     "action": "Acción",
     "target": "Destino"
+  },
+  "mcp": {
+    "title": "Acceso MCP",
+    "description": "Otras herramientas de IA pueden usar esta app por MCP con un token de acceso, en",
+    "name": "Nombre del token",
+    "allowChanges": "Permitir cambios",
+    "allowChangesHelp": "Las herramientas que cambian algo se ejecutan sin preguntarte.",
+    "create": "Crear token",
+    "copyNow": "Copia el token ahora. No se volverá a mostrar.",
+    "canChange": "Puede hacer cambios",
+    "readOnly": "Solo lectura",
+    "neverUsed": "Nunca usado",
+    "lastUsed": "Usado por última vez {{when}}",
+    "remove": "Eliminar el token {{name}}",
+    "adminOnly": "Solo los administradores pueden gestionar los tokens de acceso."
   }
 }

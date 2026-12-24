@@ -87,6 +87,12 @@ def _request(
     ref = _model_ref(row, settings)
     if ref is None:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Pick a model first")
+    limit = settings.spend_limit_usd
+    if limit and row.cost_usd >= limit:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
+            f"This chat reached the spend limit of ${limit:g}. Start a new one.",
+        )
     kind, model = _build(db, box, ref)
 
     def optional(other: ModelRef | None) -> Model | None:
@@ -106,6 +112,9 @@ def _request(
         memory=settings.memory_enabled,
         web_search=settings.web_research_enabled and kind in providers.WEB_SEARCH_KINDS,
         messages=history.load(row.history),
+        review_model=optional(settings.review_model) if settings.review_tool_calls else None,
+        spent=row.cost_usd,
+        spend_limit=limit,
     )
 
 

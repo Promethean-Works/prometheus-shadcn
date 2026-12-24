@@ -45,7 +45,13 @@
     "advisorModelSaved": "Berater-Modell gespeichert",
     "advisorOff": "Ausschalten",
     "advisorTurnedOff": "Berater ausgeschaltet",
-    "advisorHelp": "Optional. Ein stärkeres Modell, das der Assistent einmal pro Antwort um eine zweite Meinung bitten kann. Dessen Anbieter sieht die Frage des Assistenten, nicht den ganzen Chat."
+    "advisorHelp": "Optional. Ein stärkeres Modell, das der Assistent einmal pro Antwort um eine zweite Meinung bitten kann. Dessen Anbieter sieht die Frage des Assistenten, nicht den ganzen Chat.",
+    "limitInvalid": "Gib einen Betrag über 0 ein oder lass das Feld leer",
+    "limitSet": "Chats stoppen bei ${{value}}",
+    "limitNone": "Kein Ausgabenlimit",
+    "spendLimit": "Ausgabenlimit pro Chat (USD)",
+    "spendLimitPlaceholder": "Kein Limit",
+    "spendLimitHelp": "Ein Chat stoppt, sobald er so viel gekostet hat. Gilt nur für Modelle mit bekannten Preisen; lokale Modelle sind kostenlos."
   },
   "tools": {
     "title": "Gedächtnis und Recherche",
@@ -114,5 +120,33 @@
     "token": "Token",
     "tokenPlaceholder": "API-Token oder OAuth-Zugriffstoken",
     "tokenHelp": "Bleibt das Feld beim Bearbeiten leer, wird das gespeicherte Token unverändert behalten."
+  },
+  "review": {
+    "title": "Tool-Aufrufe prüfen",
+    "description": "Ein zweites Modell prüft jede Aktion, bevor sie deine Genehmigen/Ablehnen-Karte erreicht, und genehmigt die eindeutig sicheren, sodass du nur die riskanten siehst.",
+    "model": "Prüfmodell",
+    "clear": "Zurücksetzen",
+    "modelHelp": "Sein Anbieter sieht Name und Argumente jedes Aufrufs, nicht den ganzen Chat. Jede Prüfung ist ein weiterer Modellaufruf und zählt zum Ausgabenlimit.",
+    "modelSaved": "Prüfmodell gespeichert",
+    "modelOff": "Prüfung ausgeschaltet",
+    "toggle": "Prüfen, bevor ich gefragt werde",
+    "toggleOn": "Prüfung der Tool-Aufrufe eingeschaltet",
+    "toggleOff": "Prüfung der Tool-Aufrufe ausgeschaltet",
+    "helpWithModel": "Sichere Aktionen werden für dich genehmigt; riskante erreichen weiterhin deine Karte.",
+    "helpNoModel": "Wähle zuerst ein Prüfmodell."
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "Der Assistent darf anfragen, Befehle auf diesem Server auszuführen, als der Benutzer, unter dem {{app}} läuft. Du genehmigst jeden Befehl, bevor er läuft, und jeder wird im Audit-Log festgehalten.",
+    "enabled": "Assistenten-Shell",
+    "enabledHelp": "Standardmäßig aus. Die eigenen Werkzeuge von {{app}} brauchen es nicht.",
+    "enabledOn": "Assistenten-Shell eingeschaltet",
+    "enabledOff": "Assistenten-Shell ausgeschaltet",
+    "allowed": "Erlaubte Programme",
+    "allowedHelp": "Eines pro Zeile. Das schützt vor Fehlern, nicht vor einem entschlossenen Modell: Ein erlaubtes Programm kann andere starten, also lies jeden Befehl, bevor du ihn genehmigst. Leer bedeutet keine Shell.",
+    "badName": "„{{name}}“ ist kein Programmname",
+    "badNameHelp": "Nur Programme auflisten, eines pro Zeile, ohne Shell-Operatoren wie ; | & > oder $.",
+    "saved": "Zulassungsliste gespeichert",
+    "emptied": "Zulassungsliste geleert"
   }
 }

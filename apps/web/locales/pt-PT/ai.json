@@ -45,7 +45,13 @@
     "advisorModelSaved": "Modelo conselheiro guardado",
     "advisorOff": "Desativar",
     "advisorTurnedOff": "Conselheiro desativado",
-    "advisorHelp": "Opcional. Um modelo mais forte ao qual o assistente pode pedir uma segunda opinião, uma vez por resposta. O fornecedor vê a pergunta escrita pelo assistente, não a conversa toda."
+    "advisorHelp": "Opcional. Um modelo mais forte ao qual o assistente pode pedir uma segunda opinião, uma vez por resposta. O fornecedor vê a pergunta escrita pelo assistente, não a conversa toda.",
+    "limitInvalid": "Introduz um valor acima de 0 ou deixa vazio",
+    "limitSet": "As conversas param em ${{value}}",
+    "limitNone": "Sem limite de gastos",
+    "spendLimit": "Limite de gastos por conversa (USD)",
+    "spendLimitPlaceholder": "Sem limite",
+    "spendLimitHelp": "Uma conversa pára quando tiver custado este valor. Aplica-se apenas a modelos com preços conhecidos; os modelos locais são gratuitos."
   },
   "tools": {
     "title": "Memória e pesquisa",
@@ -114,5 +120,33 @@
     "token": "Token",
     "tokenPlaceholder": "Token de API ou token de acesso OAuth",
     "tokenHelp": "Se ficar vazio ao editar, o token guardado mantém-se inalterado."
+  },
+  "review": {
+    "title": "Rever chamadas de ferramentas",
+    "description": "Um segundo modelo verifica cada ação antes de chegar ao teu cartão Aprovar/Recusar e aprova as claramente seguras, para que só vejas as arriscadas.",
+    "model": "Modelo de revisão",
+    "clear": "Limpar",
+    "modelHelp": "O seu fornecedor vê o nome e os argumentos de cada chamada, não a conversa toda. Cada verificação é mais uma chamada ao modelo e conta para o limite de gastos.",
+    "modelSaved": "Modelo de revisão guardado",
+    "modelOff": "Revisão desativada",
+    "toggle": "Rever antes de me perguntar",
+    "toggleOn": "Revisão de chamadas de ferramentas ativada",
+    "toggleOff": "Revisão de chamadas de ferramentas desativada",
+    "helpWithModel": "As ações seguras são aprovadas por ti; as arriscadas continuam a chegar ao teu cartão.",
+    "helpNoModel": "Escolhe primeiro um modelo de revisão."
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "Permite que o assistente peça para executar comandos neste servidor, com o utilizador com que o {{app}} é executado. Aprovas cada comando antes de ser executado e cada um é escrito no registo de auditoria.",
+    "enabled": "Shell do assistente",
+    "enabledHelp": "Desativado por predefinição. As ferramentas do próprio {{app}} não precisam disto.",
+    "enabledOn": "Shell do assistente ativada",
+    "enabledOff": "Shell do assistente desativada",
+    "allowed": "Programas permitidos",
+    "allowedHelp": "Um por linha. Isto protege contra erros, não contra um modelo determinado: um programa permitido pode iniciar outros, por isso lê cada comando antes de o aprovares. Vazio significa sem shell.",
+    "badName": "“{{name}}” não é um nome de programa",
+    "badNameHelp": "Lista apenas programas, um por linha, sem operadores de shell como ; | & > ou $.",
+    "saved": "Lista de permissões guardada",
+    "emptied": "Lista de permissões esvaziada"
   }
 }

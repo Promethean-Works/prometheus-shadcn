@@ -45,7 +45,13 @@
     "advisorModelSaved": "Modelo consultor salvo",
     "advisorOff": "Desativar",
     "advisorTurnedOff": "Consultor desativado",
-    "advisorHelp": "Opcional. Um modelo mais forte ao qual o assistente pode pedir uma segunda opinião, uma vez por resposta. O provedor dele vê a pergunta escrita pelo assistente, não a conversa inteira."
+    "advisorHelp": "Opcional. Um modelo mais forte ao qual o assistente pode pedir uma segunda opinião, uma vez por resposta. O provedor dele vê a pergunta escrita pelo assistente, não a conversa inteira.",
+    "limitInvalid": "Digite um valor acima de 0 ou deixe vazio",
+    "limitSet": "Os chats param em US${{value}}",
+    "limitNone": "Sem limite de gasto",
+    "spendLimit": "Limite de gasto por chat (USD)",
+    "spendLimitPlaceholder": "Sem limite",
+    "spendLimitHelp": "Um chat para quando custar esse valor. Só vale para modelos com preço conhecido; modelos locais são gratuitos."
   },
   "tools": {
     "title": "Memória e pesquisa",
@@ -114,5 +120,33 @@
     "token": "Token",
     "tokenPlaceholder": "Token de API ou token de acesso OAuth",
     "tokenHelp": "Se ficar vazio ao editar, o token guardado é mantido."
+  },
+  "review": {
+    "title": "Revisar chamadas de ferramentas",
+    "description": "Um segundo modelo confere cada ação antes de ela chegar ao seu card de Aprovar/Negar e aprova as claramente seguras, para você ver só as arriscadas.",
+    "model": "Modelo revisor",
+    "clear": "Limpar",
+    "modelHelp": "O provedor dele vê o nome e os argumentos de cada chamada, não o chat inteiro. Cada verificação é mais uma chamada ao modelo e conta para o limite de gasto.",
+    "modelSaved": "Modelo revisor salvo",
+    "modelOff": "Revisão desativada",
+    "toggle": "Revisar antes de me perguntar",
+    "toggleOn": "Revisão de chamadas de ferramentas ativada",
+    "toggleOff": "Revisão de chamadas de ferramentas desativada",
+    "helpWithModel": "Ações seguras são aprovadas por você; as arriscadas ainda chegam ao seu card.",
+    "helpNoModel": "Escolha um modelo revisor primeiro."
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "Deixe o assistente pedir para executar comandos neste servidor, como o usuário com o qual o {{app}} roda. Você aprova cada comando antes de ele rodar, e cada um é registrado no log de auditoria.",
+    "enabled": "Shell do assistente",
+    "enabledHelp": "Desativado por padrão. As ferramentas do próprio {{app}} não precisam disso.",
+    "enabledOn": "Shell do assistente ativado",
+    "enabledOff": "Shell do assistente desativado",
+    "allowed": "Programas permitidos",
+    "allowedHelp": "Um por linha. Isso protege contra erros, não contra um modelo determinado: um programa permitido pode iniciar outros, então leia cada comando antes de aprovar. Vazio significa sem shell.",
+    "badName": "“{{name}}” não é um nome de programa",
+    "badNameHelp": "Liste apenas programas, um por linha, sem operadores de shell como ; | & > ou $.",
+    "saved": "Lista de permitidos salva",
+    "emptied": "Lista de permitidos esvaziada"
   }
 }

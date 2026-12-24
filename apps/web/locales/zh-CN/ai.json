@@ -45,7 +45,13 @@
     "advisorModelSaved": "顾问模型已保存",
     "advisorOff": "关闭",
     "advisorTurnedOff": "顾问已关闭",
-    "advisorHelp": "可选。助手每次回复可向这个更强的模型征求一次第二意见。其提供商只会看到助手写的问题，看不到整个对话。"
+    "advisorHelp": "可选。助手每次回复可向这个更强的模型征求一次第二意见。其提供商只会看到助手写的问题，看不到整个对话。",
+    "limitInvalid": "请输入大于 0 的金额，或留空",
+    "limitSet": "对话花费达到 ${{value}} 时停止",
+    "limitNone": "无花费上限",
+    "spendLimit": "每个对话的花费上限（美元）",
+    "spendLimitPlaceholder": "无上限",
+    "spendLimitHelp": "对话花费达到此金额后停止。仅适用于价格已知的模型；本地模型免费。"
   },
   "tools": {
     "title": "记忆与研究",
@@ -114,5 +120,33 @@
     "token": "令牌",
     "tokenPlaceholder": "API 令牌或 OAuth 访问令牌",
     "tokenHelp": "编辑时留空，将保持已存储的令牌不变。"
+  },
+  "review": {
+    "title": "审查工具调用",
+    "description": "第二个模型会在每个操作到达你的“批准/拒绝”卡片之前检查，并批准明显安全的操作，这样你只会看到有风险的。",
+    "model": "审查模型",
+    "clear": "清除",
+    "modelHelp": "其提供商会看到每次调用的名称和参数，而不是整个对话。每次检查都会多一次模型调用，并计入花费上限。",
+    "modelSaved": "审查模型已保存",
+    "modelOff": "审查已关闭",
+    "toggle": "询问我之前先审查",
+    "toggleOn": "工具调用审查已开启",
+    "toggleOff": "工具调用审查已关闭",
+    "helpWithModel": "安全的操作会自动为你批准；有风险的仍会显示在你的卡片上。",
+    "helpNoModel": "请先选择审查模型。"
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "允许助手请求在此服务器上以运行 {{app}} 的用户身份执行命令。每条命令运行前都需要你批准，并会写入审计日志。",
+    "enabled": "助手 Shell",
+    "enabledHelp": "默认关闭。{{app}} 自带的工具不需要它。",
+    "enabledOn": "助手 Shell 已开启",
+    "enabledOff": "助手 Shell 已关闭",
+    "allowed": "允许的程序",
+    "allowedHelp": "每行一个。这能防止失误，但防不住蓄意的模型：允许的程序可以启动其他程序，所以批准前请阅读每条命令。留空表示没有 Shell。",
+    "badName": "“{{name}}”不是程序名称",
+    "badNameHelp": "只列出程序，每行一个，不要包含 ; | & > 或 $ 等 shell 运算符。",
+    "saved": "允许列表已保存",
+    "emptied": "允许列表已清空"
   }
 }

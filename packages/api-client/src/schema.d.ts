@@ -827,6 +827,21 @@ export interface components {
              * @default false
              */
             web_research_enabled: boolean;
+            /** Spend Limit Usd */
+            spend_limit_usd?: number | null;
+            review_model?: components["schemas"]["ModelRef"] | null;
+            /**
+             * Review Tool Calls
+             * @default false
+             */
+            review_tool_calls: boolean;
+            /**
+             * Shell Enabled
+             * @default false
+             */
+            shell_enabled: boolean;
+            /** Shell Commands */
+            shell_commands?: string[];
         };
         /** Appearance */
         Appearance: {

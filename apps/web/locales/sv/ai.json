@@ -45,7 +45,13 @@
     "advisorModelSaved": "Rådgivarmodellen sparades",
     "advisorOff": "Stäng av",
     "advisorTurnedOff": "Rådgivaren stängdes av",
-    "advisorHelp": "Valfritt. En starkare modell som assistenten kan be om ett andra utlåtande, en gång per svar. Dess leverantör ser frågan som assistenten skriver, inte hela chatten."
+    "advisorHelp": "Valfritt. En starkare modell som assistenten kan be om ett andra utlåtande, en gång per svar. Dess leverantör ser frågan som assistenten skriver, inte hela chatten.",
+    "limitInvalid": "Ange ett belopp över 0, eller lämna tomt",
+    "limitSet": "Chattar stoppas vid ${{value}}",
+    "limitNone": "Ingen kostnadsgräns",
+    "spendLimit": "Kostnadsgräns per chatt (USD)",
+    "spendLimitPlaceholder": "Ingen gräns",
+    "spendLimitHelp": "En chatt stoppas när den har kostat så här mycket. Gäller bara modeller med kända priser; lokala modeller är gratis."
   },
   "tools": {
     "title": "Minne och research",
@@ -114,5 +120,33 @@
     "token": "Token",
     "tokenPlaceholder": "API-token eller OAuth-åtkomsttoken",
     "tokenHelp": "Om den lämnas tom vid redigering behålls den lagrade token oförändrad."
+  },
+  "review": {
+    "title": "Granska verktygsanrop",
+    "description": "En andra modell kontrollerar varje åtgärd innan den når ditt Godkänn/Neka-kort och godkänner de tydligt säkra, så att du bara ser de riskabla.",
+    "model": "Granskningsmodell",
+    "clear": "Rensa",
+    "modelHelp": "Dess leverantör ser varje anrops namn och argument, inte hela chatten. Varje kontroll är ett modellanrop till och räknas mot kostnadsgränsen.",
+    "modelSaved": "Granskningsmodellen sparades",
+    "modelOff": "Granskningen stängdes av",
+    "toggle": "Granska innan du frågar mig",
+    "toggleOn": "Granskning av verktygsanrop slogs på",
+    "toggleOff": "Granskning av verktygsanrop stängdes av",
+    "helpWithModel": "Säkra åtgärder godkänns åt dig; riskabla når fortfarande ditt kort.",
+    "helpNoModel": "Välj en granskningsmodell först."
+  },
+  "shell": {
+    "title": "Skal",
+    "description": "Låt assistenten be om att få köra kommandon på den här servern, som den användare {{app}} körs som. Du godkänner varje kommando innan det körs, och varje kommando skrivs till granskningsloggen.",
+    "enabled": "Assistentskal",
+    "enabledHelp": "Avstängt som standard. {{app}}s egna verktyg behöver det inte.",
+    "enabledOn": "Assistentskalet slogs på",
+    "enabledOff": "Assistentskalet stängdes av",
+    "allowed": "Tillåtna program",
+    "allowedHelp": "Ett per rad. Detta skyddar mot misstag, inte mot en målmedveten modell: ett tillåtet program kan starta andra, så läs varje kommando innan du godkänner det. Tomt betyder inget skal.",
+    "badName": "”{{name}}” är inte ett programnamn",
+    "badNameHelp": "Lista bara program, ett per rad, utan skaloperatorer som ; | & > eller $.",
+    "saved": "Tillåtelselistan sparades",
+    "emptied": "Tillåtelselistan tömdes"
   }
 }

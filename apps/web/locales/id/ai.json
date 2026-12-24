@@ -45,7 +45,13 @@
     "advisorModelSaved": "Model penasihat disimpan",
     "advisorOff": "Nonaktifkan",
     "advisorTurnedOff": "Penasihat dinonaktifkan",
-    "advisorHelp": "Opsional. Model yang lebih kuat yang bisa dimintai pendapat kedua oleh asisten, sekali per jawaban. Penyedianya hanya melihat pertanyaan yang ditulis asisten, bukan seluruh obrolan."
+    "advisorHelp": "Opsional. Model yang lebih kuat yang bisa dimintai pendapat kedua oleh asisten, sekali per jawaban. Penyedianya hanya melihat pertanyaan yang ditulis asisten, bukan seluruh obrolan.",
+    "limitInvalid": "Masukkan jumlah di atas 0, atau kosongkan",
+    "limitSet": "Obrolan berhenti di ${{value}}",
+    "limitNone": "Tanpa batas biaya",
+    "spendLimit": "Batas biaya per obrolan (USD)",
+    "spendLimitPlaceholder": "Tanpa batas",
+    "spendLimitHelp": "Obrolan berhenti setelah biayanya mencapai jumlah ini. Hanya berlaku untuk model dengan harga yang diketahui; model lokal gratis."
   },
   "tools": {
     "title": "Memori dan riset",
@@ -114,5 +120,33 @@
     "token": "Token",
     "tokenPlaceholder": "Token API atau token akses OAuth",
     "tokenHelp": "Jika dikosongkan saat mengedit, token tersimpan tidak diubah."
+  },
+  "review": {
+    "title": "Tinjau panggilan alat",
+    "description": "Model kedua memeriksa setiap aksi sebelum mencapai kartu Setujui/Tolak Anda dan menyetujui yang jelas aman, sehingga Anda hanya melihat yang berisiko.",
+    "model": "Model peninjau",
+    "clear": "Hapus",
+    "modelHelp": "Penyedianya melihat nama dan argumen setiap panggilan, bukan seluruh obrolan. Setiap pemeriksaan adalah satu panggilan model tambahan dan dihitung dalam batas biaya.",
+    "modelSaved": "Model peninjau disimpan",
+    "modelOff": "Peninjauan dinonaktifkan",
+    "toggle": "Tinjau sebelum bertanya kepada saya",
+    "toggleOn": "Peninjauan panggilan alat diaktifkan",
+    "toggleOff": "Peninjauan panggilan alat dinonaktifkan",
+    "helpWithModel": "Aksi yang aman disetujui untuk Anda; yang berisiko tetap sampai ke kartu Anda.",
+    "helpNoModel": "Pilih model peninjau terlebih dahulu."
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "Izinkan asisten meminta menjalankan perintah di server ini, sebagai pengguna yang menjalankan {{app}}. Anda menyetujui setiap perintah sebelum dijalankan, dan masing-masing dicatat di log audit.",
+    "enabled": "Shell asisten",
+    "enabledHelp": "Nonaktif secara default. Alat bawaan {{app}} tidak memerlukannya.",
+    "enabledOn": "Shell asisten diaktifkan",
+    "enabledOff": "Shell asisten dinonaktifkan",
+    "allowed": "Program yang diizinkan",
+    "allowedHelp": "Satu per baris. Ini mencegah kesalahan, bukan model yang berniat buruk: program yang diizinkan dapat menjalankan program lain, jadi baca setiap perintah sebelum menyetujuinya. Kosong berarti tanpa shell.",
+    "badName": "“{{name}}” bukan nama program",
+    "badNameHelp": "Cantumkan hanya program, satu per baris, tanpa operator shell seperti ; | & > atau $.",
+    "saved": "Daftar izin disimpan",
+    "emptied": "Daftar izin dikosongkan"
   }
 }

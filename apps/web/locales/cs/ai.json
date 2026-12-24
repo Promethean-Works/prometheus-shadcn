@@ -45,7 +45,13 @@
     "advisorModelSaved": "Model poradce uložen",
     "advisorOff": "Vypnout",
     "advisorTurnedOff": "Poradce vypnut",
-    "advisorHelp": "Volitelné. Silnější model, od kterého si asistent může jednou za odpověď vyžádat druhý názor. Jeho poskytovatel vidí otázku, kterou asistent napíše, ne celý chat."
+    "advisorHelp": "Volitelné. Silnější model, od kterého si asistent může jednou za odpověď vyžádat druhý názor. Jeho poskytovatel vidí otázku, kterou asistent napíše, ne celý chat.",
+    "limitInvalid": "Zadejte částku větší než 0, nebo pole nechte prázdné",
+    "limitSet": "Chaty se zastaví na ${{value}}",
+    "limitNone": "Bez limitu výdajů",
+    "spendLimit": "Limit výdajů na chat (USD)",
+    "spendLimitPlaceholder": "Bez limitu",
+    "spendLimitHelp": "Chat se zastaví, jakmile stál tolik. Platí jen pro modely se známými cenami; místní modely jsou zdarma."
   },
   "tools": {
     "title": "Paměť a vyhledávání",
@@ -114,5 +120,33 @@
     "token": "Token",
     "tokenPlaceholder": "Token API nebo přístupový token OAuth",
     "tokenHelp": "Když při úpravě zůstane prázdný, uložený token se nezmění."
+  },
+  "review": {
+    "title": "Kontrola volání nástrojů",
+    "description": "Druhý model zkontroluje každou akci dřív, než se dostane na vaši kartu Schválit/Zamítnout, a zjevně bezpečné schválí, takže uvidíte jen ty riskantní.",
+    "model": "Model kontroly",
+    "clear": "Vymazat",
+    "modelHelp": "Jeho poskytovatel vidí název a argumenty každého volání, ne celý chat. Každá kontrola je další volání modelu a počítá se do limitu výdajů.",
+    "modelSaved": "Model kontroly uložen",
+    "modelOff": "Kontrola vypnuta",
+    "toggle": "Zkontrolovat, než se zeptá",
+    "toggleOn": "Kontrola volání nástrojů zapnuta",
+    "toggleOff": "Kontrola volání nástrojů vypnuta",
+    "helpWithModel": "Bezpečné akce se schválí za vás; riskantní se stále dostanou na vaši kartu.",
+    "helpNoModel": "Nejdřív vyberte model kontroly."
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "Povolte asistentovi žádat o spouštění příkazů na tomto serveru pod uživatelem, pod kterým běží {{app}}. Každý příkaz před spuštěním schvalujete vy a každý se zapisuje do auditního protokolu.",
+    "enabled": "Shell asistenta",
+    "enabledHelp": "Ve výchozím stavu vypnuto. Vlastní nástroje aplikace {{app}} to nepotřebují.",
+    "enabledOn": "Shell asistenta zapnut",
+    "enabledOff": "Shell asistenta vypnut",
+    "allowed": "Povolené programy",
+    "allowedHelp": "Jeden na řádek. Chrání to před omyly, ne před odhodlaným modelem: povolený program může spustit další, proto si každý příkaz před schválením přečtěte. Prázdné znamená žádný shell.",
+    "badName": "„{{name}}“ není název programu",
+    "badNameHelp": "Uvádějte jen programy, jeden na řádek, bez operátorů shellu jako ; | & > nebo $.",
+    "saved": "Seznam povolených uložen",
+    "emptied": "Seznam povolených vyprázdněn"
   }
 }

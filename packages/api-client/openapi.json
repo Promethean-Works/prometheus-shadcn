@@ -1909,6 +1909,50 @@
             "type": "boolean",
             "title": "Web Research Enabled",
             "default": false
+          },
+          "spend_limit_usd": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spend Limit Usd"
+          },
+          "review_model": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review_tool_calls": {
+            "type": "boolean",
+            "title": "Review Tool Calls",
+            "default": false
+          },
+          "shell_enabled": {
+            "type": "boolean",
+            "title": "Shell Enabled",
+            "default": false
+          },
+          "shell_commands": {
+            "items": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[^\\s;&|<>()`$]+$"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Shell Commands"
           }
         },
         "type": "object",

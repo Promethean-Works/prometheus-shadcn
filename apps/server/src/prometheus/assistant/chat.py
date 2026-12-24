@@ -6,6 +6,7 @@ import asyncio
 import logging
 from collections.abc import Sequence
 from dataclasses import dataclass
+from decimal import Decimal
 
 from pydantic_ai import (
     Agent,
@@ -18,7 +19,9 @@ from pydantic_ai import (
     PartDeltaEvent,
     PartStartEvent,
     RunContext,
+    RunUsage,
     Tool,
+    ToolApproved,
     UsageLimits,
     capture_run_messages,
 )
@@ -34,7 +37,8 @@ from pydantic_ai.models import Model
 from sqlalchemy import Engine
 from sqlmodel import Session
 
-from prometheus.assistant import history, integrations, memory
+from prometheus import audit
+from prometheus.assistant import history, integrations, memory, review
 from prometheus.assistant.turns import Emit
 from prometheus.crypto import SecretBox
 from prometheus.db.models import AiConversation, AiIntegration, utcnow
@@ -77,6 +81,9 @@ class Request:
     messages: list[ModelMessage]
     prompt: str | None = None
     approvals: DeferredToolResults | None = None
+    review_model: Model | None = None
+    spent: float = 0
+    spend_limit: float | None = None
 
 
 def _advisor(model: Model) -> Tool[ToolContext]:
@@ -89,7 +96,10 @@ def _advisor(model: Model) -> Tool[ToolContext]:
         if asked:
             return "You already asked once in this reply."
         asked = True
-        result = await Agent(model).run(question, usage_limits=UsageLimits(request_limit=1))
+        # On the reply's own usage, so what it costs counts toward the spend limit.
+        result = await Agent(model).run(
+            question, usage=ctx.usage, usage_limits=UsageLimits(cost_limit=None)
+        )
         return result.output
 
     return Tool(ask_advisor)
@@ -115,50 +125,95 @@ async def run_turn(request: Request, emit: Emit) -> None:
         instructions=instructions,
         capabilities=[WebSearch(local=False)] if request.web_search else [],
     )
+    usage = RunUsage(cost=Decimal(str(request.spent)) if request.spent else None)
+    limits = UsageLimits(
+        request_limit=REQUEST_LIMIT,
+        cost_limit=Decimal(str(request.spend_limit)) if request.spend_limit else None,
+    )
+    reviewable = {t.name for t in tools if (t.metadata or {}).get("reviewable", True)}
+    messages = request.messages
+    prompt, approvals = request.prompt, request.approvals
     text = ""
     captured: list[ModelMessage] = []
     try:
-        with capture_run_messages() as captured:
-            async with agent.run_stream_events(
-                request.prompt,
-                message_history=request.messages,
-                deferred_tool_results=request.approvals,
-                model=request.model,
-                deps=context,
-                toolsets=[FunctionToolset(tools), *external],
-                usage_limits=UsageLimits(request_limit=REQUEST_LIMIT),
-            ) as events:
-                async for event in events:
-                    if isinstance(event, PartStartEvent) and isinstance(event.part, TextPart):
-                        text = event.part.content
-                        emit("text", text)
-                    elif isinstance(event, PartDeltaEvent) and isinstance(
-                        event.delta, TextPartDelta
-                    ):
-                        text += event.delta.content_delta
-                        emit("text", event.delta.content_delta)
-                    elif isinstance(event, FunctionToolCallEvent):
-                        part = event.part
-                        args = part.args_as_json_str()
-                        emit("tool", {"id": part.tool_call_id, "name": part.tool_name,
-                                      "args": args})
-                    elif isinstance(event, FunctionToolResultEvent):
-                        result = history.text_of(event.part.content)
-                        emit("tool_result", {"id": event.part.tool_call_id, "result": result})
-                    elif isinstance(event, AgentRunResultEvent):
-                        _save(context.engine, request, event.result.all_messages())
+        while True:
+            with capture_run_messages() as captured:
+                async with agent.run_stream_events(
+                    prompt,
+                    message_history=messages,
+                    deferred_tool_results=approvals,
+                    model=request.model,
+                    deps=context,
+                    toolsets=[FunctionToolset(tools), *external],
+                    usage=usage,
+                    usage_limits=limits,
+                ) as events:
+                    async for event in events:
+                        if isinstance(event, PartStartEvent) and isinstance(event.part, TextPart):
+                            text = event.part.content
+                            emit("text", text)
+                        elif isinstance(event, PartDeltaEvent) and isinstance(
+                            event.delta, TextPartDelta
+                        ):
+                            text += event.delta.content_delta
+                            emit("text", event.delta.content_delta)
+                        elif isinstance(event, FunctionToolCallEvent):
+                            part = event.part
+                            args = part.args_as_json_str()
+                            emit("tool", {"id": part.tool_call_id, "name": part.tool_name,
+                                          "args": args})
+                        elif isinstance(event, FunctionToolResultEvent):
+                            result = history.text_of(event.part.content)
+                            emit("tool_result", {"id": event.part.tool_call_id, "result": result})
+                        elif isinstance(event, AgentRunResultEvent):
+                            messages = event.result.all_messages()
+                            output = event.result.output
+                            _save(context.engine, request, messages, usage)
+            if not (
+                request.review_model
+                and isinstance(output, DeferredToolRequests)
+                and await review.all_safe(
+                    request.review_model,
+                    output.approvals,
+                    reviewable,
+                    _asked(messages),
+                    usage,
+                    limits,
+                )
+            ):
+                break
+            with Session(context.engine) as db:
+                for call in output.approvals:
+                    audit.record(db, context.username, "assistant.review.approve", call.tool_name)
+            prompt, text = None, ""
+            approvals = DeferredToolResults(
+                approvals={c.tool_call_id: ToolApproved() for c in output.approvals}
+            )
     except BaseException:
-        _save_interrupted(context.engine, request, list(captured), text)
+        _save_interrupted(context.engine, request, messages, list(captured), text, usage)
         raise
+    _save_cost(context.engine, request, usage)
     await _title(request)
 
 
-def _save(engine: Engine, request: Request, messages: Sequence[ModelMessage]) -> None:
+def _asked(messages: Sequence[ModelMessage]) -> str:
+    """The admin's latest message."""
+    for message in reversed(messages):
+        for part in message.parts:
+            if isinstance(part, UserPromptPart) and isinstance(part.content, str):
+                return part.content
+    return ""
+
+
+def _save(
+    engine: Engine, request: Request, messages: Sequence[ModelMessage], usage: RunUsage
+) -> None:
     with Session(engine) as db:
         row = db.get(AiConversation, request.conversation_id)
         if row is None:  # deleted while the reply ran
             return
         row.history = history.dump(messages)
+        row.cost_usd = float(usage.cost or 0)
         row.updated_at = utcnow()
         if row.title == NEW_CHAT and request.prompt:
             row.title = " ".join(request.prompt.split())[:TITLE_CHARS]
@@ -166,15 +221,30 @@ def _save(engine: Engine, request: Request, messages: Sequence[ModelMessage]) ->
         db.commit()
 
 
+def _save_cost(engine: Engine, request: Request, usage: RunUsage) -> None:
+    """The reviewer spends after the messages are saved."""
+    with Session(engine) as db:
+        if row := db.get(AiConversation, request.conversation_id):
+            row.cost_usd = float(usage.cost or 0)
+            db.add(row)
+            db.commit()
+
+
 def _save_interrupted(
-    engine: Engine, request: Request, captured: list[ModelMessage], text: str
+    engine: Engine,
+    request: Request,
+    before: list[ModelMessage],
+    captured: list[ModelMessage],
+    text: str,
+    usage: RunUsage,
 ) -> None:
-    if len(captured) > len(request.messages):
-        _save(engine, request, history.interrupted(captured, text))
-    elif request.prompt and not history.unanswered(request.messages):
+    """`before` is the history the stopped run started from."""
+    if len(captured) > len(before):
+        _save(engine, request, history.interrupted(captured, text), usage)
+    elif request.prompt and before is request.messages and not history.unanswered(before):
         # Nothing ran: keep the question. (A waiting approval stays waiting.)
         question = ModelRequest(parts=[UserPromptPart(request.prompt)])
-        _save(engine, request, [*request.messages, question])
+        _save(engine, request, [*before, question], usage)
 
 
 async def _title(request: Request) -> None:

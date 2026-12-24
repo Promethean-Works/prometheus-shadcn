@@ -17,14 +17,7 @@ router = APIRouter(prefix="/system", tags=["system"])
 # Capabilities the host reports to the UI.  The UI gates platform-specific
 # features on these (see docs/design/platform.md).  `capabilities` is always
 # an array (never null/undefined) so the client can safely call .find/.some on it.
-_CAPABILITIES = [
-    {
-        "id": "assistant.shell",
-        "label": "Assistant shell access",
-        "status": "missing",
-        "detail": "No shell provider is configured on this host.",
-    },
-]
+_CAPABILITIES: list[dict] = []
 
 
 class Capability(BaseModel):

@@ -45,7 +45,13 @@
     "advisorModelSaved": "Danışman modeli kaydedildi",
     "advisorOff": "Kapat",
     "advisorTurnedOff": "Danışman kapatıldı",
-    "advisorHelp": "İsteğe bağlı. Asistanın her yanıtta bir kez ikinci görüş alabileceği daha güçlü bir model. Sağlayıcısı tüm sohbeti değil, asistanın yazdığı soruyu görür."
+    "advisorHelp": "İsteğe bağlı. Asistanın her yanıtta bir kez ikinci görüş alabileceği daha güçlü bir model. Sağlayıcısı tüm sohbeti değil, asistanın yazdığı soruyu görür.",
+    "limitInvalid": "0'dan büyük bir tutar girin ya da boş bırakın",
+    "limitSet": "Sohbetler ${{value}} değerinde durur",
+    "limitNone": "Harcama sınırı yok",
+    "spendLimit": "Sohbet başına harcama sınırı (USD)",
+    "spendLimitPlaceholder": "Sınır yok",
+    "spendLimitHelp": "Bir sohbet bu kadar maliyete ulaşınca durur. Yalnızca fiyatı bilinen modellere uygulanır; yerel modeller ücretsizdir."
   },
   "tools": {
     "title": "Bellek ve araştırma",
@@ -114,5 +120,33 @@
     "token": "Belirteç",
     "tokenPlaceholder": "API belirteci veya OAuth erişim belirteci",
     "tokenHelp": "Düzenlerken boş bırakılırsa kayıtlı belirteç değişmeden korunur."
+  },
+  "review": {
+    "title": "Araç çağrılarını incele",
+    "description": "İkinci bir model, her eylemi Onayla/Reddet kartınıza ulaşmadan önce denetler ve açıkça güvenli olanları onaylar; böylece yalnızca riskli olanları görürsünüz.",
+    "model": "İnceleme modeli",
+    "clear": "Temizle",
+    "modelHelp": "Sağlayıcısı, her çağrının adını ve argümanlarını görür; tüm sohbeti görmez. Her denetim bir model çağrısı daha demektir ve harcama sınırına sayılır.",
+    "modelSaved": "İnceleme modeli kaydedildi",
+    "modelOff": "İnceleme kapatıldı",
+    "toggle": "Bana sormadan önce incele",
+    "toggleOn": "Araç çağrısı incelemesi açıldı",
+    "toggleOff": "Araç çağrısı incelemesi kapatıldı",
+    "helpWithModel": "Güvenli eylemler sizin yerinize onaylanır; riskli olanlar yine kartınıza gelir.",
+    "helpNoModel": "Önce bir inceleme modeli seçin."
+  },
+  "shell": {
+    "title": "Kabuk",
+    "description": "Asistanın bu sunucuda, {{app}}'nın çalıştığı kullanıcı olarak komut çalıştırmayı istemesine izin verin. Her komutu çalışmadan önce siz onaylarsınız ve her biri denetim günlüğüne yazılır.",
+    "enabled": "Asistan kabuğu",
+    "enabledHelp": "Varsayılan olarak kapalı. {{app}} uygulamasının kendi araçları buna ihtiyaç duymaz.",
+    "enabledOn": "Asistan kabuğu açıldı",
+    "enabledOff": "Asistan kabuğu kapatıldı",
+    "allowed": "İzin verilen programlar",
+    "allowedHelp": "Satır başına bir tane. Diğerleri siz sorulmadan reddedilir. Bu, hatalara karşı korur, kararlı bir modele karşı değil: izin verilen bir program başkalarını başlatabilir, bu yüzden onaylamadan önce her komutu okuyun. Boş olması kabuk yok demektir.",
+    "badName": "“{{name}}” bir program adı değil",
+    "badNameHelp": "Yalnızca program yazın, satır başına bir tane; ; | & > veya $ gibi kabuk operatörleri olmadan.",
+    "saved": "İzin listesi kaydedildi",
+    "emptied": "İzin listesi boşaltıldı"
   }
 }

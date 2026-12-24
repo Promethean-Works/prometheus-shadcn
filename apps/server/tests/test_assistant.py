@@ -2,7 +2,9 @@ import asyncio
 import json
 import sys
 import time
+from decimal import Decimal
 from pathlib import Path
+from types import SimpleNamespace
 
 import httpx2
 import pytest
@@ -41,6 +43,7 @@ class Script:
         self.requests: list[list] = []
         self.tools: list[str] = []
         self.instructions = ""
+        self.side_answer = '"Side answer"'
 
     async def __call__(self, messages, info: AgentInfo):
         self.requests.append(messages)
@@ -66,7 +69,7 @@ def script(monkeypatch: pytest.MonkeyPatch) -> Script:
     fake = Script()
 
     def plain(messages, info) -> ModelResponse:  # the title and advisor models
-        return ModelResponse(parts=[TextPart('"Side answer"')])
+        return ModelResponse(parts=[TextPart(fake.side_answer)])
 
     model = FunctionModel(plain, stream_function=fake)
     monkeypatch.setattr(providers, "build_model", lambda *args: model)
@@ -292,3 +295,82 @@ def test_provider_that_is_down(admin: TestClient) -> None:
     assert admin.post(f"/api/ai/providers/{provider}/test").status_code == 502
     [listed] = admin.get("/api/ai/models").json()
     assert listed["models"] == [] and listed["error"]
+
+
+def set_ai(admin: TestClient, **values: object) -> None:
+    assert admin.put("/api/settings/ai", json=values).status_code == 200
+
+
+def test_spend_limit(
+    admin: TestClient, script: Script, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def price(response: ModelResponse, **kwargs: object) -> None:
+        response.usage.cost = Decimal("0.6")
+
+    monkeypatch.setattr("pydantic_ai._agent_graph.fill_response_cost", price)
+    monkeypatch.setattr(
+        "pydantic_ai._agent_graph.best_effort_price",
+        lambda *a, **k: SimpleNamespace(total_price=Decimal("0.6")),
+    )
+    chat = new_chat(admin)
+    set_ai(admin, spend_limit_usd=1.0)
+    script.steps = ["one", "two"]
+    send(admin, chat, "first")
+    seen = send(admin, chat, "second")  # takes it to $1.20
+    assert any(name == "error" and "cost_limit" in data for name, data in seen)
+    res = admin.post(f"/api/ai/conversations/{chat}/messages", json={"text": "third"})
+    assert res.status_code == 422 and "spend limit" in res.json()["detail"]
+
+
+@pytest.mark.parametrize("verdict", ["SAFE", "ASK"])
+def test_review_approves_only_what_it_calls_safe(
+    admin: TestClient, script: Script, verdict: str
+) -> None:
+    chat = new_chat(admin)
+    ref = {"provider_id": admin.get("/api/ai/providers").json()[0]["id"], "model": "review"}
+    set_ai(admin, review_model=ref, review_tool_calls=True)
+    script.side_answer = verdict
+    script.steps = [("set_update_notice", {"enabled": True}), "Done."]
+    send(admin, chat, "Turn on the notice")
+    assert update_notice(admin) is (verdict == "SAFE")
+    status = "done" if verdict == "SAFE" else "pending"
+    assert parts(admin, chat)[1] == ("assistant", "tool", "set_update_notice", status)
+
+
+def shell_chat(admin: TestClient, programs: list[str]) -> str:
+    chat = new_chat(admin)
+    ref = {"provider_id": admin.get("/api/ai/providers").json()[0]["id"], "model": "review"}
+    set_ai(
+        admin,
+        shell_enabled=True,
+        shell_commands=programs,
+        review_model=ref,
+        review_tool_calls=True,
+    )
+    return chat
+
+
+def test_shell_runs_only_allowed_programs_once_approved(
+    admin: TestClient, script: Script
+) -> None:
+    chat = shell_chat(admin, ["echo"])
+    script.side_answer = "SAFE"  # the reviewer is never trusted with programs
+    script.steps = [("run_program", {"argv": ["echo", "a;", "$HOME"]}), "Ran."]
+    send(admin, chat, "Echo something")
+    assert parts(admin, chat)[1][3] == "pending"
+    seen = events(decide(admin, chat, {"call-1": True}))
+    result = next(data["result"] for name, data in seen if name == "tool_result")
+    assert result == "Exit code 0\na; $HOME\n"  # no shell interpreted it
+
+    script.steps = [("run_program", {"argv": ["cat", "/etc/hosts"]}), "No."]
+    send(admin, chat, "Read a file")
+    seen = events(decide(admin, chat, {"call-3": True}))
+    assert "isn't allowed" in next(d["result"] for n, d in seen if n == "tool_result")
+
+
+def test_shell_is_not_offered_until_turned_on(admin: TestClient, script: Script) -> None:
+    chat = new_chat(admin)
+    script.steps = ["ok"]
+    send(admin, chat, "Hi")
+    assert "run_program" not in script.tools
+    assert admin.put("/api/settings/ai", json={"shell_commands": ["rm -rf"]}).status_code == 422

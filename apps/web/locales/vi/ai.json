@@ -45,7 +45,13 @@
     "advisorModelSaved": "Đã lưu mô hình cố vấn",
     "advisorOff": "Tắt",
     "advisorTurnedOff": "Đã tắt cố vấn",
-    "advisorHelp": "Tùy chọn. Một mô hình mạnh hơn mà trợ lý có thể hỏi ý kiến thứ hai, mỗi câu trả lời một lần. Nhà cung cấp của nó chỉ thấy câu hỏi trợ lý viết, không thấy cả cuộc trò chuyện."
+    "advisorHelp": "Tùy chọn. Một mô hình mạnh hơn mà trợ lý có thể hỏi ý kiến thứ hai, mỗi câu trả lời một lần. Nhà cung cấp của nó chỉ thấy câu hỏi trợ lý viết, không thấy cả cuộc trò chuyện.",
+    "limitInvalid": "Nhập số lớn hơn 0, hoặc để trống",
+    "limitSet": "Cuộc trò chuyện dừng ở ${{value}}",
+    "limitNone": "Không giới hạn chi tiêu",
+    "spendLimit": "Giới hạn chi tiêu mỗi cuộc trò chuyện (USD)",
+    "spendLimitPlaceholder": "Không giới hạn",
+    "spendLimitHelp": "Cuộc trò chuyện dừng khi chi phí đạt mức này. Chỉ áp dụng cho mô hình có giá đã biết; mô hình cục bộ miễn phí."
   },
   "tools": {
     "title": "Bộ nhớ và nghiên cứu",
@@ -114,5 +120,33 @@
     "token": "Token",
     "tokenPlaceholder": "Token API hoặc token truy cập OAuth",
     "tokenHelp": "Để trống khi sửa, token đã lưu được giữ nguyên."
+  },
+  "review": {
+    "title": "Xem xét lệnh gọi công cụ",
+    "description": "Một mô hình thứ hai kiểm tra từng thao tác trước khi đến thẻ Duyệt/Từ chối của bạn và tự duyệt những thao tác rõ ràng an toàn, nên bạn chỉ thấy những thao tác rủi ro.",
+    "model": "Mô hình xem xét",
+    "clear": "Xóa",
+    "modelHelp": "Nhà cung cấp của nó thấy tên và đối số của mỗi lệnh gọi, không thấy toàn bộ cuộc trò chuyện. Mỗi lần kiểm tra là thêm một lệnh gọi mô hình và được tính vào giới hạn chi tiêu.",
+    "modelSaved": "Đã lưu mô hình xem xét",
+    "modelOff": "Đã tắt xem xét",
+    "toggle": "Xem xét trước khi hỏi tôi",
+    "toggleOn": "Đã bật xem xét lệnh gọi công cụ",
+    "toggleOff": "Đã tắt xem xét lệnh gọi công cụ",
+    "helpWithModel": "Thao tác an toàn được duyệt thay bạn; thao tác rủi ro vẫn đến thẻ của bạn.",
+    "helpNoModel": "Hãy chọn mô hình xem xét trước."
+  },
+  "shell": {
+    "title": "Shell",
+    "description": "Cho phép trợ lý yêu cầu chạy lệnh trên máy chủ này, với quyền của người dùng chạy {{app}}. Bạn duyệt từng lệnh trước khi chạy, và mỗi lệnh được ghi vào nhật ký kiểm tra.",
+    "enabled": "Shell của trợ lý",
+    "enabledHelp": "Tắt theo mặc định. Các công cụ sẵn có của {{app}} không cần đến nó.",
+    "enabledOn": "Đã bật shell của trợ lý",
+    "enabledOff": "Đã tắt shell của trợ lý",
+    "allowed": "Chương trình được phép",
+    "allowedHelp": "Mỗi dòng một chương trình. Cơ chế này chống nhầm lẫn, không chống được mô hình cố tình: chương trình được phép có thể khởi chạy chương trình khác, nên hãy đọc kỹ từng lệnh trước khi duyệt. Để trống nghĩa là không có shell.",
+    "badName": "“{{name}}” không phải tên chương trình",
+    "badNameHelp": "Chỉ liệt kê chương trình, mỗi dòng một cái, không có toán tử shell như ; | & > hoặc $.",
+    "saved": "Đã lưu danh sách cho phép",
+    "emptied": "Đã xóa trống danh sách cho phép"
   }
 }

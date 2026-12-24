@@ -45,7 +45,13 @@
     "advisorModelSaved": "Zapisano model doradcy",
     "advisorOff": "Wyłącz",
     "advisorTurnedOff": "Wyłączono doradcę",
-    "advisorHelp": "Opcjonalnie. Mocniejszy model, który asystent może raz na odpowiedź poprosić o drugą opinię. Jego dostawca widzi pytanie napisane przez asystenta, a nie cały czat."
+    "advisorHelp": "Opcjonalnie. Mocniejszy model, który asystent może raz na odpowiedź poprosić o drugą opinię. Jego dostawca widzi pytanie napisane przez asystenta, a nie cały czat.",
+    "limitInvalid": "Wpisz kwotę większą niż 0 lub zostaw pole puste",
+    "limitSet": "Czaty zatrzymują się przy ${{value}}",
+    "limitNone": "Bez limitu wydatków",
+    "spendLimit": "Limit wydatków na czat (USD)",
+    "spendLimitPlaceholder": "Bez limitu",
+    "spendLimitHelp": "Czat zatrzymuje się, gdy kosztuje tyle. Dotyczy tylko modeli ze znanymi cenami; modele lokalne są darmowe."
   },
   "tools": {
     "title": "Pamięć i wyszukiwanie",
@@ -114,5 +120,33 @@
     "token": "Token",
     "tokenPlaceholder": "Token API lub token dostępu OAuth",
     "tokenHelp": "Pozostawiony pusty przy edycji, zapisany token zostaje bez zmian."
+  },
+  "review": {
+    "title": "Sprawdzaj wywołania narzędzi",
+    "description": "Drugi model sprawdza każdą akcję, zanim trafi do Twojej karty Zatwierdź/Odrzuć, i zatwierdza te wyraźnie bezpieczne, więc widzisz tylko ryzykowne.",
+    "model": "Model weryfikujący",
+    "clear": "Wyczyść",
+    "modelHelp": "Jego dostawca widzi nazwę i argumenty każdego wywołania, nie cały czat. Każda kontrola to jedno dodatkowe wywołanie modelu i wlicza się do limitu wydatków.",
+    "modelSaved": "Zapisano model weryfikujący",
+    "modelOff": "Wyłączono weryfikację",
+    "toggle": "Sprawdzaj, zanim zapytasz",
+    "toggleOn": "Włączono sprawdzanie wywołań narzędzi",
+    "toggleOff": "Wyłączono sprawdzanie wywołań narzędzi",
+    "helpWithModel": "Bezpieczne akcje są zatwierdzane za Ciebie; ryzykowne nadal trafiają na Twoją kartę.",
+    "helpNoModel": "Najpierw wybierz model weryfikujący."
+  },
+  "shell": {
+    "title": "Powłoka",
+    "description": "Pozwól asystentowi prosić o uruchamianie poleceń na tym serwerze, jako użytkownik, na którym działa {{app}}. Każde polecenie zatwierdzasz przed uruchomieniem, a każde jest zapisywane w dzienniku audytu.",
+    "enabled": "Powłoka asystenta",
+    "enabledHelp": "Domyślnie wyłączone. Własne narzędzia {{app}} tego nie potrzebują.",
+    "enabledOn": "Włączono powłokę asystenta",
+    "enabledOff": "Wyłączono powłokę asystenta",
+    "allowed": "Dozwolone programy",
+    "allowedHelp": "Jeden w wierszu. To chroni przed pomyłkami, nie przed zdeterminowanym modelem: dozwolony program może uruchamiać inne, więc czytaj każde polecenie przed zatwierdzeniem. Puste oznacza brak powłoki.",
+    "badName": "„{{name}}” nie jest nazwą programu",
+    "badNameHelp": "Wypisz tylko programy, jeden w wierszu, bez operatorów powłoki takich jak ; | & > lub $.",
+    "saved": "Zapisano listę dozwolonych",
+    "emptied": "Opróżniono listę dozwolonych"
   }
 }

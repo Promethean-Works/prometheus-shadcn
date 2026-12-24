@@ -6,6 +6,7 @@
   "features": [
     "assistant",
     "updates",
-    "mcp_server"
+    "mcp_server",
+    "automation"
   ]
 }

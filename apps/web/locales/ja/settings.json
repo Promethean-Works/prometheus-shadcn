@@ -121,7 +121,8 @@
     "users": "ユーザー",
     "updates": "アップデート",
     "audit": "監査ログ",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "自動化"
   },
   "audit": {
     "title": "監査ログ",
@@ -147,5 +148,33 @@
     "lastUsed": "最終使用 {{when}}",
     "remove": "トークン {{name}} を削除",
     "adminOnly": "アクセストークンを管理できるのは管理者だけです。"
+  },
+  "automation": {
+    "title": "自動化",
+    "description": "スケジュールまたは Webhook でアクションを実行します。",
+    "name": "名前",
+    "action": "アクション",
+    "prompt": "プロンプト",
+    "promptHelp": "承認する人がいないため、アシスタントは参照のみで変更はできません。回答はチャットとして保存されます。",
+    "when": "トリガー",
+    "schedule": "スケジュール",
+    "webhook": "Webhook",
+    "cron": "cron 式",
+    "cronHelp": "5 項目: 分、時、日、月、曜日。サーバー時刻です。",
+    "create": "トリガーを追加",
+    "copyNow": "今すぐこのアドレスをコピーしてください。再表示はできません。POST リクエストを送ります。",
+    "enabled": "{{name}} のオン/オフ",
+    "run": "{{name}} を今すぐ実行",
+    "remove": "{{name}} を削除",
+    "adminOnly": "自動化を管理できるのは管理者だけです。",
+    "actions": {
+      "check_for_updates": "更新を確認",
+      "ask_assistant": "アシスタントに聞く"
+    },
+    "status": {
+      "running": "実行中",
+      "succeeded": "成功",
+      "failed": "失敗"
+    }
   }
 }

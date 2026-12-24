@@ -81,6 +81,7 @@ def create_app(
     loaded = features.load(APP.features if enabled is None else enabled)
     app.state.tools = [*CORE_TOOLS, *(tool for feature in loaded for tool in feature.tools)]
     app.state.features = loaded
+    app.state.actions = {a.id: a for feature in loaded for a in feature.actions}
     for feature in loaded:
         for router in feature.public_routers:
             app.include_router(router, prefix="/api")

@@ -123,7 +123,8 @@
     "users": "Utenti",
     "updates": "Aggiornamenti",
     "audit": "Audit",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "Automazione"
   },
   "audit": {
     "title": "Registro di audit",
@@ -149,5 +150,33 @@
     "lastUsed": "Ultimo uso {{when}}",
     "remove": "Elimina il token {{name}}",
     "adminOnly": "Solo gli amministratori gestiscono i token di accesso."
+  },
+  "automation": {
+    "title": "Automazione",
+    "description": "Esegui azioni secondo un orario o quando viene chiamato un webhook.",
+    "name": "Nome",
+    "action": "Azione",
+    "prompt": "Richiesta",
+    "promptHelp": "Nessuno può approvare, quindi l’assistente può consultare ma non modificare. La risposta resta come chat.",
+    "when": "Attivatore",
+    "schedule": "Orario",
+    "webhook": "Webhook",
+    "cron": "Espressione cron",
+    "cronHelp": "Cinque campi: minuto, ora, giorno, mese, giorno della settimana. Ora del server.",
+    "create": "Aggiungi attivatore",
+    "copyNow": "Copia ora l’indirizzo. Non verrà mostrato di nuovo. Inviagli una richiesta POST.",
+    "enabled": "Attiva o disattiva {{name}}",
+    "run": "Esegui ora {{name}}",
+    "remove": "Elimina {{name}}",
+    "adminOnly": "Solo gli amministratori gestiscono l’automazione.",
+    "actions": {
+      "check_for_updates": "Cerca aggiornamenti",
+      "ask_assistant": "Chiedi all’assistente"
+    },
+    "status": {
+      "running": "In corso",
+      "succeeded": "Riuscito",
+      "failed": "Non riuscito"
+    }
   }
 }

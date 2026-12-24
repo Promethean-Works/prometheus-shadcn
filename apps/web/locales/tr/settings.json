@@ -121,7 +121,8 @@
     "users": "Kullanıcılar",
     "updates": "Güncellemeler",
     "audit": "Denetim",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "Otomasyon"
   },
   "audit": {
     "title": "Denetim günlüğü",
@@ -147,5 +148,33 @@
     "lastUsed": "Son kullanım {{when}}",
     "remove": "{{name}} belirtecini sil",
     "adminOnly": "Erişim belirteçlerini yalnızca yöneticiler yönetebilir."
+  },
+  "automation": {
+    "title": "Otomasyon",
+    "description": "Eylemleri bir zamanlamayla veya webhook çağrılınca çalıştırın.",
+    "name": "Ad",
+    "action": "Eylem",
+    "prompt": "İstem",
+    "promptHelp": "Onaylayacak kimse olmadığından asistan yalnızca bakar, hiçbir şeyi değiştirmez. Yanıt sohbet olarak saklanır.",
+    "when": "Tetikleyici",
+    "schedule": "Zamanlama",
+    "webhook": "Webhook",
+    "cron": "Cron ifadesi",
+    "cronHelp": "Beş alan: dakika, saat, gün, ay, haftanın günü. Sunucu saati.",
+    "create": "Tetikleyici ekle",
+    "copyNow": "Bu adresi şimdi kopyalayın. Bir daha gösterilmez. Adrese POST isteği gönderin.",
+    "enabled": "{{name}} aç veya kapat",
+    "run": "{{name}} şimdi çalıştır",
+    "remove": "{{name}} sil",
+    "adminOnly": "Otomasyonu yalnızca yöneticiler yönetebilir.",
+    "actions": {
+      "check_for_updates": "Güncellemeleri denetle",
+      "ask_assistant": "Asistana sor"
+    },
+    "status": {
+      "running": "Çalışıyor",
+      "succeeded": "Başarılı",
+      "failed": "Başarısız"
+    }
   }
 }

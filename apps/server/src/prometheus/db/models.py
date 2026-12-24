@@ -147,3 +147,24 @@ class ApiToken(SQLModel, table=True):
     allow_changes: bool = False
     created_at: datetime = Field(default_factory=utcnow, sa_type=DateTime(timezone=True))
     last_used_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
+
+
+class Trigger(SQLModel, table=True):
+    """A schedule or webhook that runs an action (see prometheus.automation)."""
+
+    __tablename__ = "triggers"
+
+    id: int | None = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="users.id", index=True, ondelete="CASCADE")
+    name: str = Field(max_length=64)
+    action: str = Field(max_length=64)
+    prompt: str = Field(default="", max_length=10000)
+    cron: str | None = Field(default=None, max_length=64)
+    """None for a webhook."""
+    token_hash: str | None = Field(default=None, unique=True, index=True, max_length=64)
+    """SHA-256 of a webhook's secret."""
+    enabled: bool = True
+    created_at: datetime = Field(default_factory=utcnow, sa_type=DateTime(timezone=True))
+    last_run_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
+    last_status: str | None = Field(default=None, max_length=16)
+    last_error: str | None = Field(default=None, max_length=500)

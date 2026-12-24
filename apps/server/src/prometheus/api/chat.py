@@ -66,7 +66,7 @@ def _model_ref(row: AiConversation, settings: AiSettings) -> ModelRef | None:
     return settings.default_model
 
 
-def _build(db: Session, box: SecretBox, ref: ModelRef) -> tuple[str, Model]:
+def build_model(db: Session, box: SecretBox, ref: ModelRef) -> tuple[str, Model]:
     provider = db.get(AiProvider, ref.provider_id)
     if provider is None:
         raise HTTPException(
@@ -93,12 +93,12 @@ def _request(
             status.HTTP_422_UNPROCESSABLE_CONTENT,
             f"This chat reached the spend limit of ${limit:g}. Start a new one.",
         )
-    kind, model = _build(db, box, ref)
+    kind, model = build_model(db, box, ref)
 
     def optional(other: ModelRef | None) -> Model | None:
         if other is None or db.get(AiProvider, other.provider_id) is None:
             return None
-        return _build(db, box, other)[1]
+        return build_model(db, box, other)[1]
 
     return chat.Request(
         conversation_id=row.id,

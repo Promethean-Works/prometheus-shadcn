@@ -121,7 +121,8 @@
     "users": "Pengguna",
     "updates": "Pembaruan",
     "audit": "Log audit",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "Otomatisasi"
   },
   "audit": {
     "title": "Log audit",
@@ -147,5 +148,33 @@
     "lastUsed": "Terakhir dipakai {{when}}",
     "remove": "Hapus token {{name}}",
     "adminOnly": "Hanya admin yang dapat mengelola token akses."
+  },
+  "automation": {
+    "title": "Otomatisasi",
+    "description": "Jalankan aksi sesuai jadwal atau saat webhook dipanggil.",
+    "name": "Nama",
+    "action": "Aksi",
+    "prompt": "Perintah",
+    "promptHelp": "Tidak ada yang menyetujui, jadi asisten hanya bisa melihat, tidak mengubah. Jawabannya disimpan sebagai obrolan.",
+    "when": "Pemicu",
+    "schedule": "Jadwal",
+    "webhook": "Webhook",
+    "cron": "Ekspresi cron",
+    "cronHelp": "Lima kolom: menit, jam, hari, bulan, hari dalam minggu. Waktu server.",
+    "create": "Tambah pemicu",
+    "copyNow": "Salin alamat ini sekarang. Tidak akan ditampilkan lagi. Kirim permintaan POST ke sana.",
+    "enabled": "Nyalakan atau matikan {{name}}",
+    "run": "Jalankan {{name}} sekarang",
+    "remove": "Hapus {{name}}",
+    "adminOnly": "Hanya admin yang dapat mengelola otomatisasi.",
+    "actions": {
+      "check_for_updates": "Cek pembaruan",
+      "ask_assistant": "Tanya asisten"
+    },
+    "status": {
+      "running": "Berjalan",
+      "succeeded": "Berhasil",
+      "failed": "Gagal"
+    }
   }
 }

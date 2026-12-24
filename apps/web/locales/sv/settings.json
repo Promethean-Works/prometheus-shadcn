@@ -121,7 +121,8 @@
     "users": "Användare",
     "updates": "Uppdateringar",
     "audit": "Granskning",
-    "mcp": "MCP"
+    "mcp": "MCP",
+    "automation": "Automatisering"
   },
   "audit": {
     "title": "Granskningslogg",
@@ -147,5 +148,33 @@
     "lastUsed": "Senast använd {{when}}",
     "remove": "Ta bort token {{name}}",
     "adminOnly": "Endast administratörer kan hantera åtkomsttoken."
+  },
+  "automation": {
+    "title": "Automatisering",
+    "description": "Kör åtgärder enligt schema eller när en webhook anropas.",
+    "name": "Namn",
+    "action": "Åtgärd",
+    "prompt": "Prompt",
+    "promptHelp": "Ingen kan godkänna, så assistenten kan bara titta och ändrar inget. Svaret sparas som en chatt.",
+    "when": "Utlösare",
+    "schedule": "Schema",
+    "webhook": "Webhook",
+    "cron": "Cron-uttryck",
+    "cronHelp": "Fem fält: minut, timme, dag, månad, veckodag. Serverns tid.",
+    "create": "Lägg till utlösare",
+    "copyNow": "Kopiera adressen nu. Den visas inte igen. Skicka en POST-förfrågan till den.",
+    "enabled": "Slå på eller av {{name}}",
+    "run": "Kör {{name}} nu",
+    "remove": "Ta bort {{name}}",
+    "adminOnly": "Endast administratörer kan hantera automatisering.",
+    "actions": {
+      "check_for_updates": "Sök efter uppdateringar",
+      "ask_assistant": "Fråga assistenten"
+    },
+    "status": {
+      "running": "Pågår",
+      "succeeded": "Lyckades",
+      "failed": "Misslyckades"
+    }
   }
 }

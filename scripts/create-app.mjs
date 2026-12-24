@@ -151,7 +151,7 @@ the release. After that, \`docker compose pull && docker compose up -d\` updates
 
 - Name, slug, repo and features: \`${identity}\`
 - Logo: \`apps/web/components/logo.tsx\` and \`apps/web/app/icon.svg\`
-- Dashboard: \`apps/web/app/(app)/page.tsx\`
+- Dashboard: \`apps/web/app/(app)/page.tsx\` (features add their cards under \`dashboard\`)
 - A new feature: a module in \`apps/server/src/prometheus/features\` and one in \`apps/web/features\`
 `
 )

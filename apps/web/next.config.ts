@@ -1,9 +1,11 @@
 import type { NextConfig } from "next"
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants"
 
-// Where `prometheus serve` listens in development (see apps/server/README.md).
+import { APP } from "./lib/app"
+
+// Where the server listens in development (see apps/server/README.md).
 const API_DEV_ORIGIN =
-  process.env.PROMETHEUS_API_ORIGIN ??
+  process.env[`${APP.envPrefix}_API_ORIGIN`] ??
   "http://localhost:8420"
 
 const shared: NextConfig = {

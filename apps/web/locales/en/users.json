@@ -1,6 +1,6 @@
 {
   "title": "Users",
-  "description": "People who can sign in to this Athena. Admins can change everything; users can run their apps, browse the store, use files and arrange their own dashboard.",
+  "description": "People who can sign in to {{app}}. Admins can change everything; users manage only their own account, appearance and chats.",
   "add": "Add user",
   "you": "You",
   "created": "Added {{date}}",
@@ -13,7 +13,7 @@
   "removeFailed": "Couldn't remove the user",
   "removed": "{{name}} removed",
   "removeTitle": "Remove {{name}}?",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "They are signed out and can't sign in again. Their settings and chats are deleted.",
   "removeConfirm": "Remove",
   "cancel": "Cancel",
   "createTitle": "Add a user",

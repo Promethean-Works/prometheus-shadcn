@@ -1,6 +1,6 @@
 {
   "title": "Pengguna",
-  "description": "Orang yang dapat masuk ke Athena ini. Admin dapat mengubah semuanya; pengguna dapat menjalankan aplikasinya, menjelajahi toko, memakai berkas, dan menata dasbor sendiri.",
+  "description": "Orang yang dapat masuk ke {{app}}. Admin dapat mengubah semuanya; pengguna hanya mengelola akun, tampilan, dan obrolan mereka sendiri.",
   "add": "Tambah pengguna",
   "you": "Anda",
   "created": "Ditambahkan {{date}}",
@@ -13,7 +13,7 @@
   "removeFailed": "Tidak dapat menghapus pengguna",
   "removed": "{{name}} dihapus",
   "removeTitle": "Hapus {{name}}?",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "Mereka dikeluarkan dan tidak dapat masuk lagi. Pengaturan dan obrolan mereka dihapus.",
   "removeConfirm": "Hapus",
   "cancel": "Batal",
   "createTitle": "Tambah pengguna",

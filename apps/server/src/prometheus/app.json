@@ -1,0 +1,6 @@
+{
+  "name": "Prometheus",
+  "slug": "prometheus",
+  "description": "Base admin app template",
+  "repo": "Promethean-Works/prometheus-shadcn"
+}

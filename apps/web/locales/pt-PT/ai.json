@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "Shell",
-    "description": "Permite que o assistente peça para executar comandos neste servidor, com o utilizador com que o Athena é executado. Aprovas cada comando antes de ser executado e cada um é escrito no registo de auditoria.",
+    "description": "Permite que o assistente peça para executar comandos neste servidor, com o utilizador com que o {{app}} é executado. Aprovas cada comando antes de ser executado e cada um é escrito no registo de auditoria.",
     "enabled": "Shell do assistente",
-    "enabledHelp": "Desativado por predefinição. As ferramentas do próprio Athena (apps, pacotes, ficheiros) não precisam dele.",
+    "enabledHelp": "Desativado por predefinição. As ferramentas do próprio {{app}} não precisam disto.",
     "enabledOn": "Shell do assistente ativada",
     "enabledOff": "Shell do assistente desativada",
     "allowed": "Programas permitidos",
@@ -78,7 +78,7 @@
     "memoryHelp": "Guarda notas que as conversas seguintes leem, como a forma como este servidor está configurado. Cada administrador tem as suas. Ao desativar, as notas são mantidas; o assistente só deixa de as usar. As notas que pareçam instruções ocultas são recusadas e escritas no registo de auditoria.",
     "web": "Pesquisa na web",
     "webHelp": "Pesquisa na web com o <exa>Exa</exa> e lê as páginas que encontra. O servidor precisa de uma variável de ambiente <code>EXA_API_KEY</code> para qualquer pesquisa funcionar.",
-    "skills": "As competências são instruções que o assistente carrega quando uma tarefa precisa delas. Adiciona uma como uma pasta com um ficheiro <code>SKILL.md</code> em <code>assistant/skills</code>, dentro da pasta de dados do Athena."
+    "skills": "As competências são instruções que o assistente carrega quando uma tarefa precisa delas. Adiciona uma como uma pasta com um ficheiro <code>SKILL.md</code> em <code>assistant/skills</code>, dentro da pasta de dados do {{app}}."
   },
   "advanced": {
     "docker": "Sandbox Docker",
@@ -86,10 +86,10 @@
     "dockerNeeds": "Precisa primeiro de {{engine}} pronto.",
     "dockerNeedsFallback": "um motor de contentores",
     "coding": "Stack de programação",
-    "codingHelp": "Lê <code>AGENTS.md</code> e <code>CLAUDE.md</code> de <code>assistant/code-workspace</code> na pasta de dados do Athena, e lê ou escreve ficheiros aí. Ler é livre; cada escrita mostra primeiro um cartão Aprovar/Recusar.",
+    "codingHelp": "Lê <code>AGENTS.md</code> e <code>CLAUDE.md</code> de <code>assistant/code-workspace</code> na pasta de dados do {{app}}, e lê ou escreve ficheiros aí. Ler é livre; cada escrita mostra primeiro um cartão Aprovar/Recusar.",
     "durable": "Execução durável (experimental)",
     "durableName": "Execução durável",
-    "durableHelp": "Guarda um ponto de controlo de cada pedido ao modelo e chamada de ferramenta, para que uma conversa interrompida retome em vez de repetir trabalho pago. Precisa do pgtask e de uma base de dados Postgres (<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>); sem eles, não altera nada. Experimental: uma falha seguida de retoma ainda não foi testada de ponta a ponta.",
+    "durableHelp": "Guarda um ponto de controlo de cada pedido ao modelo e chamada de ferramenta, para que uma conversa interrompida retome em vez de repetir trabalho pago. Precisa do pgtask e de uma base de dados Postgres (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); sem eles, não altera nada. Experimental: uma falha seguida de retoma ainda não foi testada de ponta a ponta.",
     "browser": "Agente de navegador",
     "browserHelp": "Ainda não disponível: aguarda uma versão do browser-use que se instale juntamente com o resto do servidor. Mantém desativado."
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "Integrações alojadas",
-    "description": "Servidores MCP que o Athena executa para o assistente (GitHub, Linear, Notion, …). Cada um tem um token cifrado e as suas ações passam pelo teu cartão Aprovar/Recusar.",
+    "description": "Servidores MCP que o {{app}} executa para o assistente (GitHub, Linear, Notion, …). Cada um tem um token cifrado e as suas ações passam pelo teu cartão Aprovar/Recusar.",
     "add": "Adicionar integração",
     "emptyTitle": "Ainda sem integrações",
     "tokenSet": "token definido",
@@ -120,7 +120,7 @@
     "models": "Modelos",
     "modelsDescription": "De onde vêm os modelos do assistente e quais usa.",
     "tools": "Ferramentas",
-    "toolsDescription": "O que o assistente pode fazer além de gerir apps, pacotes e ficheiros.",
+    "toolsDescription": "O que mais o assistente pode fazer.",
     "advanced": "Avançado",
     "advancedDescription": "Desativado por predefinição. Cada um precisa de algo extra no servidor."
   },
@@ -165,22 +165,5 @@
     "token": "Token",
     "tokenPlaceholder": "Token de API ou token de acesso OAuth",
     "tokenHelp": "Se ficar vazio ao editar, o token guardado mantém-se inalterado."
-  },
-  "setup": {
-    "title": "Configurar o assistente de IA",
-    "description": "Opcional. O assistente responde a perguntas sobre este servidor e, com a tua aprovação, instala apps e gere pacotes e ficheiros.",
-    "addHint": "Adiciona um fornecedor na nuvem com uma chave de API ou um local, como o Ollama, o LM Studio ou o llama.cpp.",
-    "couldntConnect": "Não foi possível ligar",
-    "couldntSave": "Não foi possível guardar o modelo predefinido",
-    "connecting": "A ligar a {{name}}…",
-    "connected": "{{name}} está ligado",
-    "didntConnect": "{{name}} não ligou",
-    "editProvider": "Editar fornecedor",
-    "defaultModel": "Modelo predefinido",
-    "defaultModelHelp": "As novas conversas começam com ele. Só os modelos que podem usar ferramentas funcionam com o assistente.",
-    "finish": "Concluir",
-    "skipModel": "Ignorar o modelo predefinido",
-    "skip": "Ignorar por agora",
-    "later": "Podes alterar isto mais tarde em Definições → IA."
   }
 }

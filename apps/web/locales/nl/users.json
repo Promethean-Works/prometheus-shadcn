@@ -1,6 +1,6 @@
 {
   "title": "Gebruikers",
-  "description": "Mensen die kunnen inloggen op deze Athena. Beheerders kunnen alles wijzigen; gebruikers kunnen hun apps starten, de store bekijken, bestanden gebruiken en hun eigen dashboard indelen.",
+  "description": "Mensen die kunnen inloggen bij {{app}}. Beheerders kunnen alles wijzigen; gebruikers beheren alleen hun eigen account, weergave en chats.",
   "add": "Gebruiker toevoegen",
   "you": "Jij",
   "created": "Toegevoegd op {{date}}",
@@ -13,7 +13,7 @@
   "removeFailed": "Kan de gebruiker niet verwijderen",
   "removed": "{{name}} verwijderd",
   "removeTitle": "{{name}} verwijderen?",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "Deze persoon wordt uitgelogd en kan niet meer inloggen. Diens instellingen en chats worden verwijderd.",
   "removeConfirm": "Verwijderen",
   "cancel": "Annuleren",
   "createTitle": "Gebruiker toevoegen",

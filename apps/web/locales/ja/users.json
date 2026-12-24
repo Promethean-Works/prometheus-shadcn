@@ -1,6 +1,6 @@
 {
   "title": "ユーザー",
-  "description": "このAthenaにサインインできる人です。管理者はすべてを変更できます。ユーザーは自分のアプリの実行、ストアの閲覧、ファイルの利用、自分のダッシュボードの並べ替えができます。",
+  "description": "{{app}} にサインインできる人です。管理者はすべてを変更できます。ユーザーは自分のアカウント、外観、チャットのみを管理します。",
   "add": "ユーザーを追加",
   "you": "あなた",
   "created": "{{date}} に追加",
@@ -13,7 +13,7 @@
   "removeFailed": "ユーザーを削除できませんでした",
   "removed": "{{name}} を削除しました",
   "removeTitle": "{{name}} を削除しますか？",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "サインアウトされ、再びサインインできなくなります。設定とチャットは削除されます。",
   "removeConfirm": "削除",
   "cancel": "キャンセル",
   "createTitle": "ユーザーを追加",

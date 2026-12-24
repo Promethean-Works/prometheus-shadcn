@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "셸",
-    "description": "어시스턴트가 Athena를 실행하는 사용자 권한으로 이 서버에서 명령 실행을 요청할 수 있게 해요. 모든 명령은 실행 전에 승인해야 하고, 각 명령은 감사 로그에 기록돼요.",
+    "description": "어시스턴트가 {{app}}를 실행하는 사용자 권한으로 이 서버에서 명령 실행을 요청할 수 있게 해요. 모든 명령은 실행 전에 승인해야 하고, 각 명령은 감사 로그에 기록돼요.",
     "enabled": "어시스턴트 셸",
-    "enabledHelp": "기본값은 꺼짐이에요. Athena의 자체 도구(앱, 패키지, 파일)에는 필요하지 않아요.",
+    "enabledHelp": "기본적으로 꺼져 있습니다. {{app}} 자체 도구에는 필요하지 않습니다.",
     "enabledOn": "어시스턴트 셸을 켰어요",
     "enabledOff": "어시스턴트 셸을 껐어요",
     "allowed": "허용된 프로그램",
@@ -78,7 +78,7 @@
     "memoryHelp": "이후 대화에서 읽을 수 있는 메모를 보관해요. 예를 들면 이 서버의 구성 방식이에요. 관리자마다 각자의 메모리가 있어요. 끄면 메모는 유지되고 어시스턴트가 사용만 하지 않아요. 숨겨진 지시처럼 보이는 메모는 거부되고 감사 로그에 기록돼요.",
     "web": "웹 조사",
     "webHelp": "<exa>Exa</exa>로 웹을 검색하고 찾은 페이지를 읽어요. 검색하려면 서버에 <code>EXA_API_KEY</code> 환경 변수가 필요해요.",
-    "skills": "스킬은 작업에 필요할 때 어시스턴트가 불러오는 지침이에요. Athena 데이터 폴더의 <code>assistant/skills</code>에 <code>SKILL.md</code> 파일이 있는 폴더로 추가하세요."
+    "skills": "스킬은 작업에 필요할 때 어시스턴트가 불러오는 지침이에요. {{app}} 데이터 폴더의 <code>assistant/skills</code>에 <code>SKILL.md</code> 파일이 있는 폴더로 추가하세요."
   },
   "advanced": {
     "docker": "Docker 샌드박스",
@@ -86,10 +86,10 @@
     "dockerNeeds": "먼저 {{engine}}이(가) 준비되어야 해요.",
     "dockerNeedsFallback": "컨테이너 엔진",
     "coding": "코딩 스택",
-    "codingHelp": "Athena 데이터 폴더의 <code>assistant/code-workspace</code>에서 <code>AGENTS.md</code>와 <code>CLAUDE.md</code>를 읽고, 그곳의 파일을 읽거나 써요. 읽기는 자유롭고, 쓰기는 항상 먼저 승인/거부 카드가 표시돼요.",
+    "codingHelp": "{{app}} 데이터 폴더의 <code>assistant/code-workspace</code>에서 <code>AGENTS.md</code>와 <code>CLAUDE.md</code>를 읽고, 그곳의 파일을 읽거나 써요. 읽기는 자유롭고, 쓰기는 항상 먼저 승인/거부 카드가 표시돼요.",
     "durable": "내구성 있는 실행 (실험적)",
     "durableName": "내구성 있는 실행",
-    "durableHelp": "모델 요청과 도구 호출마다 체크포인트를 남겨서, 중단된 대화가 유료 작업을 반복하지 않고 이어져요. pgtask와 Postgres 데이터베이스(<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>)가 필요하며, 없으면 아무것도 바뀌지 않아요. 실험적 기능이에요. 충돌 후 재개는 아직 전체 과정을 테스트하지 않았어요.",
+    "durableHelp": "모델 요청과 도구 호출마다 체크포인트를 남겨서, 중단된 대화가 유료 작업을 반복하지 않고 이어져요. pgtask와 Postgres 데이터베이스(<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>)가 필요하며, 없으면 아무것도 바뀌지 않아요. 실험적 기능이에요. 충돌 후 재개는 아직 전체 과정을 테스트하지 않았어요.",
     "browser": "브라우저 에이전트",
     "browserHelp": "아직 사용할 수 없어요. 서버의 나머지 구성 요소와 함께 설치되는 browser-use 릴리스를 기다리고 있어요. 꺼 두세요."
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "호스팅 통합",
-    "description": "Athena가 어시스턴트를 위해 실행하는 MCP 서버예요(GitHub, Linear, Notion 등). 각각 암호화된 토큰이 있고, 작업은 승인/거부 카드를 거쳐요.",
+    "description": "{{app}}가 어시스턴트를 위해 실행하는 MCP 서버예요(GitHub, Linear, Notion 등). 각각 암호화된 토큰이 있고, 작업은 승인/거부 카드를 거쳐요.",
     "add": "통합 추가",
     "emptyTitle": "아직 통합이 없어요",
     "tokenSet": "토큰 설정됨",
@@ -120,7 +120,7 @@
     "models": "모델",
     "modelsDescription": "어시스턴트의 모델이 어디서 오고 어떤 모델을 쓰는지 설정해요.",
     "tools": "도구",
-    "toolsDescription": "앱, 패키지, 파일 관리 외에 어시스턴트가 할 수 있는 일이에요.",
+    "toolsDescription": "어시스턴트가 할 수 있는 다른 작업입니다.",
     "advanced": "고급",
     "advancedDescription": "기본값은 꺼짐이에요. 각 항목은 서버에 추가 구성이 필요해요."
   },
@@ -165,22 +165,5 @@
     "token": "토큰",
     "tokenPlaceholder": "API 토큰 또는 OAuth 액세스 토큰",
     "tokenHelp": "편집할 때 비워 두면 저장된 토큰을 그대로 유지해요."
-  },
-  "setup": {
-    "title": "AI 어시스턴트 설정",
-    "description": "선택 사항이에요. 어시스턴트는 이 서버에 대한 질문에 답하고, 승인하면 앱을 설치하거나 패키지와 파일을 관리해요.",
-    "addHint": "API 키를 쓰는 클라우드 제공자나 Ollama, LM Studio, llama.cpp 같은 로컬 제공자를 추가하세요.",
-    "couldntConnect": "연결할 수 없어요",
-    "couldntSave": "기본 모델을 저장할 수 없어요",
-    "connecting": "{{name}}에 연결하는 중…",
-    "connected": "{{name}}에 연결되었어요",
-    "didntConnect": "{{name}}에 연결하지 못했어요",
-    "editProvider": "제공자 편집",
-    "defaultModel": "기본 모델",
-    "defaultModelHelp": "새 대화가 이 모델로 시작해요. 도구를 사용할 수 있는 모델만 어시스턴트와 함께 작동해요.",
-    "finish": "완료",
-    "skipModel": "기본 모델 건너뛰기",
-    "skip": "나중에 하기",
-    "later": "나중에 설정 → AI에서 바꿀 수 있어요."
   }
 }

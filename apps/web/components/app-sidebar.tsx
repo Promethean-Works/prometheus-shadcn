@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 
 import { Logo } from "@/components/logo"
+import { APP } from "@/lib/app"
 import { navMain, navSecondary } from "@/components/nav"
 import { NavMain } from "@/components/nav-main"
 import { NavSecondary } from "@/components/nav-secondary"
@@ -30,7 +31,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             >
               <Logo className="size-6!" />
               <span className="font-(family-name:--font-libre-baskerville) text-base font-bold">
-                Template
+                {APP.name}
               </span>
             </SidebarMenuButton>
           </SidebarMenuItem>

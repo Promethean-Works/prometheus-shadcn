@@ -1,6 +1,6 @@
 {
   "title": "Utilizatori",
-  "description": "Persoanele care se pot autentifica în acest Athena. Administratorii pot schimba orice; utilizatorii își pot rula aplicațiile, pot răsfoi magazinul, pot folosi fișierele și își pot aranja propriul panou.",
+  "description": "Persoanele care se pot autentifica în {{app}}. Administratorii pot modifica orice; utilizatorii își gestionează doar contul, aspectul și conversațiile.",
   "add": "Adaugă utilizator",
   "you": "Tu",
   "created": "Adăugat pe {{date}}",
@@ -13,7 +13,7 @@
   "removeFailed": "Nu s-a putut elimina utilizatorul",
   "removed": "{{name}} a fost eliminat",
   "removeTitle": "Elimini {{name}}?",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "Persoana este deconectată și nu se mai poate autentifica. Setările și conversațiile ei sunt șterse.",
   "removeConfirm": "Elimină",
   "cancel": "Anulează",
   "createTitle": "Adaugă un utilizator",

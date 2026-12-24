@@ -1,6 +1,6 @@
 {
   "title": "用户",
-  "description": "可以登录这台 Athena 的人。管理员可以更改所有设置；用户可以运行自己的应用、浏览商店、使用文件并整理自己的仪表板。",
+  "description": "可以登录 {{app}} 的人。管理员可以更改一切；普通用户只能管理自己的账户、外观和对话。",
   "add": "添加用户",
   "you": "你",
   "created": "添加于 {{date}}",
@@ -13,7 +13,7 @@
   "removeFailed": "无法移除用户",
   "removed": "已移除 {{name}}",
   "removeTitle": "移除 {{name}}？",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "该用户会被退出登录且无法再次登录。其设置和对话将被删除。",
   "removeConfirm": "移除",
   "cancel": "取消",
   "createTitle": "添加用户",

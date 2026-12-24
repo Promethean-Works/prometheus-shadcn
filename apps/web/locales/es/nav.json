@@ -1,25 +1,12 @@
 {
   "dashboard": "Panel",
-  "apps": "Apps",
-  "store": "Tienda",
-  "packages": "Paquetes",
-  "automation": "Automatización",
   "files": "Archivos",
-  "networkShares": "Recursos compartidos de red",
   "cloud": "Nube",
   "containers": "Contenedores",
-  "terminal": "Terminal",
   "assistant": "Asistente",
-  "backups": "Copias de seguridad",
   "settings": "Ajustes",
   "help": "Ayuda",
   "roleAdmin": "Administrador",
   "roleUser": "Usuario",
-  "tunnelAddress": "Dirección del túnel",
-  "restartAthena": "Reiniciar Athena",
-  "logOut": "Cerrar sesión",
-  "adminOnly": {
-    "title": "Solo para administradores",
-    "description": "Pídele a un administrador si lo necesitas."
-  }
+  "logOut": "Cerrar sesión"
 }

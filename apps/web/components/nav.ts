@@ -2,6 +2,8 @@ import type { ParseKeys } from "i18next"
 import type { LucideIcon } from "lucide-react"
 import { LayoutDashboardIcon, Settings2Icon, CircleHelpIcon } from "lucide-react"
 
+import { APP } from "@/lib/app"
+
 export type NavItem = {
   /** Key in the `nav` locale namespace. */
   titleKey: ParseKeys<"nav">
@@ -35,7 +37,7 @@ export const navSecondary: NavItem[] = [
   { titleKey: "settings", url: "/settings/", icon: Settings2Icon },
   {
     titleKey: "help",
-    url: "https://github.com/Promethean-Works/prometheus-shadcn#readme",
+    url: `${APP.repoUrl}#readme`,
     icon: CircleHelpIcon,
     external: true,
   },

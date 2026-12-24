@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "Kabuk",
-    "description": "Asistanın bu sunucuda, Athena'nın çalıştığı kullanıcı olarak komut çalıştırmayı istemesine izin verin. Her komutu çalışmadan önce siz onaylarsınız ve her biri denetim günlüğüne yazılır.",
+    "description": "Asistanın bu sunucuda, {{app}}'nın çalıştığı kullanıcı olarak komut çalıştırmayı istemesine izin verin. Her komutu çalışmadan önce siz onaylarsınız ve her biri denetim günlüğüne yazılır.",
     "enabled": "Asistan kabuğu",
-    "enabledHelp": "Varsayılan olarak kapalı. Athena'nın kendi araçları (uygulamalar, paketler, dosyalar) buna ihtiyaç duymaz.",
+    "enabledHelp": "Varsayılan olarak kapalı. {{app}} uygulamasının kendi araçları buna ihtiyaç duymaz.",
     "enabledOn": "Asistan kabuğu açıldı",
     "enabledOff": "Asistan kabuğu kapatıldı",
     "allowed": "İzin verilen programlar",
@@ -78,7 +78,7 @@
     "memoryHelp": "Sonraki sohbetlerin okuduğu notları tutar; örneğin bu sunucunun nasıl kurulduğu. Her yönetici kendi notlarına sahiptir. Kapatmak notları korur; asistan yalnızca onları kullanmayı bırakır. Gizli talimata benzeyen notlar reddedilir ve denetim günlüğüne yazılır.",
     "web": "Web araştırması",
     "webHelp": "<exa>Exa</exa> ile web'de arama yapar ve bulduğu sayfaları okur. Herhangi bir aramanın çalışması için sunucuda <code>EXA_API_KEY</code> ortam değişkeni gerekir.",
-    "skills": "Beceriler, asistanın bir görev gerektirdiğinde yüklediği talimatlardır. Athena'nın veri klasöründeki <code>assistant/skills</code> içine, <code>SKILL.md</code> dosyası olan bir klasör olarak ekleyin."
+    "skills": "Beceriler, asistanın bir görev gerektirdiğinde yüklediği talimatlardır. {{app}}'nın veri klasöründeki <code>assistant/skills</code> içine, <code>SKILL.md</code> dosyası olan bir klasör olarak ekleyin."
   },
   "advanced": {
     "docker": "Docker korumalı alanı",
@@ -86,10 +86,10 @@
     "dockerNeeds": "Önce {{engine}} hazır olmalı.",
     "dockerNeedsFallback": "bir konteyner motoru",
     "coding": "Kodlama yığını",
-    "codingHelp": "Athena'nın veri klasöründeki <code>assistant/code-workspace</code> içinden <code>AGENTS.md</code> ve <code>CLAUDE.md</code> dosyalarını okur, orada dosya okur veya yazar. Okuma ücretsizdir; her yazma önce bir Onayla/Reddet kartı gösterir.",
+    "codingHelp": "{{app}}'nın veri klasöründeki <code>assistant/code-workspace</code> içinden <code>AGENTS.md</code> ve <code>CLAUDE.md</code> dosyalarını okur, orada dosya okur veya yazar. Okuma ücretsizdir; her yazma önce bir Onayla/Reddet kartı gösterir.",
     "durable": "Dayanıklı yürütme (deneysel)",
     "durableName": "Dayanıklı yürütme",
-    "durableHelp": "Her model isteğini ve araç çağrısını denetim noktasına alır; böylece kesintiye uğrayan bir sohbet, ücretli işi tekrarlamak yerine kaldığı yerden devam eder. pgtask ve bir Postgres veritabanı (<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>) gerekir; bunlar olmadan hiçbir şeyi değiştirmez. Deneysel: çökme ve devam etme henüz uçtan uca test edilmedi.",
+    "durableHelp": "Her model isteğini ve araç çağrısını denetim noktasına alır; böylece kesintiye uğrayan bir sohbet, ücretli işi tekrarlamak yerine kaldığı yerden devam eder. pgtask ve bir Postgres veritabanı (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>) gerekir; bunlar olmadan hiçbir şeyi değiştirmez. Deneysel: çökme ve devam etme henüz uçtan uca test edilmedi.",
     "browser": "Tarayıcı ajanı",
     "browserHelp": "Henüz kullanılamıyor: sunucunun geri kalanıyla birlikte kurulabilen bir browser-use sürümünü bekliyor. Kapalı tutun."
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "Barındırılan entegrasyonlar",
-    "description": "Athena'nın asistan için çalıştırdığı MCP sunucuları (GitHub, Linear, Notion, …). Her birinin şifreli bir belirteci vardır ve eylemleri Onayla/Reddet kartınızdan geçer.",
+    "description": "{{app}}'nın asistan için çalıştırdığı MCP sunucuları (GitHub, Linear, Notion, …). Her birinin şifreli bir belirteci vardır ve eylemleri Onayla/Reddet kartınızdan geçer.",
     "add": "Entegrasyon ekle",
     "emptyTitle": "Henüz entegrasyon yok",
     "tokenSet": "belirteç ayarlı",
@@ -120,7 +120,7 @@
     "models": "Modeller",
     "modelsDescription": "Asistanın modellerinin nereden geldiği ve hangilerini kullandığı.",
     "tools": "Araçlar",
-    "toolsDescription": "Asistanın uygulamaları, paketleri ve dosyaları yönetmenin dışında yapabilecekleri.",
+    "toolsDescription": "Asistanın başka neler yapabileceği.",
     "advanced": "Gelişmiş",
     "advancedDescription": "Varsayılan olarak kapalı. Her birinin sunucuda ek bir şeye ihtiyacı var."
   },
@@ -165,22 +165,5 @@
     "token": "Belirteç",
     "tokenPlaceholder": "API belirteci veya OAuth erişim belirteci",
     "tokenHelp": "Düzenlerken boş bırakılırsa kayıtlı belirteç değişmeden korunur."
-  },
-  "setup": {
-    "title": "Yapay zekâ asistanını ayarla",
-    "description": "İsteğe bağlı. Asistan bu sunucu hakkındaki soruları yanıtlar ve onayınızla uygulama kurar, paketleri ve dosyaları yönetir.",
-    "addHint": "API anahtarıyla bir bulut sağlayıcı ya da Ollama, LM Studio veya llama.cpp gibi yerel bir sağlayıcı ekleyin.",
-    "couldntConnect": "Bağlanılamadı",
-    "couldntSave": "Varsayılan model kaydedilemedi",
-    "connecting": "{{name}} sağlayıcısına bağlanılıyor…",
-    "connected": "{{name}} bağlı",
-    "didntConnect": "{{name}} bağlanamadı",
-    "editProvider": "Sağlayıcıyı düzenle",
-    "defaultModel": "Varsayılan model",
-    "defaultModelHelp": "Yeni sohbetler bununla başlar. Asistanla yalnızca araç kullanabilen modeller çalışır.",
-    "finish": "Bitir",
-    "skipModel": "Varsayılan modeli atla",
-    "skip": "Şimdilik atla",
-    "later": "Bunu daha sonra Ayarlar → Yapay zekâ bölümünden değiştirebilirsiniz."
   }
 }

@@ -1,6 +1,6 @@
 {
   "title": "사용자",
-  "description": "이 Athena에 로그인할 수 있는 사람들이에요. 관리자는 모든 것을 바꿀 수 있고, 사용자는 자기 앱을 실행하고, 스토어를 둘러보고, 파일을 쓰고, 자기 대시보드를 꾸밀 수 있어요.",
+  "description": "{{app}}에 로그인할 수 있는 사람입니다. 관리자는 모든 것을 변경할 수 있고, 사용자는 자신의 계정, 화면 설정, 채팅만 관리합니다.",
   "add": "사용자 추가",
   "you": "나",
   "created": "{{date}}에 추가됨",
@@ -13,7 +13,7 @@
   "removeFailed": "사용자를 삭제할 수 없어요",
   "removed": "{{name}} 님을 삭제했어요",
   "removeTitle": "{{name}} 님을 삭제할까요?",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "로그아웃되며 다시 로그인할 수 없습니다. 설정과 채팅이 삭제됩니다.",
   "removeConfirm": "삭제",
   "cancel": "취소",
   "createTitle": "사용자 추가",

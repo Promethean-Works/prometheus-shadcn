@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "Shell",
-    "description": "Povolte asistentovi žádat o spouštění příkazů na tomto serveru pod uživatelem, pod kterým běží Athena. Každý příkaz před spuštěním schvalujete vy a každý se zapisuje do auditního protokolu.",
+    "description": "Povolte asistentovi žádat o spouštění příkazů na tomto serveru pod uživatelem, pod kterým běží {{app}}. Každý příkaz před spuštěním schvalujete vy a každý se zapisuje do auditního protokolu.",
     "enabled": "Shell asistenta",
-    "enabledHelp": "Ve výchozím stavu vypnuto. Vlastní nástroje Athena (aplikace, balíčky, soubory) ho nepotřebují.",
+    "enabledHelp": "Ve výchozím stavu vypnuto. Vlastní nástroje aplikace {{app}} to nepotřebují.",
     "enabledOn": "Shell asistenta zapnut",
     "enabledOff": "Shell asistenta vypnut",
     "allowed": "Povolené programy",
@@ -78,7 +78,7 @@
     "memoryHelp": "Uchovává poznámky, které čtou další chaty, například jak je tento server nastaven. Každý správce má vlastní. Po vypnutí poznámky zůstanou; asistent je jen přestane používat. Poznámky podobné skrytým pokynům se odmítnou a zapíšou do auditního protokolu.",
     "web": "Vyhledávání na webu",
     "webHelp": "Hledá na webu přes <exa>Exa</exa> a čte nalezené stránky. Aby vyhledávání fungovalo, server potřebuje proměnnou prostředí <code>EXA_API_KEY</code>.",
-    "skills": "Dovednosti jsou pokyny, které asistent načte, když je úkol potřebuje. Přidejte je jako složku se souborem <code>SKILL.md</code> do <code>assistant/skills</code> v datové složce Athena."
+    "skills": "Dovednosti jsou pokyny, které asistent načte, když je úkol potřebuje. Přidejte je jako složku se souborem <code>SKILL.md</code> do <code>assistant/skills</code> v datové složce {{app}}."
   },
   "advanced": {
     "docker": "Sandbox v Dockeru",
@@ -86,10 +86,10 @@
     "dockerNeeds": "Nejdřív musí být připraven {{engine}}.",
     "dockerNeedsFallback": "kontejnerový engine",
     "coding": "Programátorská sada",
-    "codingHelp": "Čte <code>AGENTS.md</code> a <code>CLAUDE.md</code> z <code>assistant/code-workspace</code> v datové složce Athena a tam také čte nebo zapisuje soubory. Čtení je volné; každý zápis nejdřív zobrazí kartu Schválit/Zamítnout.",
+    "codingHelp": "Čte <code>AGENTS.md</code> a <code>CLAUDE.md</code> z <code>assistant/code-workspace</code> v datové složce {{app}} a tam také čte nebo zapisuje soubory. Čtení je volné; každý zápis nejdřív zobrazí kartu Schválit/Zamítnout.",
     "durable": "Odolné provádění (experimentální)",
     "durableName": "Odolné provádění",
-    "durableHelp": "Ukládá kontrolní body každého požadavku na model a volání nástroje, takže přerušený chat pokračuje, místo aby opakoval placenou práci. Vyžaduje pgtask a databázi Postgres (<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>); bez nich nic nemění. Experimentální: pád a obnovení zatím nebyly otestovány od začátku do konce.",
+    "durableHelp": "Ukládá kontrolní body každého požadavku na model a volání nástroje, takže přerušený chat pokračuje, místo aby opakoval placenou práci. Vyžaduje pgtask a databázi Postgres (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); bez nich nic nemění. Experimentální: pád a obnovení zatím nebyly otestovány od začátku do konce.",
     "browser": "Agent prohlížeče",
     "browserHelp": "Zatím není k dispozici: čeká na vydání browser-use, které se nainstaluje spolu se zbytkem serveru. Nechte vypnuto."
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "Hostované integrace",
-    "description": "Servery MCP, které Athena spouští pro asistenta (GitHub, Linear, Notion, …). Každý má šifrovaný token a jeho akce procházejí vaší kartou Schválit/Zamítnout.",
+    "description": "Servery MCP, které {{app}} spouští pro asistenta (GitHub, Linear, Notion, …). Každý má šifrovaný token a jeho akce procházejí vaší kartou Schválit/Zamítnout.",
     "add": "Přidat integraci",
     "emptyTitle": "Zatím žádné integrace",
     "tokenSet": "token nastaven",
@@ -120,7 +120,7 @@
     "models": "Modely",
     "modelsDescription": "Odkud se berou modely asistenta a které používá.",
     "tools": "Nástroje",
-    "toolsDescription": "Co asistent umí kromě správy aplikací, balíčků a souborů.",
+    "toolsDescription": "Co dalšího asistent umí.",
     "advanced": "Pokročilé",
     "advancedDescription": "Ve výchozím stavu vypnuto. Každá možnost vyžaduje na serveru něco navíc."
   },
@@ -165,22 +165,5 @@
     "token": "Token",
     "tokenPlaceholder": "Token API nebo přístupový token OAuth",
     "tokenHelp": "Když při úpravě zůstane prázdný, uložený token se nezmění."
-  },
-  "setup": {
-    "title": "Nastavení asistenta AI",
-    "description": "Volitelné. Asistent odpovídá na otázky o tomto serveru a s vaším souhlasem instaluje aplikace a spravuje balíčky a soubory.",
-    "addHint": "Přidejte cloudového poskytovatele s klíčem API, nebo místního, například Ollama, LM Studio či llama.cpp.",
-    "couldntConnect": "Připojení se nepovedlo",
-    "couldntSave": "Výchozí model se nepodařilo uložit",
-    "connecting": "Připojování k {{name}}…",
-    "connected": "{{name}} je připojen",
-    "didntConnect": "{{name}} se nepřipojil",
-    "editProvider": "Upravit poskytovatele",
-    "defaultModel": "Výchozí model",
-    "defaultModelHelp": "Začínají s ním nové chaty. S asistentem fungují jen modely, které umějí používat nástroje.",
-    "finish": "Dokončit",
-    "skipModel": "Přeskočit výchozí model",
-    "skip": "Prozatím přeskočit",
-    "later": "Můžete to později změnit v Nastavení → AI."
   }
 }

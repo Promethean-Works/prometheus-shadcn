@@ -1,6 +1,6 @@
 {
   "title": "Usuários",
-  "description": "Pessoas que podem entrar neste Athena. Administradores podem alterar tudo; usuários podem executar seus apps, navegar na loja, usar arquivos e organizar o próprio painel.",
+  "description": "Pessoas que podem entrar no {{app}}. Administradores podem alterar tudo; usuários gerenciam apenas a própria conta, aparência e conversas.",
   "add": "Adicionar usuário",
   "you": "Você",
   "created": "Adicionado em {{date}}",
@@ -13,7 +13,7 @@
   "removeFailed": "Não foi possível remover o usuário",
   "removed": "{{name}} removido",
   "removeTitle": "Remover {{name}}?",
-  "removeDescription": "A pessoa será desconectada e não poderá entrar de novo. Os apps continuam. A pasta Meus arquivos e tudo dentro dela serão apagados.",
+  "removeDescription": "A pessoa é desconectada e não pode entrar novamente. As configurações e conversas dela são excluídas.",
   "removeConfirm": "Remover",
   "cancel": "Cancelar",
   "createTitle": "Adicionar um usuário",

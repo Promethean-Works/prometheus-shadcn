@@ -7,6 +7,7 @@ import {
 
 import manifest from "@workspace/ui/themes.json"
 
+import { APP } from "@/lib/app"
 import { isLanguageCode, setLanguage } from "@/lib/i18n"
 
 /**
@@ -27,7 +28,7 @@ export type Appearance = {
   language: string
 }
 
-export const STORAGE_KEY = "prometheus-shadcn-appearance"
+export const STORAGE_KEY = `${APP.slug}-appearance`
 
 export const DEFAULT_APPEARANCE: Appearance = {
   mode: "system",

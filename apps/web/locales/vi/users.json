@@ -1,6 +1,6 @@
 {
   "title": "Người dùng",
-  "description": "Những người có thể đăng nhập vào Athena này. Quản trị viên có thể thay đổi mọi thứ; người dùng có thể chạy ứng dụng của mình, duyệt cửa hàng, dùng tệp và sắp xếp bảng điều khiển riêng.",
+  "description": "Những người có thể đăng nhập vào {{app}}. Quản trị viên có thể thay đổi mọi thứ; người dùng chỉ quản lý tài khoản, giao diện và cuộc trò chuyện của mình.",
   "add": "Thêm người dùng",
   "you": "Bạn",
   "created": "Đã thêm {{date}}",
@@ -13,7 +13,7 @@
   "removeFailed": "Không thể xóa người dùng",
   "removed": "Đã xóa {{name}}",
   "removeTitle": "Xóa {{name}}?",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "Họ bị đăng xuất và không thể đăng nhập lại. Cài đặt và cuộc trò chuyện của họ bị xóa.",
   "removeConfirm": "Xóa",
   "cancel": "Hủy",
   "createTitle": "Thêm người dùng",

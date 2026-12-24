@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "Shell",
-    "description": "Cho phép trợ lý yêu cầu chạy lệnh trên máy chủ này, với quyền của người dùng chạy Athena. Bạn duyệt từng lệnh trước khi chạy, và mỗi lệnh được ghi vào nhật ký kiểm tra.",
+    "description": "Cho phép trợ lý yêu cầu chạy lệnh trên máy chủ này, với quyền của người dùng chạy {{app}}. Bạn duyệt từng lệnh trước khi chạy, và mỗi lệnh được ghi vào nhật ký kiểm tra.",
     "enabled": "Shell của trợ lý",
-    "enabledHelp": "Mặc định tắt. Các công cụ riêng của Athena (ứng dụng, gói, tệp) không cần đến nó.",
+    "enabledHelp": "Tắt theo mặc định. Các công cụ sẵn có của {{app}} không cần đến nó.",
     "enabledOn": "Đã bật shell của trợ lý",
     "enabledOff": "Đã tắt shell của trợ lý",
     "allowed": "Chương trình được phép",
@@ -78,7 +78,7 @@
     "memoryHelp": "Giữ các ghi chú mà các cuộc trò chuyện sau đọc, chẳng hạn cách máy chủ này được thiết lập. Mỗi quản trị viên có bộ riêng. Tắt đi vẫn giữ ghi chú; trợ lý chỉ ngừng dùng chúng. Ghi chú trông như chỉ dẫn ẩn sẽ bị từ chối và ghi vào nhật ký kiểm tra.",
     "web": "Nghiên cứu trên web",
     "webHelp": "Tìm kiếm trên web bằng <exa>Exa</exa> và đọc các trang tìm được. Máy chủ cần biến môi trường <code>EXA_API_KEY</code> trước khi tìm kiếm hoạt động.",
-    "skills": "Skill là các chỉ dẫn trợ lý tải khi tác vụ cần. Thêm một skill dưới dạng thư mục có tệp <code>SKILL.md</code> trong <code>assistant/skills</code> bên trong thư mục dữ liệu của Athena."
+    "skills": "Skill là các chỉ dẫn trợ lý tải khi tác vụ cần. Thêm một skill dưới dạng thư mục có tệp <code>SKILL.md</code> trong <code>assistant/skills</code> bên trong thư mục dữ liệu của {{app}}."
   },
   "advanced": {
     "docker": "Sandbox Docker",
@@ -86,10 +86,10 @@
     "dockerNeeds": "Cần {{engine}} sẵn sàng trước.",
     "dockerNeedsFallback": "một engine container",
     "coding": "Bộ công cụ lập trình",
-    "codingHelp": "Đọc <code>AGENTS.md</code> và <code>CLAUDE.md</code> từ <code>assistant/code-workspace</code> trong thư mục dữ liệu của Athena, và đọc hoặc ghi tệp ở đó. Đọc thì miễn phí; mỗi lần ghi hiện thẻ Duyệt/Từ chối trước.",
+    "codingHelp": "Đọc <code>AGENTS.md</code> và <code>CLAUDE.md</code> từ <code>assistant/code-workspace</code> trong thư mục dữ liệu của {{app}}, và đọc hoặc ghi tệp ở đó. Đọc thì miễn phí; mỗi lần ghi hiện thẻ Duyệt/Từ chối trước.",
     "durable": "Thực thi bền vững (thử nghiệm)",
     "durableName": "Thực thi bền vững",
-    "durableHelp": "Lưu điểm kiểm tra cho mỗi yêu cầu mô hình và lệnh gọi công cụ, để cuộc trò chuyện bị gián đoạn được tiếp tục thay vì lặp lại việc tốn phí. Cần pgtask và cơ sở dữ liệu Postgres (<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>); thiếu chúng thì không thay đổi gì. Thử nghiệm: việc sập rồi tiếp tục chưa được kiểm thử toàn diện.",
+    "durableHelp": "Lưu điểm kiểm tra cho mỗi yêu cầu mô hình và lệnh gọi công cụ, để cuộc trò chuyện bị gián đoạn được tiếp tục thay vì lặp lại việc tốn phí. Cần pgtask và cơ sở dữ liệu Postgres (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); thiếu chúng thì không thay đổi gì. Thử nghiệm: việc sập rồi tiếp tục chưa được kiểm thử toàn diện.",
     "browser": "Tác tử trình duyệt",
     "browserHelp": "Chưa khả dụng: đang chờ bản phát hành browser-use cài được cùng phần còn lại của máy chủ. Hãy tắt."
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "Tích hợp được lưu trữ",
-    "description": "Các máy chủ MCP mà Athena chạy cho trợ lý (GitHub, Linear, Notion, …). Mỗi tích hợp có token được mã hóa, và thao tác của nó đi qua thẻ Duyệt/Từ chối của bạn.",
+    "description": "Các máy chủ MCP mà {{app}} chạy cho trợ lý (GitHub, Linear, Notion, …). Mỗi tích hợp có token được mã hóa, và thao tác của nó đi qua thẻ Duyệt/Từ chối của bạn.",
     "add": "Thêm tích hợp",
     "emptyTitle": "Chưa có tích hợp",
     "tokenSet": "đã đặt token",
@@ -120,7 +120,7 @@
     "models": "Mô hình",
     "modelsDescription": "Nguồn mô hình của trợ lý và mô hình nào được dùng.",
     "tools": "Công cụ",
-    "toolsDescription": "Những gì trợ lý có thể làm ngoài việc quản lý ứng dụng, gói và tệp.",
+    "toolsDescription": "Trợ lý còn làm được gì.",
     "advanced": "Nâng cao",
     "advancedDescription": "Mặc định tắt. Mỗi mục cần thêm thứ gì đó trên máy chủ."
   },
@@ -165,22 +165,5 @@
     "token": "Token",
     "tokenPlaceholder": "Token API hoặc token truy cập OAuth",
     "tokenHelp": "Để trống khi sửa, token đã lưu được giữ nguyên."
-  },
-  "setup": {
-    "title": "Thiết lập trợ lý AI",
-    "description": "Tùy chọn. Trợ lý trả lời câu hỏi về máy chủ này và, khi bạn duyệt, cài ứng dụng và quản lý gói, tệp.",
-    "addHint": "Thêm nhà cung cấp đám mây bằng khóa API, hoặc nhà cung cấp cục bộ như Ollama, LM Studio hay llama.cpp.",
-    "couldntConnect": "Không thể kết nối",
-    "couldntSave": "Không thể lưu mô hình mặc định",
-    "connecting": "Đang kết nối tới {{name}}…",
-    "connected": "Đã kết nối {{name}}",
-    "didntConnect": "{{name}} không kết nối được",
-    "editProvider": "Sửa nhà cung cấp",
-    "defaultModel": "Mô hình mặc định",
-    "defaultModelHelp": "Cuộc trò chuyện mới bắt đầu với nó. Chỉ các mô hình dùng được công cụ mới hoạt động với trợ lý.",
-    "finish": "Hoàn tất",
-    "skipModel": "Bỏ qua mô hình mặc định",
-    "skip": "Bỏ qua lúc này",
-    "later": "Bạn có thể đổi sau trong Cài đặt → AI."
   }
 }

@@ -4,18 +4,17 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings
 
+from prometheus.identity import APP
+
 
 class Settings(BaseSettings):
-    """Configuration, overridable with environment variables (PROMETHEUS_*)."""
+    """Configuration, overridable with environment variables (see app.json)."""
 
     # Data directory holding the SQLite database and settings file.
-    data_dir: Path = Path("~/.local/share/prometheus").expanduser()
+    data_dir: Path = Path(f"~/.local/share/{APP.slug}").expanduser()
 
     # SQLite database file (relative to data_dir).
-    database_file: str = "prometheus.db"
-
-    # Session cookie name.
-    session_cookie_name: str = "prometheus_session"
+    database_file: str = f"{APP.slug}.db"
 
     # Session lifetime (seconds).
     session_ttl_seconds: int = 30 * 24 * 60 * 60  # 30 days
@@ -23,12 +22,12 @@ class Settings(BaseSettings):
     # Minimum password length.
     min_password_length: int = 8
 
-    # Bind address / port for `prometheus serve`.
+    # Bind address / port for `serve`.
     host: str = "127.0.0.1"
     port: int = 8420
 
     model_config = {
-        "env_prefix": "PROMETHEUS_",
+        "env_prefix": APP.env_prefix,
         "extra": "ignore",
     }
 

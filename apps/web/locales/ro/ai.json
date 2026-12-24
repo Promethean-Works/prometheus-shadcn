@@ -58,9 +58,9 @@
   },
   "shell": {
     "title": "Shell",
-    "description": "Permite asistentului să ceară rularea de comenzi pe acest server, cu utilizatorul sub care rulează Athena. Aprobi fiecare comandă înainte să ruleze, iar fiecare este scrisă în jurnalul de audit.",
+    "description": "Permite asistentului să ceară rularea de comenzi pe acest server, cu utilizatorul sub care rulează {{app}}. Aprobi fiecare comandă înainte să ruleze, iar fiecare este scrisă în jurnalul de audit.",
     "enabled": "Shell pentru asistent",
-    "enabledHelp": "Dezactivat implicit. Instrumentele proprii ale Athena (aplicații, pachete, fișiere) nu au nevoie de el.",
+    "enabledHelp": "Dezactivat implicit. Instrumentele proprii {{app}} nu au nevoie de el.",
     "enabledOn": "Shell pentru asistent activat",
     "enabledOff": "Shell pentru asistent dezactivat",
     "allowed": "Programe permise",
@@ -78,7 +78,7 @@
     "memoryHelp": "Păstrează notițe pe care le citesc conversațiile următoare, cum ar fi cum este configurat acest server. Fiecare administrator are propriile notițe. Dezactivarea păstrează notițele; asistentul doar nu le mai folosește. Notițele care par instrucțiuni ascunse sunt refuzate și scrise în jurnalul de audit.",
     "web": "Cercetare pe web",
     "webHelp": "Caută pe web cu <exa>Exa</exa> și citește paginile găsite. Serverul are nevoie de variabila de mediu <code>EXA_API_KEY</code> pentru ca orice căutare să funcționeze.",
-    "skills": "Abilitățile sunt instrucțiuni pe care asistentul le încarcă atunci când o sarcină are nevoie de ele. Adaugă una ca un dosar cu un fișier <code>SKILL.md</code> în <code>assistant/skills</code>, în dosarul de date al Athena."
+    "skills": "Abilitățile sunt instrucțiuni pe care asistentul le încarcă atunci când o sarcină are nevoie de ele. Adaugă una ca un dosar cu un fișier <code>SKILL.md</code> în <code>assistant/skills</code>, în dosarul de date al {{app}}."
   },
   "advanced": {
     "docker": "Sandbox Docker",
@@ -86,10 +86,10 @@
     "dockerNeeds": "Are nevoie mai întâi de {{engine}} pregătit.",
     "dockerNeedsFallback": "un motor de containere",
     "coding": "Stivă de programare",
-    "codingHelp": "Citește <code>AGENTS.md</code> și <code>CLAUDE.md</code> din <code>assistant/code-workspace</code>, în dosarul de date al Athena, și citește sau scrie fișiere acolo. Citirea este liberă; fiecare scriere arată mai întâi un card Aprobă/Refuză.",
+    "codingHelp": "Citește <code>AGENTS.md</code> și <code>CLAUDE.md</code> din <code>assistant/code-workspace</code>, în dosarul de date al {{app}}, și citește sau scrie fișiere acolo. Citirea este liberă; fiecare scriere arată mai întâi un card Aprobă/Refuză.",
     "durable": "Execuție durabilă (experimental)",
     "durableName": "Execuție durabilă",
-    "durableHelp": "Creează puncte de control pentru fiecare cerere către model și apel de instrument, astfel încât o conversație întreruptă se reia în loc să repete munca plătită. Are nevoie de pgtask și de o bază de date Postgres (<code>ATHENA_DURABLE_EXECUTION_DATABASE_URL</code>); fără ele nu schimbă nimic. Experimental: o cădere și reluare nu au fost încă testate cap-coadă.",
+    "durableHelp": "Creează puncte de control pentru fiecare cerere către model și apel de instrument, astfel încât o conversație întreruptă se reia în loc să repete munca plătită. Are nevoie de pgtask și de o bază de date Postgres (<code>{{env}}_DURABLE_EXECUTION_DATABASE_URL</code>); fără ele nu schimbă nimic. Experimental: o cădere și reluare nu au fost încă testate cap-coadă.",
     "browser": "Agent de browser",
     "browserHelp": "Încă indisponibil: așteaptă o versiune browser-use care se instalează alături de restul serverului. Dezactivează-l."
   },
@@ -109,7 +109,7 @@
   },
   "integrations": {
     "title": "Integrări găzduite",
-    "description": "Servere MCP pe care Athena le rulează pentru asistent (GitHub, Linear, Notion, …). Fiecare are un token criptat, iar acțiunile lui trec prin cardul tău Aprobă/Refuză.",
+    "description": "Servere MCP pe care {{app}} le rulează pentru asistent (GitHub, Linear, Notion, …). Fiecare are un token criptat, iar acțiunile lui trec prin cardul tău Aprobă/Refuză.",
     "add": "Adaugă integrare",
     "emptyTitle": "Nicio integrare încă",
     "tokenSet": "token setat",
@@ -120,7 +120,7 @@
     "models": "Modele",
     "modelsDescription": "De unde vin modelele asistentului și pe care le folosește.",
     "tools": "Instrumente",
-    "toolsDescription": "Ce mai poate face asistentul în afară de a administra aplicații, pachete și fișiere.",
+    "toolsDescription": "Ce altceva poate face asistentul.",
     "advanced": "Avansat",
     "advancedDescription": "Dezactivate implicit. Fiecare are nevoie de ceva în plus pe server."
   },
@@ -165,22 +165,5 @@
     "token": "Token",
     "tokenPlaceholder": "Token API sau token de acces OAuth",
     "tokenHelp": "Lăsat gol la editare, token-ul stocat rămâne neschimbat."
-  },
-  "setup": {
-    "title": "Configurează asistentul AI",
-    "description": "Opțional. Asistentul răspunde la întrebări despre acest server și, cu aprobarea ta, instalează aplicații și administrează pachete și fișiere.",
-    "addHint": "Adaugă un furnizor în cloud cu o cheie API sau unul local, precum Ollama, LM Studio sau llama.cpp.",
-    "couldntConnect": "Nu s-a putut conecta",
-    "couldntSave": "Nu s-a putut salva modelul implicit",
-    "connecting": "Se conectează la {{name}}…",
-    "connected": "{{name}} este conectat",
-    "didntConnect": "{{name}} nu s-a conectat",
-    "editProvider": "Editează furnizorul",
-    "defaultModel": "Model implicit",
-    "defaultModelHelp": "Conversațiile noi încep cu el. Doar modelele care pot folosi instrumente funcționează cu asistentul.",
-    "finish": "Finalizează",
-    "skipModel": "Sari peste modelul implicit",
-    "skip": "Sari peste deocamdată",
-    "later": "Poți schimba asta mai târziu în Setări → AI."
   }
 }

@@ -1,6 +1,6 @@
 {
   "title": "Uživatelé",
-  "description": "Lidé, kteří se mohou přihlásit do tohoto serveru Athena. Správci mohou měnit vše; uživatelé mohou spouštět své aplikace, procházet obchod, používat soubory a uspořádat si vlastní přehled.",
+  "description": "Lidé, kteří se mohou přihlásit do aplikace {{app}}. Správci mohou měnit vše; uživatelé spravují jen svůj účet, vzhled a chaty.",
   "add": "Přidat uživatele",
   "you": "Vy",
   "created": "Přidán {{date}}",
@@ -13,7 +13,7 @@
   "removeFailed": "Uživatele se nepodařilo odebrat",
   "removed": "Uživatel {{name}} byl odebrán",
   "removeTitle": "Odebrat uživatele {{name}}?",
-  "removeDescription": "They are signed out and can't sign in again. Their apps stay. Their My files folder and everything in it is deleted.",
+  "removeDescription": "Uživatel bude odhlášen a znovu se nepřihlásí. Jeho nastavení a chaty se smažou.",
   "removeConfirm": "Odebrat",
   "cancel": "Zrušit",
   "createTitle": "Přidat uživatele",

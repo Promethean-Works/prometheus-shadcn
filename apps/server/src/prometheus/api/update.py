@@ -18,11 +18,12 @@ from sqlmodel import select
 from prometheus import __version__
 from prometheus.auth.deps import Authed, DbSession, require_admin
 from prometheus.db.models import Setting
+from prometheus.identity import APP
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/settings", tags=["settings"])
 
-GITHUB_REPO = "Promethean-Works/prometheus-shadcn"
+GITHUB_REPO = APP.repo
 GITHUB_API = f"https://api.github.com/repos/{GITHUB_REPO}/releases"
 
 ENABLED_KEY = "updates.enabled"
@@ -139,7 +140,7 @@ def _restart() -> None:
     CLOEXEC (including uvicorn's listening socket) are closed by the kernel
     during exec, so the new process can bind the same port.
     """
-    log.info("restarting Athena: %s", " ".join(_RESTART_CMD))
+    log.info("restarting %s: %s", APP.name, " ".join(_RESTART_CMD))
     os.execv(_RESTART_CMD[0], _RESTART_CMD)
 
 
@@ -164,7 +165,7 @@ def _perform_self_update(tag: str) -> None:
             client.stream("GET", source_url) as response,
         ):
             response.raise_for_status()
-            fd, tmp_path = tempfile.mkstemp(suffix=".zip", prefix="athena-update-")
+            fd, tmp_path = tempfile.mkstemp(suffix=".zip", prefix=f"{APP.slug}-update-")
             with os.fdopen(fd, "wb") as f:
                 for chunk in response.iter_bytes():
                     f.write(chunk)
@@ -197,7 +198,7 @@ def _perform_self_update(tag: str) -> None:
             return
 
         _set_self_update_status("done", tag)
-        log.info("self-update to %s installed; restarting Athena now", tag)
+        log.info("self-update to %s installed; restarting %s now", tag, APP.name)
         # Brief pause so the status is readable before the process is replaced.
         import time
 
@@ -296,7 +297,7 @@ def self_update(db: DbSession) -> SelfUpdateResult:
 
     Returns immediately; the install runs in the background.  Poll
     /api/settings/update/self/status for progress.  After a successful install
-    Athena restarts itself to run the new version.
+    The server restarts itself to run the new version.
     """
     s = _get_self_update_status()
     if s["status"] in ("preparing", "downloading", "installing"):
@@ -345,7 +346,7 @@ def self_update(db: DbSession) -> SelfUpdateResult:
 
     if not latest or latest == installed:
         return SelfUpdateResult(
-            started=False, version=installed, error="Athena is already up to date"
+            started=False, version=installed, error=f"{APP.name} is already up to date"
         )
 
     _set_self_update_status("idle", latest)
@@ -355,9 +356,9 @@ def self_update(db: DbSession) -> SelfUpdateResult:
     return SelfUpdateResult(started=True, version=latest)
 
 
-@router.post("/update/restart", operation_id="restartAthena", dependencies=[require_admin])
-def restart_athena() -> dict:
-    """Restart the Athena process (admins only).
+@router.post("/update/restart", operation_id="restartApp", dependencies=[require_admin])
+def restart_app() -> dict:
+    """Restart the server process (admins only).
 
     Re-execs the server so newly installed code takes effect.  The response may
     not arrive before the process is replaced, so callers should treat a

@@ -126,18 +126,20 @@ class AiSettings(BaseModel):
     """A small model for writing chat titles."""
     advisor_model: ModelRef | None = None
     """A second model the assistant may consult once per request."""
-    refine_answers: bool = False
-    """Has the model review and rewrite each answer once before the turn ends."""
     memory_enabled: bool = True
     """Lets the assistant keep notes across chats."""
     web_research_enabled: bool = False
     """Lets the assistant search the web."""
 
 
+def load_ai_settings(db: Session) -> AiSettings:
+    return _load(db, AI_KEY, AiSettings)
+
+
 @ai_router.get("/ai", operation_id="getAiSettings")
 def get_ai(db: DbSession) -> AiSettings:
     """Return host-wide AI settings."""
-    return _load(db, AI_KEY, AiSettings)
+    return load_ai_settings(db)
 
 
 @ai_router.put("/ai", operation_id="setAiSettings", dependencies=[require_admin])

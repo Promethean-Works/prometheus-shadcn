@@ -16,9 +16,11 @@ from prometheus import __version__, features
 from prometheus.ai_secrets import encrypt_plaintext_secrets
 from prometheus.api import audit, auth, jobs, system, users
 from prometheus.api.settings import router as settings_router
+from prometheus.assistant.turns import Turns
 from prometheus.auth.deps import require_admin, require_user
 from prometheus.auth.service import LoginThrottle
 from prometheus.config import Settings as SettingsConfig
+from prometheus.core_tools import TOOLS as CORE_TOOLS
 from prometheus.crypto import SecretBox
 from prometheus.db import create_database
 from prometheus.identity import APP
@@ -32,7 +34,9 @@ log = logging.getLogger(__name__)
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.login_throttle = LoginThrottle()
     app.state.jobs = JobManager()
+    app.state.turns = Turns()
     yield
+    await app.state.turns.shutdown()
     await app.state.jobs.shutdown()
 
 
@@ -69,7 +73,9 @@ def create_app(
     app.include_router(users.router, prefix="/api", dependencies=[require_user])
     app.include_router(audit.router, prefix="/api", dependencies=[require_user])
     app.include_router(jobs.router, prefix="/api", dependencies=[require_user])
-    for feature in features.load(APP.features if enabled is None else enabled):
+    loaded = features.load(APP.features if enabled is None else enabled)
+    app.state.tools = [*CORE_TOOLS, *(tool for feature in loaded for tool in feature.tools)]
+    for feature in loaded:
         for router in feature.routers:
             app.include_router(router, prefix="/api", dependencies=[require_user])
 

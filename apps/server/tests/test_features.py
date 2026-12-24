@@ -17,7 +17,8 @@ def test_a_feature_that_is_off_has_no_routes(tmp_path: Path) -> None:
     app = create_app(Settings(data_dir=tmp_path / "data"), enabled=[])
     paths = app.openapi()["paths"]
     assert "/api/users" in paths
-    assert not [p for p in paths if p.startswith(("/api/ai", "/api/update", "/api/settings/ai"))]
+    off = ("/api/ai", "/api/settings/update", "/api/settings/ai")
+    assert not [p for p in paths if p.startswith(off)]
     with TestClient(app) as client:
         assert client.get("/api/ai/providers").status_code == 404
 

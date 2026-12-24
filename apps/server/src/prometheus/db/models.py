@@ -120,3 +120,14 @@ class AuditEntry(SQLModel, table=True):
     """Kept as text, so entries outlive the account."""
     action: str = Field(max_length=64)
     target: str | None = Field(default=None, max_length=255)
+
+
+class AiNote(SQLModel, table=True):
+    """Something the assistant remembers across one admin's chats."""
+
+    __tablename__ = "ai_notes"
+
+    id: int | None = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="users.id", index=True, ondelete="CASCADE")
+    text: str = Field(max_length=500)
+    created_at: datetime = Field(default_factory=utcnow, sa_type=DateTime(timezone=True))

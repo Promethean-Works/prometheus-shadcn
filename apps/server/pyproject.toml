@@ -15,8 +15,9 @@ dependencies = [
     "argon2-cffi>=25.1",
     "pyyaml>=6.0",
     "cryptography>=50.0.2",
-    "pydantic-ai-slim[anthropic,bedrock,cohere,google,groq,mistral,openai]>=2.68.0",
+    "pydantic-ai-slim[anthropic,mcp,openai]>=2.84",
     "httpx2>=2.16.0",
+    "packaging>=24",
 ]
 
 [project.scripts]

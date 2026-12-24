@@ -17,14 +17,11 @@ router = APIRouter(prefix="/mcp/tokens", tags=["mcp"])
 
 class TokenIn(BaseModel):
     name: str = Field(min_length=1, max_length=64)
-    allow_changes: bool = False
-    """Tools that change something run without asking."""
 
 
 class TokenOut(BaseModel):
     id: int
     name: str
-    allow_changes: bool
     created_at: datetime
     last_used_at: datetime | None
 
@@ -47,7 +44,6 @@ def create_token(body: TokenIn, me: AdminUser, db: DbSession) -> NewToken:
     row = ApiToken(
         user_id=me.user.id,
         name=body.name.strip(),
-        allow_changes=body.allow_changes,
         token_hash=hash_token(token),
     )
     db.add(row)

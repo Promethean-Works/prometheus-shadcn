@@ -3148,10 +3148,6 @@
             "type": "string",
             "title": "Name"
           },
-          "allow_changes": {
-            "type": "boolean",
-            "title": "Allow Changes"
-          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -3178,7 +3174,6 @@
         "required": [
           "id",
           "name",
-          "allow_changes",
           "created_at",
           "last_used_at",
           "token"
@@ -3746,11 +3741,6 @@
             "maxLength": 64,
             "minLength": 1,
             "title": "Name"
-          },
-          "allow_changes": {
-            "type": "boolean",
-            "title": "Allow Changes",
-            "default": false
           }
         },
         "type": "object",
@@ -3768,10 +3758,6 @@
           "name": {
             "type": "string",
             "title": "Name"
-          },
-          "allow_changes": {
-            "type": "boolean",
-            "title": "Allow Changes"
           },
           "created_at": {
             "type": "string",
@@ -3795,7 +3781,6 @@
         "required": [
           "id",
           "name",
-          "allow_changes",
           "created_at",
           "last_used_at"
         ],

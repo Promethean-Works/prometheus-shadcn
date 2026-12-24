@@ -15,8 +15,6 @@ import {
 } from "@workspace/ui/components/card"
 import {
   Field,
-  FieldContent,
-  FieldDescription,
   FieldGroup,
   FieldLabel,
 } from "@workspace/ui/components/field"
@@ -29,7 +27,6 @@ import {
   ItemGroup,
   ItemTitle,
 } from "@workspace/ui/components/item"
-import { Switch } from "@workspace/ui/components/switch"
 
 import { useAuth } from "@/components/auth-provider"
 
@@ -38,7 +35,6 @@ export function McpTokens() {
   const { user } = useAuth()
   const [tokens, setTokens] = React.useState<Schemas["TokenOut"][]>([])
   const [name, setName] = React.useState("")
-  const [changes, setChanges] = React.useState(false)
   const [created, setCreated] = React.useState<string | null>(null)
   const [error, setError] = React.useState<string | null>(null)
 
@@ -56,12 +52,11 @@ export function McpTokens() {
     e.preventDefault()
     setError(null)
     const { data, error } = await api.POST("/api/mcp/tokens", {
-      body: { name, allow_changes: changes },
+      body: { name },
     })
     if (!data) return setError(errorMessage(error))
     setCreated(data.token)
     setName("")
-    setChanges(false)
     await load()
   }
 
@@ -93,8 +88,6 @@ export function McpTokens() {
               <ItemContent>
                 <ItemTitle>{token.name}</ItemTitle>
                 <ItemDescription>
-                  {token.allow_changes ? t("mcp.canChange") : t("mcp.readOnly")}
-                  {" · "}
                   {token.last_used_at
                     ? t("mcp.lastUsed", {
                         when: new Date(
@@ -139,19 +132,6 @@ export function McpTokens() {
                 required
                 maxLength={64}
                 onChange={(e) => setName(e.target.value)}
-              />
-            </Field>
-            <Field orientation="horizontal">
-              <FieldContent>
-                <FieldLabel htmlFor="mcp-changes">
-                  {t("mcp.allowChanges")}
-                </FieldLabel>
-                <FieldDescription>{t("mcp.allowChangesHelp")}</FieldDescription>
-              </FieldContent>
-              <Switch
-                id="mcp-changes"
-                checked={changes}
-                onCheckedChange={setChanges}
               />
             </Field>
             {error && <p className="text-sm text-destructive">{error}</p>}

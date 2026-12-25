@@ -27,6 +27,13 @@ def test_update_is_available_only_for_a_newer_version(admin, monkeypatch):
             assert update.current_status(db).update_available is newer
 
 
+def test_a_run_from_source_is_never_out_of_date(admin, monkeypatch):
+    monkeypatch.setattr(update, "__version__", "dev")
+    with Session(admin.app.state.db.engine) as db:
+        update._set_setting(db, update.LATEST_KEY, "v9.0.0")
+        assert update.current_status(db).update_available is False
+
+
 def test_daily_check_is_due_when_on_and_a_day_old(admin):
     with Session(admin.app.state.db.engine) as db:
         assert not update.check_due(db)

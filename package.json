@@ -2,7 +2,7 @@
   "name": "prometheus-shadcn",
   "version": "0.1.0",
   "private": true,
-  "description": "Base Next.js + shadcn/ui admin template for Promethean Works projects",
+  "description": "Base Next.js + shadcn/ui admin template for Promethean Forge projects",
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",

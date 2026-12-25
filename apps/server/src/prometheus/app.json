@@ -2,7 +2,7 @@
   "name": "Prometheus",
   "slug": "prometheus",
   "description": "Base admin app template",
-  "repo": "Promethean-Works/prometheus-shadcn",
+  "repo": "PrometheanForgeStudio/prometheus-shadcn",
   "features": [
     "assistant",
     "updates",

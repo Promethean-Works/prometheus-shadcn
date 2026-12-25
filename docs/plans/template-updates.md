@@ -1,6 +1,6 @@
 # Plan: bring template changes into apps
 
-Status: the separate migrations, models and translations are built; the rest is proposed.
+Status: steps 1 and 2 are built; the rest is proposed.
 
 ## Goal
 
@@ -58,8 +58,8 @@ Do these before an app adds its own code, because they are hard to change afterw
 One pull request each.
 
 1. The migration branch, separate models and separate translation files (done).
-2. `create-app` writes `.template.json`, warns when the template has uncommitted changes, and
-   skips `docs/plans/`.
+2. `create-app` writes `.template.json`, warns when the template has uncommitted changes or
+   an unmerged commit, and skips `docs/plans/` (done).
 3. `update-app`, with `--from <ref>` for apps made before step 2.
 4. A CI job: generate from the last release, edit the app, update to the pull request's code,
    then run the app's checks. This catches template changes that apps can't take.

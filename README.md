@@ -134,7 +134,7 @@ and settings. It starts in the assistant's workspace folder but isn't confined t
 shows Approve and Deny only for what the agent asks permission for, so check its approval
 settings. The harness features above (redaction, injection screening, compaction, plans, memory)
 don't apply to it, and `shell`, `coding` and `sandbox` aren't passed to it. With `mcp_server` on,
-an agent that accepts MCP over HTTP can use the app's read-only tools. Spend is counted only if
+an agent that accepts MCP over HTTP can use the app's read-only tools, without asking you. Spend is counted only if
 the agent reports it, and the spend limit is checked before each message.
 
 `sandbox` mounts the workspace from the data folder into the container. Where the container

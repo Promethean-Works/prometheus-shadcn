@@ -13,7 +13,9 @@ class Fake(acp.Agent):
     async def initialize(self, protocol_version, **_):
         return schema.InitializeResponse(
             protocol_version=protocol_version,
-            agent_capabilities=schema.AgentCapabilities(load_session=True),
+            agent_capabilities=schema.AgentCapabilities(
+                load_session=True, mcp_capabilities=schema.McpCapabilities(http=True)
+            ),
         )
 
     async def new_session(self, cwd, **_):
@@ -46,9 +48,31 @@ class Fake(acp.Agent):
         )
         await self.client.session_update(session_id=session_id, update=chunk)
 
+    async def _ask(self, session_id, name):
+        await self.client.session_update(
+            session_id=session_id,
+            update=schema.ToolCallStart(
+                session_update="tool_call",
+                tool_call_id="m1",
+                title=name,
+                name=name,
+                status="pending",
+            ),
+        )
+        answer = await self.client.request_permission(
+            session_id=session_id,
+            tool_call=schema.ToolCallUpdate(tool_call_id="m1"),
+            options=[schema.PermissionOption(option_id="y", name="Allow", kind="allow_once")],
+        )
+        return getattr(answer.outcome, "option_id", None) == "y"
+
     async def prompt(self, session_id, prompt, **_):
         text = prompt[0].text
-        if "write" in text.rsplit("\n", 1)[-1]:
+        asked = text.rsplit("\n", 1)[-1]
+        if asked.startswith("call "):  # "call <tool name>": asks to use it
+            allowed = await self._ask(session_id, asked.removeprefix("call "))
+            await self._say(session_id, "Used it." if allowed else "Left it.")
+        elif "write" in text.rsplit("\n", 1)[-1]:
             await self.client.session_update(
                 session_id=session_id,
                 update=schema.ToolCallStart(

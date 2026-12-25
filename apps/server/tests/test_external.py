@@ -10,6 +10,8 @@ from fastapi.testclient import TestClient
 from test_assistant import Script, events, parts, read, script, send
 from test_assistant import new_chat as new_chat_on_model
 
+from prometheus.identity import APP
+
 __all__ = ["script"]
 
 AGENT = shlex.join([sys.executable, str(Path(__file__).with_name("fake_agent.py"))])
@@ -113,6 +115,24 @@ def test_stopping_while_it_asks_keeps_the_call_as_not_run(admin: TestClient) -> 
     [tool] = read(admin, chat)["messages"][-1]["parts"]
     assert tool["status"] == "done" and "Interrupted" in tool["result"]
     assert read(admin, chat)["asking"] == []
+
+
+def test_the_apps_read_only_tools_need_no_approval(admin: TestClient) -> None:
+    use_agent(admin)
+    chat = new_chat(admin)
+    seen = send(admin, chat, f"call mcp__{APP.slug}_list_users")
+    assert not [name for name, _ in seen if name.startswith("permission")]
+    assert parts(admin, chat)[-1] == ("assistant", "text", "Used it.", None)
+
+
+def test_a_namesake_tool_still_asks(admin: TestClient) -> None:
+    use_agent(admin)
+    chat = new_chat(admin)
+    thread = answer_when_asked(admin, chat, False)
+    seen = send(admin, chat, f"call mcp__{APP.slug}_delete_series")
+    thread.join()
+    assert "permission" in [name for name, _ in seen]
+    assert parts(admin, chat)[-1] == ("assistant", "text", "Left it.", None)
 
 
 def test_the_command_must_exist(admin: TestClient) -> None:

@@ -41,8 +41,8 @@ pnpm create-app ../notes --name "Notes" --slug notes --repo acme/notes
 ```
 
 Optional: `--description "..."`, and `--features assistant,updates` to choose the optional
-features (those in `app.json` by default, `--features ""` for none). `shell`, `coding`,
-`sandbox` and `external_agents` are off unless you name them. The slug names the server command, data
+features (those in `app.json` by default, `--features ""` for none). `shell`, `coding` and
+`sandbox` are off unless you name them. The slug names the server command, data
 folder, database, cookie and environment variables; `{{app}}` in a translation becomes the
 name. The Python package stays `prometheus`, so template changes are easy to bring over.
 Then replace the logo in `apps/web/components/logo.tsx` and `apps/web/app/icon.svg`.
@@ -96,7 +96,8 @@ The optional features are `assistant` (chat with your own model provider, admins
 `updates` (new-release notices), `mcp_server` (lets other AI tools use the app), `automation`
 (schedules and webhooks), `onboarding` (a first-run guide), `shell`, `coding` (file tools in a
 workspace folder), `sandbox` (commands in a Docker or Podman container) and `external_agents`
-(another agent answers the chat). The last four act on the server and are off unless named.
+(another agent answers the chat). The last four act on the server; of them, only `external_agents` is on
+in the template.
 
 ### What the assistant does
 

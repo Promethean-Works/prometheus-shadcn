@@ -51,16 +51,36 @@
     "limitNone": "Sin límite de gasto",
     "spendLimit": "Límite de gasto por chat (USD)",
     "spendLimitPlaceholder": "Sin límite",
-    "spendLimitHelp": "Un chat se detiene al alcanzar este coste. Solo se aplica a modelos con precios conocidos; los modelos locales son gratis."
+    "spendLimitHelp": "Un chat se detiene al alcanzar este coste. Solo se aplica a modelos con precios conocidos; los modelos locales son gratis.",
+    "fallbackModel": "Modelo de respaldo",
+    "fallbackModelSaved": "Modelo de respaldo guardado",
+    "fallbackTurnedOff": "Respaldo desactivado",
+    "fallbackModelHelp": "Opcional. Toma el relevo si falla el modelo de un chat. Entonces recibe toda la conversación.",
+    "thinking": "Razonamiento",
+    "thinkingHelp": "Cuánto razona el modelo antes de responder. Más tiempo cuesta más. No todos los modelos lo admiten.",
+    "thinkingSaved": "Nivel de razonamiento guardado",
+    "thinkingLevel": {
+      "auto": "Predeterminado del modelo",
+      "off": "Desactivado",
+      "low": "Bajo",
+      "medium": "Medio",
+      "high": "Alto"
+    }
   },
   "tools": {
-    "title": "Memoria e investigación",
-    "description": "Lo que el asistente puede conservar entre chats y consultar por su cuenta.",
+    "title": "Memoria, investigación y planificación",
+    "description": "Lo que el asistente puede recordar, consultar y organizar por sí mismo.",
     "memory": "Recordar entre chats",
     "memoryName": "Memoria",
-    "memoryHelp": "Guarda notas que leerán los chats posteriores, como la configuración de este servidor. Cada administrador tiene las suyas. Al desactivarla se conservan las notas; el asistente solo deja de usarlas.",
+    "memoryHelp": "Guarda notas que leerán los chats posteriores, como la configuración de este servidor. Cada administrador tiene las suyas. Al desactivarla se conservan las notas; el asistente solo deja de usarlas. También puede buscar en tus chats anteriores.",
     "web": "Investigación web",
-    "webHelp": "Permite que el modelo use la búsqueda web de su proveedor. Funciona con Anthropic y OpenAI."
+    "webHelp": "Permite que el modelo use la búsqueda web de su proveedor. Funciona con Anthropic y OpenAI.",
+    "planning": "Planificación",
+    "planningName": "Planificación",
+    "planningHelp": "Lleva una lista de pasos en tareas largas, visible encima del cuadro de mensaje.",
+    "delegation": "Ayudantes",
+    "delegationName": "Ayudantes",
+    "delegationHelp": "Permite al asistente delegar consultas en una segunda ejecución que solo puede leer. Cuesta llamadas adicionales al modelo."
   },
   "integrations": {
     "title": "Integraciones alojadas",

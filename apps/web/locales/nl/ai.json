@@ -51,16 +51,36 @@
     "limitNone": "Geen bestedingslimiet",
     "spendLimit": "Bestedingslimiet per chat (USD)",
     "spendLimitPlaceholder": "Geen limiet",
-    "spendLimitHelp": "Een chat stopt zodra hij zoveel heeft gekost. Geldt alleen voor modellen met bekende prijzen; lokale modellen zijn gratis."
+    "spendLimitHelp": "Een chat stopt zodra hij zoveel heeft gekost. Geldt alleen voor modellen met bekende prijzen; lokale modellen zijn gratis.",
+    "fallbackModel": "Reservemodel",
+    "fallbackModelSaved": "Reservemodel opgeslagen",
+    "fallbackTurnedOff": "Reservemodel uitgeschakeld",
+    "fallbackModelHelp": "Optioneel. Neemt het over als het model van een chat faalt. Het krijgt dan het hele gesprek.",
+    "thinking": "Nadenken",
+    "thinkingHelp": "Hoe lang het model redeneert voor het antwoordt. Langer kost meer. Niet elk model ondersteunt dit.",
+    "thinkingSaved": "Denkniveau opgeslagen",
+    "thinkingLevel": {
+      "auto": "Standaard van het model",
+      "off": "Uit",
+      "low": "Laag",
+      "medium": "Gemiddeld",
+      "high": "Hoog"
+    }
   },
   "tools": {
-    "title": "Geheugen en onderzoek",
-    "description": "Wat de assistent tussen chats kan bewaren en zelf kan opzoeken.",
+    "title": "Geheugen, onderzoek en planning",
+    "description": "Wat de assistent zelf kan onthouden, opzoeken en ordenen.",
     "memory": "Onthouden tussen chats",
     "memoryName": "Geheugen",
-    "memoryHelp": "Bewaart notities die latere chats lezen, zoals hoe deze server is ingesteld. Elke beheerder heeft een eigen geheugen. Uitschakelen bewaart de notities; de assistent gebruikt ze alleen niet meer.",
+    "memoryHelp": "Bewaart notities die latere chats lezen, zoals hoe deze server is ingesteld. Elke beheerder heeft een eigen geheugen. Uitschakelen bewaart de notities; de assistent gebruikt ze alleen niet meer. Hij kan ook je eerdere chats doorzoeken.",
     "web": "Webonderzoek",
-    "webHelp": "Laat het model de eigen webzoekfunctie van de aanbieder gebruiken. Werkt met Anthropic en OpenAI."
+    "webHelp": "Laat het model de eigen webzoekfunctie van de aanbieder gebruiken. Werkt met Anthropic en OpenAI.",
+    "planning": "Planning",
+    "planningName": "Planning",
+    "planningHelp": "Houdt bij langere taken een checklist bij, getoond boven het berichtveld.",
+    "delegation": "Helpers",
+    "delegationName": "Helpers",
+    "delegationHelp": "Laat de assistent zoekwerk overdragen aan een tweede run die alleen kan lezen. Kost extra modelaanroepen."
   },
   "integrations": {
     "title": "Gehoste integraties",

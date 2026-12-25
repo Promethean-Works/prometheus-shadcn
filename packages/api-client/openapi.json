@@ -1492,7 +1492,7 @@
           "assistant"
         ],
         "summary": "Send Message",
-        "description": "Events: `text` (more of the reply), `tool`, `tool_result`, `error` and `done`.",
+        "description": "Events: `text` and `thinking` (more of the reply), `tool`, `tool_result`, `plan`,\n`error` and `done`.",
         "operationId": "sendChatMessage",
         "parameters": [
           {
@@ -1541,7 +1541,7 @@
           "assistant"
         ],
         "summary": "Decide Approvals",
-        "description": "Approve or deny the waiting tool calls; the reply then goes on.",
+        "description": "Approve or deny the waiting tool calls and answer questions; the reply then goes on.",
         "operationId": "decideChatApprovals",
         "parameters": [
           {
@@ -2309,6 +2309,38 @@
             "title": "Review Tool Calls",
             "default": false
           },
+          "fallback_model": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "thinking": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "off",
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Thinking",
+            "default": "auto"
+          },
+          "planning_enabled": {
+            "type": "boolean",
+            "title": "Planning Enabled",
+            "default": true
+          },
+          "delegation_enabled": {
+            "type": "boolean",
+            "title": "Delegation Enabled",
+            "default": false
+          },
           "shell_enabled": {
             "type": "boolean",
             "title": "Shell Enabled",
@@ -2405,12 +2437,26 @@
             },
             "type": "object",
             "title": "Decisions"
+          },
+          "answers": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/components/schemas/QuestionAnswer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Answers"
           }
         },
         "type": "object",
-        "required": [
-          "decisions"
-        ],
         "title": "ApprovalsIn"
       },
       "AuditEntryOut": {
@@ -2594,6 +2640,30 @@
         ],
         "title": "ChatMessage"
       },
+      "ChatOption": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label"
+        ],
+        "title": "ChatOption"
+      },
       "ChatOut": {
         "properties": {
           "title": {
@@ -2620,6 +2690,13 @@
           "running": {
             "type": "boolean",
             "title": "Running"
+          },
+          "plan": {
+            "items": {
+              "$ref": "#/components/schemas/PlanStep"
+            },
+            "type": "array",
+            "title": "Plan"
           }
         },
         "type": "object",
@@ -2627,7 +2704,8 @@
           "title",
           "model",
           "messages",
-          "running"
+          "running",
+          "plan"
         ],
         "title": "ChatOut"
       },
@@ -2637,6 +2715,7 @@
             "type": "string",
             "enum": [
               "text",
+              "thinking",
               "tool"
             ],
             "title": "Type"
@@ -2687,6 +2766,20 @@
               }
             ],
             "title": "Status"
+          },
+          "questions": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ChatQuestion"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questions"
           }
         },
         "type": "object",
@@ -2694,6 +2787,37 @@
           "type"
         ],
         "title": "ChatPart"
+      },
+      "ChatQuestion": {
+        "properties": {
+          "header": {
+            "type": "string",
+            "title": "Header"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/ChatOption"
+            },
+            "type": "array",
+            "title": "Options"
+          },
+          "multi_select": {
+            "type": "boolean",
+            "title": "Multi Select"
+          }
+        },
+        "type": "object",
+        "required": [
+          "header",
+          "question",
+          "options",
+          "multi_select"
+        ],
+        "title": "ChatQuestion"
       },
       "Credentials": {
         "properties": {
@@ -3278,6 +3402,36 @@
         ],
         "title": "PasswordChange"
       },
+      "PlanStep": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "in_progress",
+              "completed",
+              "cancelled",
+              "blocked"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "content",
+          "status"
+        ],
+        "title": "PlanStep"
+      },
       "ProviderField": {
         "properties": {
           "key": {
@@ -3563,6 +3717,41 @@
           "name"
         ],
         "title": "ProviderUpdate"
+      },
+      "QuestionAnswer": {
+        "properties": {
+          "header": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Header"
+          },
+          "selected": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Selected"
+          },
+          "custom": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom"
+          }
+        },
+        "type": "object",
+        "required": [
+          "header"
+        ],
+        "title": "QuestionAnswer"
       },
       "SetupRequest": {
         "properties": {

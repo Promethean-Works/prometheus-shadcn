@@ -139,6 +139,14 @@ class AiSettings(BaseModel):
     review_model: ModelRef | None = None
     review_tool_calls: bool = False
     """Lets the review model approve clearly safe actions before the admin sees them."""
+    fallback_model: ModelRef | None = None
+    """Used when the chat's model fails."""
+    thinking: Literal["auto", "off", "low", "medium", "high"] = "auto"
+    """How long the model reasons before answering. "auto" leaves it to the model."""
+    planning_enabled: bool = True
+    """Lets the assistant keep a plan for longer tasks."""
+    delegation_enabled: bool = False
+    """Lets the assistant hand look-ups to a second, read-only run."""
     shell_enabled: bool = False
     """Lets the assistant ask to run programs (only with the "shell" feature)."""
     shell_commands: list[Program] = Field(default_factory=list, max_length=200)

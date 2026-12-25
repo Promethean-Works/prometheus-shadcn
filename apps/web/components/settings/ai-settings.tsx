@@ -67,6 +67,14 @@ import {
   ItemGroup,
   ItemTitle,
 } from "@workspace/ui/components/item"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@workspace/ui/components/select"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import { Spinner } from "@workspace/ui/components/spinner"
 import { Switch } from "@workspace/ui/components/switch"
@@ -180,9 +188,7 @@ export function ProvidersCard({ onChanged }: { onChanged: () => void }) {
   }, [])
 
   React.useEffect(() => {
-    void api
-      .GET("/api/ai/kinds")
-      .then(({ data }) => setKinds(data ?? []))
+    void api.GET("/api/ai/kinds").then(({ data }) => setKinds(data ?? []))
     void load()
   }, [load])
 
@@ -191,12 +197,9 @@ export function ProvidersCard({ onChanged }: { onChanged: () => void }) {
 
   async function remove(p: Provider) {
     setRemoving(null)
-    const { error } = await api.DELETE(
-      "/api/ai/providers/{provider_id}",
-      {
-        params: { path: { provider_id: p.id } },
-      }
-    )
+    const { error } = await api.DELETE("/api/ai/providers/{provider_id}", {
+      params: { path: { provider_id: p.id } },
+    })
     if (error) {
       toast.add({
         type: "error",
@@ -428,6 +431,10 @@ function DefaultsCard({
 
   if (!providers?.length && settings !== null) return null
 
+  const thinkingLevels = (
+    ["auto", "off", "low", "medium", "high"] as const
+  ).map((value) => ({ value, label: t(`defaults.thinkingLevel.${value}`) }))
+
   return (
     <Card>
       <CardHeader>
@@ -514,6 +521,72 @@ function DefaultsCard({
               <FieldDescription>{t("defaults.advisorHelp")}</FieldDescription>
             </Field>
             <Field>
+              <FieldLabel htmlFor="fallback-model">
+                {t("defaults.fallbackModel")}
+              </FieldLabel>
+              <div className="flex gap-2">
+                <ModelPicker
+                  id="fallback-model"
+                  variant="field"
+                  className="flex-1"
+                  providers={providers}
+                  value={settings.fallback_model}
+                  onChange={(ref: ModelRef) =>
+                    void save(
+                      { ...settings, fallback_model: ref },
+                      t("defaults.fallbackModelSaved")
+                    )
+                  }
+                />
+                {settings.fallback_model && (
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      void save(
+                        { ...settings, fallback_model: null },
+                        t("defaults.fallbackTurnedOff")
+                      )
+                    }
+                  >
+                    {t("defaults.advisorOff")}
+                  </Button>
+                )}
+              </div>
+              <FieldDescription>
+                {t("defaults.fallbackModelHelp")}
+              </FieldDescription>
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="thinking">
+                {t("defaults.thinking")}
+              </FieldLabel>
+              <Select
+                items={thinkingLevels}
+                value={settings.thinking}
+                onValueChange={(v) =>
+                  v &&
+                  void save(
+                    { ...settings, thinking: v as AiSettings["thinking"] },
+                    t("defaults.thinkingSaved")
+                  )
+                }
+              >
+                <SelectTrigger id="thinking" className="w-full sm:w-72">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {thinkingLevels.map((level) => (
+                      <SelectItem key={level.value} value={level.value}>
+                        {level.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+              <FieldDescription>{t("defaults.thinkingHelp")}</FieldDescription>
+            </Field>
+            <Field>
               <FieldLabel htmlFor="spend-limit">
                 {t("defaults.spendLimit")}
               </FieldLabel>
@@ -573,6 +646,8 @@ function ToggleRow({
 type ToggleKey =
   | "memory_enabled"
   | "web_research_enabled"
+  | "planning_enabled"
+  | "delegation_enabled"
 
 function useToggle(settings: AiSettings | null, save: SaveAi) {
   const { t } = useTranslation("ai")
@@ -621,6 +696,22 @@ function ToolsCard({
               onChange={toggle("web_research_enabled", t("tools.web"))}
             >
               {t("tools.webHelp")}
+            </ToggleRow>
+            <ToggleRow
+              id="planning-enabled"
+              label={t("tools.planning")}
+              checked={settings.planning_enabled}
+              onChange={toggle("planning_enabled", t("tools.planningName"))}
+            >
+              {t("tools.planningHelp")}
+            </ToggleRow>
+            <ToggleRow
+              id="delegation-enabled"
+              label={t("tools.delegation")}
+              checked={settings.delegation_enabled}
+              onChange={toggle("delegation_enabled", t("tools.delegationName"))}
+            >
+              {t("tools.delegationHelp")}
             </ToggleRow>
           </FieldGroup>
         )}
@@ -769,9 +860,7 @@ function ShellCard({
                 <FieldLabel htmlFor="shell-enabled">
                   {t("shell.enabled")}
                 </FieldLabel>
-                <FieldDescription>
-                  {t("shell.enabledHelp")}
-                </FieldDescription>
+                <FieldDescription>{t("shell.enabledHelp")}</FieldDescription>
               </FieldContent>
               <Switch
                 id="shell-enabled"
@@ -800,9 +889,7 @@ function ShellCard({
                 // made the page scroll for a screen. Keep it at six lines.
                 className="[field-sizing:fixed] max-h-48 font-mono"
               />
-              <FieldDescription>
-                {t("shell.allowedHelp")}
-              </FieldDescription>
+              <FieldDescription>{t("shell.allowedHelp")}</FieldDescription>
             </Field>
           </FieldGroup>
         )}
@@ -839,9 +926,7 @@ function AdvancedCard({
                   <FieldLabel htmlFor={`${id}-enabled`}>
                     {t(`advanced.${id}`)}
                   </FieldLabel>
-                  <FieldDescription>
-                    {t(`advanced.${id}Help`)}
-                  </FieldDescription>
+                  <FieldDescription>{t(`advanced.${id}Help`)}</FieldDescription>
                 </FieldContent>
                 <Switch
                   id={`${id}-enabled`}

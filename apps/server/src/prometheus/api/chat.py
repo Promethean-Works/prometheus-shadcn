@@ -10,13 +10,21 @@ from fastapi import APIRouter, HTTPException, Request, status
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from pydantic_ai import DeferredToolResults, ToolDenied
+from pydantic_ai.messages import ToolCallPart
 from pydantic_ai.models import Model
+from pydantic_ai_harness.ask_user import TOOL_NAME as QUESTION_TOOL
+from pydantic_ai_harness.ask_user import (
+    AskUserAnswer,
+    AskUserRequest,
+    AskUserResponse,
+    ask_user_result,
+)
 from sqlmodel import Session, select
 
 from prometheus import audit
 from prometheus.ai_secrets import unseal
 from prometheus.api.settings import AiSettings, ModelRef, load_ai_settings
-from prometheus.assistant import chat, history, providers
+from prometheus.assistant import chat, history, knowledge, providers
 from prometheus.assistant.turns import Turns
 from prometheus.auth.deps import AdminUser, CurrentUser, DbSession
 from prometheus.crypto import SecretBox
@@ -36,6 +44,7 @@ class ChatOut(BaseModel):
     messages: list[history.ChatMessage]
     running: bool
     """A reply is being written; read again shortly."""
+    plan: list[history.PlanStep]
 
 
 class MessageIn(BaseModel):
@@ -44,9 +53,37 @@ class MessageIn(BaseModel):
     """Switch the chat to this model."""
 
 
+class QuestionAnswer(BaseModel):
+    header: str = Field(min_length=1, max_length=100)
+    selected: list[str] = Field(default_factory=list, max_length=6)
+    """The labels picked; ignored when `custom` is given."""
+    custom: str | None = Field(default=None, max_length=1000)
+    """The admin's own answer instead of an option."""
+
+
 class ApprovalsIn(BaseModel):
-    decisions: dict[str, bool]
-    """Every waiting tool call's id, approved or not."""
+    decisions: dict[str, bool] = Field(default_factory=dict)
+    """Every tool call waiting for approval, approved or not."""
+    answers: dict[str, list[QuestionAnswer] | None] = Field(default_factory=dict)
+    """Every waiting question call's answers, or null to skip it."""
+
+
+def _answer(call: ToolCallPart, answers: list[QuestionAnswer] | None) -> object:
+    try:
+        request = AskUserRequest.from_tool_call(call)
+        if answers is None:
+            return ask_user_result(request, AskUserResponse(cancelled=True))
+        given = tuple(
+            AskUserAnswer(header=a.header, custom_answer=a.custom.strip())
+            if a.custom and a.custom.strip()
+            else AskUserAnswer(header=a.header, selected=tuple(a.selected))
+            for a in answers
+        )
+        return ask_user_result(request, AskUserResponse(answers=given))
+    except ValueError as exc:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, "Those answers don't fit the questions"
+        ) from exc
 
 
 def _turns(request: Request) -> Turns:
@@ -117,6 +154,13 @@ def _request(
         memory=settings.memory_enabled,
         web_search=settings.web_research_enabled and kind in providers.WEB_SEARCH_KINDS,
         messages=history.load(row.history),
+        transcript=history.load(row.transcript or row.history),
+        fallback_model=optional(settings.fallback_model),
+        thinking=settings.thinking,
+        web_fetch=settings.web_research_enabled and kind == "anthropic",
+        planning=settings.planning_enabled,
+        delegation=settings.delegation_enabled,
+        ask_user=True,
         review_model=optional(settings.review_model) if settings.review_tool_calls else None,
         spent=row.cost_usd,
         spend_limit=limit,
@@ -136,8 +180,12 @@ async def get_chat(
     return ChatOut(
         title=row.title,
         model=_model_ref(row, load_ai_settings(db)),
-        messages=history.ui_messages(history.load(row.history)),
+        messages=history.ui_messages(history.load(row.transcript or row.history)),
         running=_turns(request).running(row.id),
+        plan=[
+            history.plan_step(item)
+            for item in await knowledge.plan_of(request.app.state.settings.data_dir, row.id)
+        ],
     )
 
 
@@ -152,7 +200,8 @@ async def get_chat(
 async def send_message(
     conversation_id: str, body: MessageIn, request: Request, me: AdminUser, db: DbSession
 ) -> StreamingResponse:
-    """Events: `text` (more of the reply), `tool`, `tool_result`, `error` and `done`."""
+    """Events: `text` and `thinking` (more of the reply), `tool`, `tool_result`, `plan`,
+    `error` and `done`."""
     row = _conversation(db, conversation_id, me)
     if body.model:
         row.provider_id, row.model = body.model.provider_id, body.model.model
@@ -162,8 +211,10 @@ async def send_message(
     turn.prompt = body.text
     if waiting := history.unanswered(turn.messages):
         denied = ToolDenied("Not approved: the admin sent a new message instead.")
+        unanswered = "The admin didn't answer; they sent a new message instead."
         turn.approvals = DeferredToolResults(
-            approvals={c.tool_call_id: denied for c in waiting}
+            approvals={c.tool_call_id: denied for c in waiting if c.tool_name != QUESTION_TOOL},
+            calls={c.tool_call_id: unanswered for c in waiting if c.tool_name == QUESTION_TOOL},
         )
     return _stream(request, turn)
 
@@ -177,20 +228,27 @@ async def send_message(
 async def decide_approvals(
     conversation_id: str, body: ApprovalsIn, request: Request, me: AdminUser, db: DbSession
 ) -> StreamingResponse:
-    """Approve or deny the waiting tool calls; the reply then goes on."""
+    """Approve or deny the waiting tool calls and answer questions; the reply then goes on."""
     row = _conversation(db, conversation_id, me)
     turn = _request(request, db, me, row)
-    waiting = {c.tool_call_id: c.tool_name for c in history.unanswered(turn.messages)}
-    if not waiting or body.decisions.keys() != waiting.keys():
+    waiting = {c.tool_call_id: c for c in history.unanswered(turn.messages)}
+    questions = {i for i, c in waiting.items() if c.tool_name == QUESTION_TOOL}
+    if (
+        not waiting
+        or body.decisions.keys() != waiting.keys() - questions
+        or body.answers.keys() != questions
+    ):
         raise HTTPException(status.HTTP_409_CONFLICT, "Those approvals are no longer waiting")
+    answers = {i: _answer(waiting[i], given) for i, given in body.answers.items()}
     for call_id, approved in body.decisions.items():
         action = "assistant.approve" if approved else "assistant.deny"
-        audit.record(db, me.user.username, action, waiting[call_id])
+        audit.record(db, me.user.username, action, waiting[call_id].tool_name)
     turn.approvals = DeferredToolResults(
         approvals={
             call_id: True if approved else ToolDenied("The admin denied this.")
             for call_id, approved in body.decisions.items()
-        }
+        },
+        calls=answers,
     )
     return _stream(request, turn)
 

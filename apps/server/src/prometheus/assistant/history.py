@@ -15,10 +15,14 @@ from pydantic_ai.messages import (
     ModelResponse,
     RetryPromptPart,
     TextPart,
+    ThinkingPart,
     ToolCallPart,
     ToolReturnPart,
     UserPromptPart,
 )
+from pydantic_ai_harness.ask_user import TOOL_NAME as QUESTION_TOOL
+from pydantic_ai_harness.ask_user import AskUserRequest
+from pydantic_ai_harness.planning import PlanItem
 
 log = logging.getLogger(__name__)
 
@@ -26,15 +30,49 @@ RESULT_CHARS = 4000
 """Tool results shown in the UI are cut to this; the model still gets all of it."""
 
 
+class ChatOption(BaseModel):
+    label: str
+    description: str | None = None
+
+
+class ChatQuestion(BaseModel):
+    header: str
+    question: str
+    options: list[ChatOption]
+    multi_select: bool
+
+
+class PlanStep(BaseModel):
+    id: str
+    content: str
+    status: Literal["pending", "in_progress", "completed", "cancelled", "blocked"]
+
+
+def plan_step(item: PlanItem) -> PlanStep:
+    return PlanStep(id=item.id, content=item.content, status=item.status.value)
+
+
 class ChatPart(BaseModel):
-    type: Literal["text", "tool"]
+    type: Literal["text", "thinking", "tool"]
     text: str = ""
     id: str = ""
     name: str = ""
     args: str = ""
     result: str | None = None
     status: Literal["pending", "done", "denied"] | None = None
-    """Tool calls only. "pending" waits for Approve or Deny."""
+    """Tool calls only. "pending" waits for Approve or Deny, or for an answer."""
+    questions: list[ChatQuestion] | None = None
+    """What the assistant asks, for a call of its question tool."""
+
+
+def _questions(call: ToolCallPart) -> list[ChatQuestion] | None:
+    if call.tool_name != QUESTION_TOOL:
+        return None
+    try:
+        asked = AskUserRequest.from_tool_call(call).questions
+    except Exception:  # arguments the model got wrong
+        return None
+    return [ChatQuestion.model_validate(q.model_dump()) for q in asked]
 
 
 class ChatMessage(BaseModel):
@@ -111,6 +149,8 @@ def ui_messages(messages: Sequence[ModelMessage]) -> list[ChatMessage]:
                 add("user", ChatPart(type="text", text=part.content))
             elif isinstance(part, TextPart) and part.content:
                 add("assistant", ChatPart(type="text", text=part.content))
+            elif isinstance(part, ThinkingPart) and part.content:
+                add("assistant", ChatPart(type="thinking", text=part.content))
             elif isinstance(part, ToolCallPart):
                 calls[part.tool_call_id] = ChatPart(
                     type="tool",
@@ -118,6 +158,7 @@ def ui_messages(messages: Sequence[ModelMessage]) -> list[ChatMessage]:
                     name=part.tool_name,
                     args=part.args_as_json_str(),
                     status="pending",
+                    questions=_questions(part),
                 )
                 add("assistant", calls[part.tool_call_id])
             elif isinstance(part, ToolReturnPart | RetryPromptPart) and (

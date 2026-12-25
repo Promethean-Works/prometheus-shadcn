@@ -30,5 +30,20 @@
     "denied": "Abgelehnt",
     "arguments": "Argumente",
     "result": "Ergebnis"
+  },
+  "thinking": "Nachdenken",
+  "plan": "Plan",
+  "planStatus": {
+    "pending": "Offen",
+    "in_progress": "In Arbeit",
+    "completed": "Erledigt",
+    "cancelled": "Abgebrochen",
+    "blocked": "Blockiert"
+  },
+  "question": {
+    "title": "Der Assistent fragt",
+    "other": "Oder eigene Antwort eingeben",
+    "answer": "Antworten",
+    "skip": "Überspringen"
   }
 }

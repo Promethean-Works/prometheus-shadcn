@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import {
+  ChevronRightIcon,
   PlusIcon,
   SendIcon,
   SquareIcon,
@@ -25,14 +26,22 @@ import {
 import { Alert, AlertDescription } from "@workspace/ui/components/alert"
 import { Bubble, BubbleContent } from "@workspace/ui/components/bubble"
 import { Button } from "@workspace/ui/components/button"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@workspace/ui/components/collapsible"
 import { Message, MessageContent } from "@workspace/ui/components/message"
 import { Spinner } from "@workspace/ui/components/spinner"
 import { Textarea } from "@workspace/ui/components/textarea"
 
 import { ModelPicker } from "@/components/assistant/model-picker"
+import { Plan } from "@/components/assistant/plan"
+import { QuestionCard } from "@/components/assistant/question-card"
 import { ToolCall } from "@/components/assistant/tool-call"
 import {
   useChat,
+  type Answers,
   type ChatMessage,
   type Conversation,
 } from "@/components/assistant/use-chat"
@@ -50,6 +59,23 @@ export function Chat() {
   return <AdminChat />
 }
 
+/** The parts to draw: not the plan's calls, which show above the message box, and
+ * thinking from either side of one as a single block. */
+function visible(parts: ChatMessage["parts"]) {
+  const shown: ChatMessage["parts"] = []
+  for (const part of parts) {
+    if (part.name === "write_plan") continue
+    const last = shown.at(-1)
+    if (part.type === "thinking" && last?.type === "thinking") {
+      shown[shown.length - 1] = {
+        ...last,
+        text: `${last.text}\n\n${part.text}`,
+      }
+    } else shown.push(part)
+  }
+  return shown
+}
+
 function AdminChat() {
   const { t } = useTranslation("assistant")
   const { t: tc } = useTranslation("common")
@@ -57,7 +83,10 @@ function AdminChat() {
   const { chats, chatId, chat, reply, errors, busy } = state
   const { providers } = useModels()
   const [text, setText] = React.useState("")
-  const [choices, setChoices] = React.useState<Record<string, boolean>>({})
+  // Approve or deny for a tool, answers (or null, skipped) for a question.
+  const [choices, setChoices] = React.useState<
+    Record<string, boolean | Answers | null>
+  >({})
   const [removing, setRemoving] = React.useState<Conversation | null>(null)
   // Kept apart, so the dialog still names the chat while it closes.
   const [confirming, setConfirming] = React.useState(false)
@@ -76,6 +105,7 @@ function AdminChat() {
           args: "",
           result: null,
           status: null,
+          questions: null,
         },
       ],
     })
@@ -83,25 +113,31 @@ function AdminChat() {
   if (reply?.parts.length) {
     messages.push({ role: "assistant", parts: reply.parts })
   }
-  const waiting = busy
+  const pending = busy
     ? []
     : messages
         .flatMap((m) => m.parts)
         .filter((p) => p.type === "tool" && p.status === "pending")
-        .map((p) => p.id)
+  const waiting = pending.map((p) => p.id)
+  const plan = reply?.plan ?? chat?.plan ?? []
 
   React.useEffect(() => {
     end.current?.scrollIntoView({ block: "end" })
   }, [chat, reply])
 
-  function decide(id: string, approved: boolean) {
-    const next = { ...choices, [id]: approved }
+  function decide(id: string, choice: boolean | Answers | null) {
+    const next = { ...choices, [id]: choice }
     // The reply goes on once every waiting call has an answer.
     if (waiting.every((call) => call in next)) {
       setChoices({})
-      state.decide(
-        Object.fromEntries(waiting.map((call) => [call, next[call]!]))
-      )
+      const decisions: Record<string, boolean> = {}
+      const answers: Record<string, Answers | null> = {}
+      for (const call of waiting) {
+        const value = next[call]!
+        if (typeof value === "boolean") decisions[call] = value
+        else answers[call] = value
+      }
+      state.decide(decisions, answers)
     } else setChoices(next)
   }
 
@@ -161,21 +197,44 @@ function AdminChat() {
             </p>
           )}
           {messages.map((message, i) => (
-            <Message
-              key={i}
-              align={message.role === "user" ? "end" : "start"}
-            >
+            <Message key={i} align={message.role === "user" ? "end" : "start"}>
               <MessageContent>
-                {message.parts.map((part, j) =>
-                  part.type === "tool" ? (
-                    <ToolCall
-                      key={part.id}
-                      part={part}
-                      waiting={waiting.includes(part.id)}
-                      choice={choices[part.id]}
-                      onDecide={(approved) => decide(part.id, approved)}
-                    />
-                  ) : message.role === "user" ? (
+                {visible(message.parts).map((part, j) => {
+                  if (part.questions && waiting.includes(part.id)) {
+                    return (
+                      <QuestionCard
+                        key={part.id}
+                        part={part}
+                        choice={choices[part.id] as Answers | null | undefined}
+                        onAnswer={(answers) => decide(part.id, answers)}
+                      />
+                    )
+                  }
+                  if (part.type === "tool") {
+                    return (
+                      <ToolCall
+                        key={part.id}
+                        part={part}
+                        waiting={waiting.includes(part.id)}
+                        choice={choices[part.id] as boolean | undefined}
+                        onDecide={(approved) => decide(part.id, approved)}
+                      />
+                    )
+                  }
+                  if (part.type === "thinking") {
+                    return (
+                      <Collapsible key={j} className="w-full text-sm">
+                        <CollapsibleTrigger className="group flex items-center gap-1 text-muted-foreground">
+                          <ChevronRightIcon className="size-4 transition-transform group-data-panel-open:rotate-90" />
+                          {t("thinking")}
+                        </CollapsibleTrigger>
+                        <CollapsibleContent className="mt-1 max-h-60 overflow-auto border-l pl-3 whitespace-pre-wrap text-muted-foreground">
+                          {part.text}
+                        </CollapsibleContent>
+                      </Collapsible>
+                    )
+                  }
+                  return message.role === "user" ? (
                     <Bubble key={j} align="end">
                       <BubbleContent className="whitespace-pre-wrap">
                         {part.text}
@@ -188,7 +247,7 @@ function AdminChat() {
                       </ReactMarkdown>
                     </div>
                   )
-                )}
+                })}
               </MessageContent>
             </Message>
           ))}
@@ -209,6 +268,8 @@ function AdminChat() {
           ))}
           <div ref={end} />
         </div>
+
+        {plan.length > 0 && <Plan steps={plan} />}
 
         <form
           className="flex flex-col gap-2 rounded-xl border p-2"

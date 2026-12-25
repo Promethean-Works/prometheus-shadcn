@@ -9,9 +9,13 @@ import type { ModelRef } from "@/components/assistant/use-models"
 export type Conversation = Schemas["AiConversationOut"]
 export type ChatMessage = Schemas["ChatMessage"]
 export type ChatPart = Schemas["ChatPart"]
+export type PlanStep = Schemas["PlanStep"]
+export type Answers = Schemas["QuestionAnswer"][]
 
 type StreamEvent =
   | { event: "text"; data: string }
+  | { event: "thinking"; data: string }
+  | { event: "plan"; data: PlanStep[] }
   | { event: "tool"; data: { id: string; name: string; args: string } }
   | { event: "tool_result"; data: { id: string; result: string } }
   | { event: "error"; data: string }
@@ -50,13 +54,14 @@ function apply(parts: ChatPart[], e: StreamEvent): ChatPart[] {
     args: "",
     result: null,
     status: null,
+    questions: null,
   }
-  if (e.event === "text") {
+  if (e.event === "text" || e.event === "thinking") {
     const last = parts.at(-1)
-    if (last?.type === "text") {
+    if (last?.type === e.event) {
       return [...parts.slice(0, -1), { ...last, text: last.text + e.data }]
     }
-    return [...parts, { ...empty, type: "text", text: e.data }]
+    return [...parts, { ...empty, type: e.event, text: e.data }]
   }
   if (e.event === "tool") {
     if (parts.some((p) => p.id === e.data.id)) return parts
@@ -70,7 +75,11 @@ function apply(parts: ChatPart[], e: StreamEvent): ChatPart[] {
   return parts
 }
 
-type Reply = { prompt: string | null; parts: ChatPart[] }
+type Reply = {
+  prompt: string | null
+  parts: ChatPart[]
+  plan?: PlanStep[]
+}
 
 /** The admin's chats and the one that is open. */
 export function useChat() {
@@ -145,10 +154,10 @@ export function useChat() {
         for await (const e of readEvents(response.body)) {
           if (open.current !== id) continue
           if (e.event === "error") setErrors((all) => [...all, e.data])
-          else {
-            setReply(
-              (now) => now && { ...now, parts: apply(now.parts, e) }
-            )
+          else if (e.event === "plan") {
+            setReply((now) => now && { ...now, plan: e.data })
+          } else {
+            setReply((now) => now && { ...now, parts: apply(now.parts, e) })
           }
         }
       }
@@ -193,14 +202,17 @@ export function useChat() {
     return true
   }
 
-  function decide(decisions: Record<string, boolean>) {
+  function decide(
+    decisions: Record<string, boolean>,
+    answers: Record<string, Answers | null>
+  ) {
     if (!chatId) return
     void follow(
       chatId,
       null,
       api.POST("/api/ai/conversations/{conversation_id}/approvals", {
         params: { path: { conversation_id: chatId } },
-        body: { decisions },
+        body: { decisions, answers },
         parseAs: "stream",
       })
     )

@@ -51,16 +51,36 @@
     "limitNone": "Bez limitu wydatków",
     "spendLimit": "Limit wydatków na czat (USD)",
     "spendLimitPlaceholder": "Bez limitu",
-    "spendLimitHelp": "Czat zatrzymuje się, gdy kosztuje tyle. Dotyczy tylko modeli ze znanymi cenami; modele lokalne są darmowe."
+    "spendLimitHelp": "Czat zatrzymuje się, gdy kosztuje tyle. Dotyczy tylko modeli ze znanymi cenami; modele lokalne są darmowe.",
+    "fallbackModel": "Model zapasowy",
+    "fallbackModelSaved": "Zapisano model zapasowy",
+    "fallbackTurnedOff": "Wyłączono model zapasowy",
+    "fallbackModelHelp": "Opcjonalnie. Przejmuje, gdy model czatu zawiedzie. Otrzymuje wtedy całą rozmowę.",
+    "thinking": "Myślenie",
+    "thinkingHelp": "Jak długo model rozumuje przed odpowiedzią. Dłużej kosztuje więcej. Nie każdy model to obsługuje.",
+    "thinkingSaved": "Zapisano poziom myślenia",
+    "thinkingLevel": {
+      "auto": "Domyślny modelu",
+      "off": "Wyłączone",
+      "low": "Niski",
+      "medium": "Średni",
+      "high": "Wysoki"
+    }
   },
   "tools": {
-    "title": "Pamięć i wyszukiwanie",
-    "description": "Co asystent może zachować między czatami i sprawdzać samodzielnie.",
+    "title": "Pamięć, wyszukiwanie i planowanie",
+    "description": "Co asystent może sam zapamiętać, sprawdzić i uporządkować.",
     "memory": "Pamiętaj między czatami",
     "memoryName": "Pamięć",
-    "memoryHelp": "Zachowuje notatki, które czytają późniejsze czaty, np. jak skonfigurowany jest ten serwer. Każdy administrator ma własne. Wyłączenie zachowuje notatki; asystent po prostu przestaje z nich korzystać.",
+    "memoryHelp": "Zachowuje notatki, które czytają późniejsze czaty, np. jak skonfigurowany jest ten serwer. Każdy administrator ma własne. Wyłączenie zachowuje notatki; asystent po prostu przestaje z nich korzystać. Może też przeszukiwać Twoje wcześniejsze czaty.",
     "web": "Wyszukiwanie w sieci",
-    "webHelp": "Pozwala modelowi używać wyszukiwarki jego dostawcy. Działa z Anthropic i OpenAI."
+    "webHelp": "Pozwala modelowi używać wyszukiwarki jego dostawcy. Działa z Anthropic i OpenAI.",
+    "planning": "Planowanie",
+    "planningName": "Planowanie",
+    "planningHelp": "Przy dłuższych zadaniach prowadzi listę kontrolną widoczną nad polem wiadomości.",
+    "delegation": "Pomocnicy",
+    "delegationName": "Pomocnicy",
+    "delegationHelp": "Pozwala asystentowi zlecać wyszukiwanie drugiemu przebiegowi, który może tylko czytać. Kosztuje dodatkowe wywołania modelu."
   },
   "integrations": {
     "title": "Hostowane integracje",

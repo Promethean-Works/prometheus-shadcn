@@ -14,6 +14,7 @@ from sqlmodel import Session, select
 from prometheus import audit
 from prometheus.ai_secrets import seal, unseal
 from prometheus.assistant import providers
+from prometheus.assistant.knowledge import delete_plan
 from prometheus.auth.deps import AdminUser, DbSession
 from prometheus.crypto import SecretBox
 from prometheus.db.models import AiConversation, AiIntegration, AiProvider
@@ -607,8 +608,9 @@ def update_ai_conversation(
     operation_id="deleteAiConversation",
     status_code=status.HTTP_204_NO_CONTENT,
 )
-def delete_ai_conversation(
+async def delete_ai_conversation(
     conversation_id: str,
+    request: Request,
     user: AdminUser,
     db: DbSession,
 ) -> None:
@@ -623,3 +625,4 @@ def delete_ai_conversation(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Conversation not found")
     db.delete(row)
     db.commit()
+    await delete_plan(request.app.state.settings.data_dir, conversation_id)

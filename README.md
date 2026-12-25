@@ -85,6 +85,25 @@ The optional features are `assistant` (chat with your own model provider, admins
 workspace folder) and `sandbox` (commands in a Docker or Podman container). The last three
 let the assistant act on the server and are off unless named.
 
+### What the assistant does
+
+It runs on [Pydantic AI Harness](https://pydantic.dev/docs/ai/harness/). Always on:
+
+- Tool calls with broken JSON are repaired, a failing tool is reported to the model instead of
+  ending the reply, loops are interrupted, and near its request limit the model answers with
+  what it has.
+- Secrets in tool results are replaced before the model sees them, and results that look like
+  prompt injection are withheld and written to the audit log.
+- Long chats are compacted for the model; you still see all of them. A model whose context
+  window isn't known (most local ones) is assumed to hold 32,000 tokens.
+- It can ask you multiple-choice questions.
+- Skills: put a `SKILL.md` (with `name` and `description` front matter) in
+  `<data dir>/assistant/skills/<name>/`, and the assistant loads it when it needs it.
+
+In Settings → AI: memory and search of your past chats, web research, a visible plan for long
+tasks, a read-only helper for look-ups, a fallback model, how long to think, a spend limit and a
+second model that approves clearly safe tool calls.
+
 `sandbox` mounts the workspace from the data folder into the container. Where the container
 engine only shares some folders with its virtual machine (colima shares your home folder), the
 data folder has to be in one of them, or the container sees an empty folder.

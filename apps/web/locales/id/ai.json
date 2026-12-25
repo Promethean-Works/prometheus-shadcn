@@ -51,16 +51,36 @@
     "limitNone": "Tanpa batas biaya",
     "spendLimit": "Batas biaya per obrolan (USD)",
     "spendLimitPlaceholder": "Tanpa batas",
-    "spendLimitHelp": "Obrolan berhenti setelah biayanya mencapai jumlah ini. Hanya berlaku untuk model dengan harga yang diketahui; model lokal gratis."
+    "spendLimitHelp": "Obrolan berhenti setelah biayanya mencapai jumlah ini. Hanya berlaku untuk model dengan harga yang diketahui; model lokal gratis.",
+    "fallbackModel": "Model cadangan",
+    "fallbackModelSaved": "Model cadangan disimpan",
+    "fallbackTurnedOff": "Cadangan dimatikan",
+    "fallbackModelHelp": "Opsional. Mengambil alih saat model obrolan gagal. Model ini lalu menerima seluruh percakapan.",
+    "thinking": "Pemikiran",
+    "thinkingHelp": "Seberapa lama model bernalar sebelum menjawab. Lebih lama lebih mahal. Tidak semua model mendukungnya.",
+    "thinkingSaved": "Tingkat pemikiran disimpan",
+    "thinkingLevel": {
+      "auto": "Bawaan model",
+      "off": "Mati",
+      "low": "Rendah",
+      "medium": "Sedang",
+      "high": "Tinggi"
+    }
   },
   "tools": {
-    "title": "Memori dan riset",
-    "description": "Yang dapat disimpan asisten antar obrolan dan dicari sendiri.",
+    "title": "Memori, riset, dan perencanaan",
+    "description": "Apa yang bisa diingat, dicari, dan diatur asisten sendiri.",
     "memory": "Ingat antar obrolan",
     "memoryName": "Memori",
-    "memoryHelp": "Menyimpan catatan yang dibaca obrolan berikutnya, seperti cara server ini disiapkan. Setiap admin punya sendiri. Menonaktifkannya tetap menyimpan catatan; asisten hanya berhenti memakainya.",
+    "memoryHelp": "Menyimpan catatan yang dibaca obrolan berikutnya, seperti cara server ini disiapkan. Setiap admin punya sendiri. Menonaktifkannya tetap menyimpan catatan; asisten hanya berhenti memakainya. Asisten juga bisa mencari obrolan Anda sebelumnya.",
     "web": "Riset web",
-    "webHelp": "Mengizinkan model memakai pencarian web milik penyedianya. Berfungsi dengan Anthropic dan OpenAI."
+    "webHelp": "Mengizinkan model memakai pencarian web milik penyedianya. Berfungsi dengan Anthropic dan OpenAI.",
+    "planning": "Perencanaan",
+    "planningName": "Perencanaan",
+    "planningHelp": "Membuat daftar periksa untuk tugas panjang, ditampilkan di atas kotak pesan.",
+    "delegation": "Pembantu",
+    "delegationName": "Pembantu",
+    "delegationHelp": "Asisten dapat menyerahkan pencarian ke proses kedua yang hanya bisa membaca. Menambah panggilan model."
   },
   "integrations": {
     "title": "Integrasi terhosting",

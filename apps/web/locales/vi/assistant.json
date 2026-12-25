@@ -30,5 +30,20 @@
     "denied": "Đã từ chối",
     "arguments": "Đối số",
     "result": "Kết quả"
+  },
+  "thinking": "Suy nghĩ",
+  "plan": "Kế hoạch",
+  "planStatus": {
+    "pending": "Cần làm",
+    "in_progress": "Đang làm",
+    "completed": "Xong",
+    "cancelled": "Đã hủy",
+    "blocked": "Bị chặn"
+  },
+  "question": {
+    "title": "Trợ lý hỏi",
+    "other": "Hoặc nhập câu trả lời của bạn",
+    "answer": "Trả lời",
+    "skip": "Bỏ qua"
   }
 }

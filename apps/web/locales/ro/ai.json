@@ -51,16 +51,36 @@
     "limitNone": "Fără limită de cheltuieli",
     "spendLimit": "Limită de cheltuieli per conversație (USD)",
     "spendLimitPlaceholder": "Fără limită",
-    "spendLimitHelp": "O conversație se oprește după ce a costat atât. Se aplică doar modelelor cu prețuri cunoscute; modelele locale sunt gratuite."
+    "spendLimitHelp": "O conversație se oprește după ce a costat atât. Se aplică doar modelelor cu prețuri cunoscute; modelele locale sunt gratuite.",
+    "fallbackModel": "Model de rezervă",
+    "fallbackModelSaved": "Modelul de rezervă a fost salvat",
+    "fallbackTurnedOff": "Modelul de rezervă a fost dezactivat",
+    "fallbackModelHelp": "Opțional. Preia când modelul unei conversații eșuează. Primește atunci toată conversația.",
+    "thinking": "Gândire",
+    "thinkingHelp": "Cât raționează modelul înainte să răspundă. Mai mult costă mai mult. Nu toate modelele permit asta.",
+    "thinkingSaved": "Nivelul de gândire a fost salvat",
+    "thinkingLevel": {
+      "auto": "Implicit al modelului",
+      "off": "Oprit",
+      "low": "Scăzut",
+      "medium": "Mediu",
+      "high": "Ridicat"
+    }
   },
   "tools": {
-    "title": "Memorie și cercetare",
-    "description": "Ce poate asistentul să păstreze între conversații și să caute singur.",
+    "title": "Memorie, cercetare și planificare",
+    "description": "Ce poate asistentul să țină minte, să caute și să organizeze singur.",
     "memory": "Reține între conversații",
     "memoryName": "Memorie",
-    "memoryHelp": "Păstrează notițe pe care le citesc conversațiile următoare, cum ar fi cum este configurat acest server. Fiecare administrator are propriile notițe. Dezactivarea păstrează notițele; asistentul doar nu le mai folosește.",
+    "memoryHelp": "Păstrează notițe pe care le citesc conversațiile următoare, cum ar fi cum este configurat acest server. Fiecare administrator are propriile notițe. Dezactivarea păstrează notițele; asistentul doar nu le mai folosește. Poate căuta și în conversațiile anterioare.",
     "web": "Cercetare pe web",
-    "webHelp": "Permite modelului să folosească căutarea web a furnizorului său. Funcționează cu Anthropic și OpenAI."
+    "webHelp": "Permite modelului să folosească căutarea web a furnizorului său. Funcționează cu Anthropic și OpenAI.",
+    "planning": "Planificare",
+    "planningName": "Planificare",
+    "planningHelp": "Ține o listă de pași pentru sarcini lungi, afișată deasupra casetei de mesaj.",
+    "delegation": "Ajutoare",
+    "delegationName": "Ajutoare",
+    "delegationHelp": "Permite asistentului să dea căutările unei a doua rulări care poate doar citi. Costă apeluri suplimentare la model."
   },
   "integrations": {
     "title": "Integrări găzduite",

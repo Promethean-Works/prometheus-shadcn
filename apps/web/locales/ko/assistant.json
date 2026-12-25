@@ -30,5 +30,20 @@
     "denied": "거부됨",
     "arguments": "인수",
     "result": "결과"
+  },
+  "thinking": "생각",
+  "plan": "계획",
+  "planStatus": {
+    "pending": "할 일",
+    "in_progress": "진행 중",
+    "completed": "완료",
+    "cancelled": "취소됨",
+    "blocked": "막힘"
+  },
+  "question": {
+    "title": "어시스턴트의 질문",
+    "other": "또는 직접 답변 입력",
+    "answer": "답변",
+    "skip": "건너뛰기"
   }
 }

@@ -30,5 +30,20 @@
     "denied": "Geweigerd",
     "arguments": "Argumenten",
     "result": "Resultaat"
+  },
+  "thinking": "Nadenken",
+  "plan": "Plan",
+  "planStatus": {
+    "pending": "Te doen",
+    "in_progress": "Bezig",
+    "completed": "Klaar",
+    "cancelled": "Geannuleerd",
+    "blocked": "Geblokkeerd"
+  },
+  "question": {
+    "title": "De assistent vraagt",
+    "other": "Of typ je eigen antwoord",
+    "answer": "Antwoorden",
+    "skip": "Overslaan"
   }
 }

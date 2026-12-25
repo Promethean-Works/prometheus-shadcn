@@ -51,16 +51,36 @@
     "limitNone": "Harcama sınırı yok",
     "spendLimit": "Sohbet başına harcama sınırı (USD)",
     "spendLimitPlaceholder": "Sınır yok",
-    "spendLimitHelp": "Bir sohbet bu kadar maliyete ulaşınca durur. Yalnızca fiyatı bilinen modellere uygulanır; yerel modeller ücretsizdir."
+    "spendLimitHelp": "Bir sohbet bu kadar maliyete ulaşınca durur. Yalnızca fiyatı bilinen modellere uygulanır; yerel modeller ücretsizdir.",
+    "fallbackModel": "Yedek model",
+    "fallbackModelSaved": "Yedek model kaydedildi",
+    "fallbackTurnedOff": "Yedek model kapatıldı",
+    "fallbackModelHelp": "İsteğe bağlı. Sohbetin modeli başarısız olursa devreye girer. O zaman tüm konuşmayı alır.",
+    "thinking": "Düşünme",
+    "thinkingHelp": "Modelin yanıtlamadan önce ne kadar akıl yürüttüğü. Uzunu daha pahalıdır. Her model desteklemez.",
+    "thinkingSaved": "Düşünme düzeyi kaydedildi",
+    "thinkingLevel": {
+      "auto": "Modelin varsayılanı",
+      "off": "Kapalı",
+      "low": "Düşük",
+      "medium": "Orta",
+      "high": "Yüksek"
+    }
   },
   "tools": {
-    "title": "Bellek ve araştırma",
-    "description": "Asistanın sohbetler arasında tutabilecekleri ve kendi başına araştırabilecekleri.",
+    "title": "Bellek, araştırma ve planlama",
+    "description": "Asistanın kendi başına hatırlayabildiği, araştırabildiği ve düzenleyebildiği şeyler.",
     "memory": "Sohbetler arası hatırla",
     "memoryName": "Bellek",
-    "memoryHelp": "Sonraki sohbetlerin okuduğu notları tutar; örneğin bu sunucunun nasıl kurulduğu. Her yönetici kendi notlarına sahiptir. Kapatmak notları korur; asistan yalnızca onları kullanmayı bırakır.",
+    "memoryHelp": "Sonraki sohbetlerin okuduğu notları tutar; örneğin bu sunucunun nasıl kurulduğu. Her yönetici kendi notlarına sahiptir. Kapatmak notları korur; asistan yalnızca onları kullanmayı bırakır. Geçmiş sohbetlerinizde de arama yapabilir.",
     "web": "Web araştırması",
-    "webHelp": "Modelin, sağlayıcısının kendi web aramasını kullanmasını sağlar. Anthropic ve OpenAI ile çalışır."
+    "webHelp": "Modelin, sağlayıcısının kendi web aramasını kullanmasını sağlar. Anthropic ve OpenAI ile çalışır.",
+    "planning": "Planlama",
+    "planningName": "Planlama",
+    "planningHelp": "Uzun işlerde ileti kutusunun üstünde gösterilen bir kontrol listesi tutar.",
+    "delegation": "Yardımcılar",
+    "delegationName": "Yardımcılar",
+    "delegationHelp": "Asistanın araştırmaları yalnızca okuyabilen ikinci bir çalıştırmaya devretmesini sağlar. Ek model çağrısı gerektirir."
   },
   "integrations": {
     "title": "Barındırılan entegrasyonlar",

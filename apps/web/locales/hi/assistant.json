@@ -30,5 +30,20 @@
     "denied": "मना किया गया",
     "arguments": "आर्ग्युमेंट",
     "result": "नतीजा"
+  },
+  "thinking": "विचार",
+  "plan": "योजना",
+  "planStatus": {
+    "pending": "बाकी",
+    "in_progress": "जारी",
+    "completed": "पूरा",
+    "cancelled": "रद्द",
+    "blocked": "रुका हुआ"
+  },
+  "question": {
+    "title": "सहायक पूछ रहा है",
+    "other": "या अपना उत्तर लिखें",
+    "answer": "उत्तर दें",
+    "skip": "छोड़ें"
   }
 }

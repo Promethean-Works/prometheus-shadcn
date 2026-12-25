@@ -22,6 +22,8 @@ jobs:
           node-version: lts/*
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: node scripts/create-app.mjs "$RUNNER_TEMP/demo" --name Demo --slug demo-app --repo acme/demo
+      - name: It records the commit it came from
+        run: test "$(node -p 'require(process.argv[1]).commit' "$RUNNER_TEMP/demo/.template.json")" = "$(git rev-parse HEAD)"
       - name: Check it
         working-directory: ${{ runner.temp }}/demo
         run: |

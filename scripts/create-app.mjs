@@ -2,7 +2,8 @@
 //   pnpm create-app ../notes --name Notes --slug notes --repo acme/notes
 // Optional: --description "..." and --features assistant,updates (default: all; "" for none).
 //
-// Copies the files git tracks, then writes the new app's identity into them. The server's
+// Copies the files git tracks, writes the new app's identity into them and records in
+// .template.json which template commit they came from, for later updates. The server's
 // Python package stays `prometheus`, so later template changes are easy to bring over.
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
@@ -67,7 +68,25 @@ if (fs.existsSync(out) && fs.readdirSync(out).length) fail(`${out} isn't empty`)
 const description = values.description ?? `${name.trim()} admin app`
 const prefix = slug.toUpperCase().replaceAll("-", "_")
 
-const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" })
+const git = (...args) =>
+  execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+
+// Read before copying: a later update regenerates the app from this commit.
+const template = { repo: JSON.parse(read(identity)).repo, commit: git("rev-parse", "HEAD").trim() }
+const warn = (message) => console.warn(`create-app: warning: ${message}`)
+if (git("status", "--porcelain", "--untracked-files=no").trim()) {
+  warn("the template has uncommitted changes. They are copied, but a later update won't know them")
+}
+try {
+  git("merge-base", "--is-ancestor", "HEAD", "origin/main")
+} catch (error) {
+  // 1 means "not an ancestor"; anything else, that there is no origin/main to compare with.
+  if (error.status === 1) {
+    warn("this commit isn't on origin/main. A later update fails if the commit is gone")
+  }
+}
+
+const tracked = git("ls-files", "-z")
   .split("\0")
   .filter((file) => file && !skip.some((s) => file === s || (s.endsWith("/") && file.startsWith(s))))
 for (const file of tracked) {
@@ -95,6 +114,8 @@ const commands = (text) =>
     .replaceAll("PROMETHEUS_", `${prefix}_`)
     .replaceAll(".local/share/prometheus", `.local/share/${slug}`)
     .replace(/\bPrometheus\b/g, () => name.trim())
+
+fs.writeFileSync(path.join(out, ".template.json"), `${JSON.stringify(template, null, 2)}\n`)
 
 editJson(identity, (app) => Object.assign(app, { name: name.trim(), slug, description, repo, features }))
 editJson("package.json", (pkg) => {
@@ -130,6 +151,7 @@ fs.writeFileSync(
 ${description}
 
 Created from [prometheus-shadcn](https://github.com/Promethean-Works/prometheus-shadcn).
+\`.template.json\` records from which commit; keep it, updating from the template needs it.
 
 ## Start
 

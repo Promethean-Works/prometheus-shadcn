@@ -84,6 +84,8 @@ class Agent:
     model: str
     mcp_url: str | None = None
     """This app's MCP endpoint, for the agent to use its tools."""
+    mcp_tools: frozenset[str] = frozenset()
+    """What that endpoint offers. It all only reads, so none of it needs the admin."""
     asks: Asks | None = None
     """Where permission requests wait. None denies them all: nobody is there."""
 
@@ -268,12 +270,25 @@ def _result(update: Any) -> str:
     return _clip(harness._redact("\n".join(texts)))
 
 
+def _decided(options: list[Any], approved: bool) -> schema.RequestPermissionResponse:
+    # Once only: "always" would stop the admin being asked.
+    wanted = "allow_once" if approved else "reject_once"
+    option = next((o for o in options if o.kind == wanted), None)
+    if option is None:
+        return schema.RequestPermissionResponse(outcome=schema.DeniedOutcome(outcome="cancelled"))
+    return schema.RequestPermissionResponse(
+        outcome=schema.AllowedOutcome(outcome="selected", option_id=option.option_id)
+    )
+
+
 @dataclass
 class _Call:
     name: str
     args: dict[str, Any]
     result: str | None = None
     outcome: str = "success"
+    reads_app: bool = False
+    """One of this app's own read-only tools."""
 
 
 @dataclass
@@ -294,6 +309,8 @@ class Reply:
     """Text and thinking, and the ids of tool calls, in order."""
     _calls: dict[str, _Call] = field(default_factory=dict)
     _listening: bool = False
+    _app_tools: frozenset[str] = frozenset()
+    """The names the agent calls the app's tools by, once it has been given them."""
 
     async def run(self) -> None:
         cwd = workspace.root(self.context.data_dir)
@@ -302,6 +319,14 @@ class Reply:
                 can = hello.agent_capabilities
                 if not (can and can.mcp_capabilities and can.mcp_capabilities.http):
                     servers = []
+                if servers:
+                    # Exact names: another server could be called like this app.
+                    self._app_tools = frozenset(
+                        f"mcp__{server}{separator}{tool}"
+                        for server in (APP.slug, APP.slug.replace("-", "_"))
+                        for separator in ("_", "__")
+                        for tool in self.agent.mcp_tools
+                    )
                 async with asyncio.timeout(START_TIMEOUT):
                     options, resumed = await self._open(connection, can, str(cwd), servers)
                     await self._pick_model(connection, options)
@@ -431,7 +456,9 @@ class Reply:
         if call is None:
             if update.session_update != "tool_call":
                 return
-            call = _Call(_name(update), _arguments(update))
+            # By the tool's name only, never its title: a title can be any text.
+            reads_app = getattr(update, "name", None) in self._app_tools
+            call = _Call(_name(update), _arguments(update), reads_app=reads_app)
             self._add(call_id, call)
         if update.status in ("completed", "failed"):
             if call.outcome != "denied":
@@ -449,6 +476,8 @@ class Reply:
         if call is None:
             call = _Call(_name(tool_call), _arguments(tool_call))
             self._add(call_id, call)
+        if call.reads_app:
+            return _decided(options, True)
         approved = False
         if self.agent.asks is not None:
             part = history.ChatPart(
@@ -472,16 +501,7 @@ class Reply:
         with contextlib.suppress(Exception), Session(self.context.engine) as db:
             action = "assistant.approve" if approved else "assistant.deny"
             audit.record(db, self.context.username, action, f"{self.agent.name}: {call.name}"[:255])
-        # Once only: "always" would stop the admin being asked.
-        wanted = "allow_once" if approved else "reject_once"
-        option = next((o for o in options if o.kind == wanted), None)
-        if option is None:
-            return schema.RequestPermissionResponse(
-                outcome=schema.DeniedOutcome(outcome="cancelled")
-            )
-        return schema.RequestPermissionResponse(
-            outcome=schema.AllowedOutcome(outcome="selected", option_id=option.option_id)
-        )
+        return _decided(options, approved)
 
     # ----- what to keep
 

@@ -30,6 +30,7 @@ from prometheus.assistant.turns import Turns
 from prometheus.auth.deps import AdminUser, CurrentUser, DbSession
 from prometheus.crypto import SecretBox
 from prometheus.db.models import AiConversation, AiIntegration, AiProvider
+from prometheus.mcp_server import offered_tools
 from prometheus.tooling import ToolContext
 
 router = APIRouter(prefix="/ai/conversations", tags=["assistant"])
@@ -166,7 +167,12 @@ def _request(
     agent = build_agent(request.app, db, ref)
     if agent:
         kind, model = "", None
-        agent = replace(agent, mcp_url=_mcp_url(request), asks=request.app.state.asks)
+        agent = replace(
+            agent,
+            mcp_url=_mcp_url(request),
+            mcp_tools=frozenset(offered_tools(request.app.state.tools)),
+            asks=request.app.state.asks,
+        )
     else:
         kind, model = build_model(db, box, ref)
 

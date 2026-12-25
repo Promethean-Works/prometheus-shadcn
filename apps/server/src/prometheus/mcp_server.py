@@ -80,7 +80,8 @@ def _authenticate(app: FastAPI, header: str) -> ToolContext | None:
         )
 
 
-def _offered(tools: Sequence[Tool]) -> dict[str, Tool]:
+def offered_tools(tools: Sequence[Tool]) -> dict[str, Tool]:
+    """The tools this server gives out: only ones that change nothing."""
     return {
         t.name: t
         for t in tools
@@ -97,7 +98,7 @@ class McpEndpoint:
     def build(self) -> StreamableHTTPSessionManager:
         async def list_tools(ctx, params) -> types.ListToolsResult:
             request: Request = ctx.request
-            offered = _offered(request.app.state.tools)
+            offered = offered_tools(request.app.state.tools)
             return types.ListToolsResult(
                 tools=[
                     types.Tool(
@@ -117,7 +118,7 @@ class McpEndpoint:
 
             request: Request = ctx.request
             context: ToolContext = request.state.context
-            tool = _offered(request.app.state.tools).get(params.name)
+            tool = offered_tools(request.app.state.tools).get(params.name)
             if tool is None:
                 return answer("No such tool, or this token may not use it.", error=True)
             try:

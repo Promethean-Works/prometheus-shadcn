@@ -17,6 +17,7 @@ from prometheus import __version__, features
 from prometheus.ai_secrets import encrypt_plaintext_secrets
 from prometheus.api import audit, auth, jobs, system, users
 from prometheus.api.settings import router as settings_router
+from prometheus.assistant.external import Asks
 from prometheus.assistant.turns import Turns
 from prometheus.auth.deps import require_admin, require_user
 from prometheus.auth.service import LoginThrottle
@@ -82,6 +83,8 @@ def create_app(
     app.state.tools = [*CORE_TOOLS, *(tool for feature in loaded for tool in feature.tools)]
     app.state.features = loaded
     app.state.actions = {a.id: a for feature in loaded for a in feature.actions}
+    app.state.agents = {a.id: a for feature in loaded for a in feature.agents}
+    app.state.asks = Asks()
     for feature in loaded:
         for router in feature.public_routers:
             app.include_router(router, prefix="/api")

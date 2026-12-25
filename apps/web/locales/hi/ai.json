@@ -12,6 +12,7 @@
     "noMatch": "कोई प्रोवाइडर मेल नहीं खाता।",
     "groupCloud": "क्लाउड",
     "groupLocal": "लोकल",
+    "groupAgent": "इस सर्वर के एजेंट",
     "groupCustom": "कस्टम"
   },
   "providers": {

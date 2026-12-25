@@ -22,6 +22,17 @@ from prometheus.tooling import ToolContext
 
 
 @dataclass(frozen=True)
+class AgentPreset:
+    """An agent the chat can use through the Agent Client Protocol."""
+
+    id: str
+    """The provider kind."""
+    label: str
+    command: str | None
+    """How to start it. None: the admin says."""
+
+
+@dataclass(frozen=True)
 class Feature:
     routers: tuple[APIRouter, ...] = ()
     """Mounted under /api, for signed-in users; a route may ask for more."""
@@ -35,6 +46,8 @@ class Feature:
     """Runs while the app does, for background work."""
     actions: tuple[Action, ...] = ()
     """What automation triggers can run."""
+    agents: tuple[AgentPreset, ...] = ()
+    """Other agents that can answer in the chat."""
 
 
 def available() -> list[str]:

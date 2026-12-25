@@ -8,10 +8,12 @@ approve it in the chat, which this protocol has no way to ask for. Tools marked
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import logging
-from collections.abc import Sequence
+import secrets
+from collections.abc import Iterator, Sequence
 
 import mcp_types as types
 from fastapi import FastAPI
@@ -39,20 +41,40 @@ def hash_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
+_temporary: dict[str, int] = {}
+"""Hashes of tokens that live as long as one reply, to the admin's id. Never stored."""
+
+
+@contextlib.contextmanager
+def temporary_token(user_id: int) -> Iterator[str]:
+    token = secrets.token_urlsafe(32)
+    _temporary[hash_token(token)] = user_id
+    try:
+        yield token
+    finally:
+        del _temporary[hash_token(token)]
+
+
 def _authenticate(app: FastAPI, header: str) -> ToolContext | None:
     """Who the token belongs to."""
     scheme, _, token = header.partition(" ")
     if scheme.lower() != "bearer" or not token:
         return None
     with Session(app.state.db.engine) as db:
-        row = db.exec(select(ApiToken).where(ApiToken.token_hash == hash_token(token))).first()
-        user = db.get(User, row.user_id) if row else None
+        hashed = hash_token(token)
+        owner = _temporary.get(hashed)
+        row = None
+        if owner is None:
+            row = db.exec(select(ApiToken).where(ApiToken.token_hash == hashed)).first()
+            owner = row.user_id if row else None
+        user = db.get(User, owner) if owner is not None else None
         # A token is only as good as its owner: demoting them turns it off.
-        if row is None or user is None or not user.is_admin:
+        if user is None or not user.is_admin:
             return None
-        row.last_used_at = utcnow()
-        db.add(row)
-        db.commit()
+        if row:
+            row.last_used_at = utcnow()
+            db.add(row)
+            db.commit()
         return ToolContext(
             app.state.db.engine, user.id, user.username, app.state.settings.data_dir
         )

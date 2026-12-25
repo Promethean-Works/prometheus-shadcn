@@ -12,6 +12,7 @@
     "noMatch": "일치하는 제공자가 없어요.",
     "groupCloud": "클라우드",
     "groupLocal": "로컬",
+    "groupAgent": "이 서버의 에이전트",
     "groupCustom": "사용자 지정"
   },
   "providers": {

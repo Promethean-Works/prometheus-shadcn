@@ -20,6 +20,7 @@ dependencies = [
     "packaging>=24",
     "croniter>=6",
     "pydantic-ai-harness[prompt-injection-defender,repair-tool-arguments,skills]>=1.0,<2",
+    "agent-client-protocol>=1.1,<2",
 ]
 
 [project.scripts]

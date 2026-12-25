@@ -12,6 +12,7 @@
     "noMatch": "Nenhum provedor encontrado.",
     "groupCloud": "Nuvem",
     "groupLocal": "Local",
+    "groupAgent": "Agentes neste servidor",
     "groupCustom": "Personalizado"
   },
   "providers": {

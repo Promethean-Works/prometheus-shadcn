@@ -17,13 +17,17 @@ from prometheus.tooling import ToolContext
 
 
 async def ask_assistant(app: FastAPI, who: ToolContext, prompt: str, job: Job) -> None:
-    from prometheus.api.chat import build_model
+    from prometheus.api.chat import build_agent, build_model
 
     with Session(who.engine) as db:
         settings = load_ai_settings(db)
         if settings.default_model is None:
             raise RuntimeError("Set a default model in Settings → AI first")
-        _, model = build_model(db, app.state.secret_box, settings.default_model)
+        # Without `asks`, whatever an external agent asks permission for is denied.
+        agent = build_agent(app, db, settings.default_model)
+        model = None
+        if agent is None:
+            _, model = build_model(db, app.state.secret_box, settings.default_model)
         conversation = AiConversation(
             id=secrets.token_urlsafe(16), user_id=who.user_id, title=job.title
         )
@@ -44,6 +48,7 @@ async def ask_assistant(app: FastAPI, who: ToolContext, prompt: str, job: Job) -
             conversation_id=conversation_id,
             context=who,
             model=model,
+            agent=agent,
             title_model=None,
             advisor_model=None,
             tools=[t for t in app.state.tools if not t.requires_approval],

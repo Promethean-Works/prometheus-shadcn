@@ -18,6 +18,8 @@ type StreamEvent =
   | { event: "plan"; data: PlanStep[] }
   | { event: "tool"; data: { id: string; name: string; args: string } }
   | { event: "tool_result"; data: { id: string; result: string } }
+  | { event: "permission"; data: ChatPart }
+  | { event: "permission_done"; data: { id: string } }
   | { event: "error"; data: string }
   | { event: "done"; data: null }
 
@@ -67,6 +69,11 @@ function apply(parts: ChatPart[], e: StreamEvent): ChatPart[] {
     if (parts.some((p) => p.id === e.data.id)) return parts
     return [...parts, { ...empty, type: "tool", ...e.data }]
   }
+  if (e.event === "permission") {
+    // An agent can ask under an id its tool call doesn't have.
+    if (parts.some((p) => p.id === e.data.id)) return parts
+    return [...parts, e.data]
+  }
   if (e.event === "tool_result") {
     return parts.map((p) =>
       p.id === e.data.id ? { ...p, result: e.data.result, status: "done" } : p
@@ -79,6 +86,12 @@ type Reply = {
   prompt: string | null
   parts: ChatPart[]
   plan?: PlanStep[]
+  /** Calls an external agent is waiting for permission to make. */
+  asking: string[]
+}
+
+function answered(reply: Reply, id: string): Reply {
+  return { ...reply, asking: reply.asking.filter((a) => a !== id) }
 }
 
 /** The admin's chats and the one that is open. */
@@ -142,7 +155,7 @@ export function useChat() {
     prompt: string | null,
     request: Promise<{ response: Response; error?: unknown }>
   ) {
-    setReply({ prompt, parts: [] })
+    setReply({ prompt, parts: [], asking: [] })
     setErrors([])
     try {
       const { response, error } = await request
@@ -156,8 +169,20 @@ export function useChat() {
           if (e.event === "error") setErrors((all) => [...all, e.data])
           else if (e.event === "plan") {
             setReply((now) => now && { ...now, plan: e.data })
+          } else if (e.event === "permission_done") {
+            setReply((now) => now && answered(now, e.data.id))
           } else {
-            setReply((now) => now && { ...now, parts: apply(now.parts, e) })
+            setReply(
+              (now) =>
+                now && {
+                  ...now,
+                  parts: apply(now.parts, e),
+                  asking:
+                    e.event === "permission"
+                      ? [...now.asking, e.data.id]
+                      : now.asking,
+                }
+            )
           }
         }
       }
@@ -218,6 +243,20 @@ export function useChat() {
     )
   }
 
+  /** Answer an external agent, whose reply is waiting for it. */
+  async function allow(callId: string, approved: boolean) {
+    if (!chatId) return
+    const { error } = await api.POST(
+      "/api/ai/conversations/{conversation_id}/permissions",
+      {
+        params: { path: { conversation_id: chatId } },
+        body: { call_id: callId, approved },
+      }
+    )
+    if (error) setErrors((all) => [...all, errorMessage(error)])
+    else if (!reply) await loadChat(chatId)
+  }
+
   function stop() {
     if (!chatId) return
     void api.POST("/api/ai/conversations/{conversation_id}/stop", {
@@ -247,6 +286,7 @@ export function useChat() {
     select,
     send,
     decide,
+    allow,
     stop,
     remove,
   }

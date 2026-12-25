@@ -12,6 +12,7 @@
     "noMatch": "Niciun furnizor nu se potrivește.",
     "groupCloud": "Cloud",
     "groupLocal": "Local",
+    "groupAgent": "Agenți pe acest server",
     "groupCustom": "Personalizat"
   },
   "providers": {

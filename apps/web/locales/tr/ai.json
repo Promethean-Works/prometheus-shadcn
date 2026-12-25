@@ -12,6 +12,7 @@
     "noMatch": "Eşleşen sağlayıcı yok.",
     "groupCloud": "Bulut",
     "groupLocal": "Yerel",
+    "groupAgent": "Bu sunucudaki aracılar",
     "groupCustom": "Özel"
   },
   "providers": {

@@ -110,9 +110,12 @@ function AdminChat() {
       ],
     })
   }
-  if (reply?.parts.length) {
-    messages.push({ role: "assistant", parts: reply.parts })
+  // Without the reply's stream (the page was reloaded), only what is waiting.
+  const parts = reply ? reply.parts : (chat?.asking ?? [])
+  if (parts.length) {
+    messages.push({ role: "assistant", parts })
   }
+  const asking = reply ? reply.asking : (chat?.asking.map((p) => p.id) ?? [])
   const pending = busy
     ? []
     : messages
@@ -215,9 +218,15 @@ function AdminChat() {
                       <ToolCall
                         key={part.id}
                         part={part}
-                        waiting={waiting.includes(part.id)}
+                        waiting={
+                          waiting.includes(part.id) || asking.includes(part.id)
+                        }
                         choice={choices[part.id] as boolean | undefined}
-                        onDecide={(approved) => decide(part.id, approved)}
+                        onDecide={(approved) =>
+                          asking.includes(part.id)
+                            ? void state.allow(part.id, approved)
+                            : decide(part.id, approved)
+                        }
                       />
                     )
                   }

@@ -12,6 +12,7 @@
     "noMatch": "Žádný poskytovatel neodpovídá.",
     "groupCloud": "Cloud",
     "groupLocal": "Místní",
+    "groupAgent": "Agenti na tomto serveru",
     "groupCustom": "Vlastní"
   },
   "providers": {

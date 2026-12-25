@@ -12,6 +12,7 @@
     "noMatch": "Không có nhà cung cấp phù hợp.",
     "groupCloud": "Đám mây",
     "groupLocal": "Cục bộ",
+    "groupAgent": "Tác nhân trên máy chủ này",
     "groupCustom": "Tùy chỉnh"
   },
   "providers": {

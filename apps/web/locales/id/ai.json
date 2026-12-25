@@ -12,6 +12,7 @@
     "noMatch": "Tidak ada penyedia yang cocok.",
     "groupCloud": "Cloud",
     "groupLocal": "Lokal",
+    "groupAgent": "Agen di server ini",
     "groupCustom": "Kustom"
   },
   "providers": {

@@ -18,6 +18,8 @@ const skip = [
   "site/",
   "docs/plans/",
   "scripts/create-app.mjs",
+  "scripts/update-app.mjs",
+  "scripts/update-app.test.mjs",
   ".github/workflows/template.yml",
   "README.md",
 ]
@@ -121,6 +123,7 @@ editJson(identity, (app) => Object.assign(app, { name: name.trim(), slug, descri
 editJson("package.json", (pkg) => {
   Object.assign(pkg, { name: slug, description })
   delete pkg.scripts["create-app"]
+  delete pkg.scripts["update-app"]
   pkg.scripts["gen:api"] = commands(pkg.scripts["gen:api"])
 })
 // Edited as text: rewriting the JSON would turn numbers like 10000.0 into 10000, and the

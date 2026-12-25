@@ -47,6 +47,19 @@ folder, database, cookie and environment variables; `{{app}}` in a translation b
 name. The Python package stays `prometheus`, so template changes are easy to bring over.
 Then replace the logo in `apps/web/components/logo.tsx` and `apps/web/app/icon.svg`.
 
+## Updating an app from the template
+
+From a checkout of this template, with the app's work committed:
+
+```sh
+pnpm update-app ../notes              # to the newest release
+pnpm update-app ../notes --to origin/main
+```
+
+It applies what changed in the template to a new branch of the app and keeps the app's own
+changes. Resolve any conflicts, then review and commit; it commits nothing itself. An app
+without a `.template.json` also needs `--from <the version it was made from>`.
+
 ## Run in a container
 
 ```sh

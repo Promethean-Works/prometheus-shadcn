@@ -1,6 +1,6 @@
 # Plan: bring template changes into apps
 
-Status: steps 1 and 2 are built; the rest is proposed.
+Status: steps 1 to 3 are built; the rest is proposed.
 
 ## Goal
 
@@ -22,8 +22,8 @@ pnpm update-app ../notes --to v0.3.0
    clean copies of the app: as it was generated, and as it would be generated now.
 3. It stores both copies as commits in the app's repository, the new one on top of the old,
    and runs `git cherry-pick --no-commit` of the new one on a new branch.
-4. It regenerates what shouldn't be merged by hand (`pnpm-lock.yaml`, `uv.lock`, the API
-   schema and client), writes the new commit to `.template.json`, and leaves the result for
+4. A lockfile or the API client that both sides changed is rebuilt rather than merged: the
+   app's is kept and brought up to date (`pnpm install`, `uv lock`, `pnpm gen:api`), writes the new commit to `.template.json`, and leaves the result for
    review. It never commits or pushes.
 
 The renaming is done by `create-app` on both sides, so it never appears as a change. No shared
@@ -60,7 +60,8 @@ One pull request each.
 1. The migration branch, separate models and separate translation files (done).
 2. `create-app` writes `.template.json`, warns when the template has uncommitted changes or
    an unmerged commit, and skips `docs/plans/` (done).
-3. `update-app`, with `--from <ref>` for apps made before step 2.
+3. `update-app`, with `--from <ref>` for apps made before step 2 (done, with tests for a clean
+   update, a conflict and both sides changing a lockfile).
 4. A CI job: generate from the last release, edit the app, update to the pull request's code,
    then run the app's checks. This catches template changes that apps can't take.
 5. Release notes that list anything an app owner has to do by hand.

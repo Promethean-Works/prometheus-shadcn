@@ -38,6 +38,8 @@ jobs:
           cd apps/server
           uv run ruff check .
           uv run pytest -q
+      - name: An app can take later template changes
+        run: node --test scripts/update-app.test.mjs
       - name: An app with every feature off still passes its server tests
         run: |
           node scripts/create-app.mjs "$RUNNER_TEMP/bare" --name Bare --slug bare --repo acme/bare --features ""

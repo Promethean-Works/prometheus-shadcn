@@ -620,7 +620,8 @@ export interface paths {
         put?: never;
         /**
          * Send Message
-         * @description Events: `text` (more of the reply), `tool`, `tool_result`, `error` and `done`.
+         * @description Events: `text` and `thinking` (more of the reply), `tool`, `tool_result`, `plan`,
+         *     `error` and `done`.
          */
         post: operations["sendChatMessage"];
         delete?: never;
@@ -640,7 +641,7 @@ export interface paths {
         put?: never;
         /**
          * Decide Approvals
-         * @description Approve or deny the waiting tool calls; the reply then goes on.
+         * @description Approve or deny the waiting tool calls and answer questions; the reply then goes on.
          */
         post: operations["decideChatApprovals"];
         delete?: never;
@@ -929,6 +930,23 @@ export interface components {
              * @default false
              */
             review_tool_calls: boolean;
+            fallback_model?: components["schemas"]["ModelRef"] | null;
+            /**
+             * Thinking
+             * @default auto
+             * @enum {string}
+             */
+            thinking: "auto" | "off" | "low" | "medium" | "high";
+            /**
+             * Planning Enabled
+             * @default true
+             */
+            planning_enabled: boolean;
+            /**
+             * Delegation Enabled
+             * @default false
+             */
+            delegation_enabled: boolean;
             /**
              * Shell Enabled
              * @default false
@@ -994,8 +1012,12 @@ export interface components {
         /** ApprovalsIn */
         ApprovalsIn: {
             /** Decisions */
-            decisions: {
+            decisions?: {
                 [key: string]: boolean;
+            };
+            /** Answers */
+            answers?: {
+                [key: string]: components["schemas"]["QuestionAnswer"][] | null;
             };
         };
         /** AuditEntryOut */
@@ -1055,6 +1077,13 @@ export interface components {
             /** Parts */
             parts: components["schemas"]["ChatPart"][];
         };
+        /** ChatOption */
+        ChatOption: {
+            /** Label */
+            label: string;
+            /** Description */
+            description?: string | null;
+        };
         /** ChatOut */
         ChatOut: {
             /** Title */
@@ -1064,6 +1093,8 @@ export interface components {
             messages: components["schemas"]["ChatMessage"][];
             /** Running */
             running: boolean;
+            /** Plan */
+            plan: components["schemas"]["PlanStep"][];
         };
         /** ChatPart */
         ChatPart: {
@@ -1071,7 +1102,7 @@ export interface components {
              * Type
              * @enum {string}
              */
-            type: "text" | "tool";
+            type: "text" | "thinking" | "tool";
             /**
              * Text
              * @default
@@ -1096,6 +1127,19 @@ export interface components {
             result?: string | null;
             /** Status */
             status?: ("pending" | "done" | "denied") | null;
+            /** Questions */
+            questions?: components["schemas"]["ChatQuestion"][] | null;
+        };
+        /** ChatQuestion */
+        ChatQuestion: {
+            /** Header */
+            header: string;
+            /** Question */
+            question: string;
+            /** Options */
+            options: components["schemas"]["ChatOption"][];
+            /** Multi Select */
+            multi_select: boolean;
         };
         /** Credentials */
         Credentials: {
@@ -1279,6 +1323,18 @@ export interface components {
             /** New Password */
             new_password: string;
         };
+        /** PlanStep */
+        PlanStep: {
+            /** Id */
+            id: string;
+            /** Content */
+            content: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "in_progress" | "completed" | "cancelled" | "blocked";
+        };
         /** ProviderField */
         ProviderField: {
             /** Key */
@@ -1377,6 +1433,15 @@ export interface components {
             values: {
                 [key: string]: string;
             };
+        };
+        /** QuestionAnswer */
+        QuestionAnswer: {
+            /** Header */
+            header: string;
+            /** Selected */
+            selected?: string[];
+            /** Custom */
+            custom?: string | null;
         };
         /** SetupRequest */
         SetupRequest: {

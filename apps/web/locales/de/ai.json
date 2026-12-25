@@ -51,16 +51,36 @@
     "limitNone": "Kein Ausgabenlimit",
     "spendLimit": "Ausgabenlimit pro Chat (USD)",
     "spendLimitPlaceholder": "Kein Limit",
-    "spendLimitHelp": "Ein Chat stoppt, sobald er so viel gekostet hat. Gilt nur für Modelle mit bekannten Preisen; lokale Modelle sind kostenlos."
+    "spendLimitHelp": "Ein Chat stoppt, sobald er so viel gekostet hat. Gilt nur für Modelle mit bekannten Preisen; lokale Modelle sind kostenlos.",
+    "fallbackModel": "Ersatzmodell",
+    "fallbackModelSaved": "Ersatzmodell gespeichert",
+    "fallbackTurnedOff": "Ersatzmodell ausgeschaltet",
+    "fallbackModelHelp": "Optional. Übernimmt, wenn das Modell eines Chats ausfällt. Es erhält dann die ganze Unterhaltung.",
+    "thinking": "Nachdenken",
+    "thinkingHelp": "Wie lange das Modell vor der Antwort überlegt. Länger kostet mehr. Nicht jedes Modell unterstützt das.",
+    "thinkingSaved": "Denkstufe gespeichert",
+    "thinkingLevel": {
+      "auto": "Standard des Modells",
+      "off": "Aus",
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch"
+    }
   },
   "tools": {
-    "title": "Gedächtnis und Recherche",
-    "description": "Was der Assistent zwischen Chats behalten und selbstständig nachschlagen kann.",
+    "title": "Gedächtnis, Recherche und Planung",
+    "description": "Was sich der Assistent selbst merken, nachschlagen und ordnen kann.",
     "memory": "Chatübergreifend merken",
     "memoryName": "Gedächtnis",
-    "memoryHelp": "Führt Notizen, die spätere Chats lesen, etwa wie dieser Server eingerichtet ist. Jeder Admin hat seine eigenen. Beim Ausschalten bleiben die Notizen erhalten; der Assistent nutzt sie nur nicht mehr.",
+    "memoryHelp": "Führt Notizen, die spätere Chats lesen, etwa wie dieser Server eingerichtet ist. Jeder Admin hat seine eigenen. Beim Ausschalten bleiben die Notizen erhalten; der Assistent nutzt sie nur nicht mehr. Er kann auch deine früheren Chats durchsuchen.",
     "web": "Web-Recherche",
-    "webHelp": "Das Modell darf die Websuche seines Anbieters nutzen. Funktioniert mit Anthropic und OpenAI."
+    "webHelp": "Das Modell darf die Websuche seines Anbieters nutzen. Funktioniert mit Anthropic und OpenAI.",
+    "planning": "Planung",
+    "planningName": "Planung",
+    "planningHelp": "Führt bei längeren Aufgaben eine Checkliste, die über dem Nachrichtenfeld steht.",
+    "delegation": "Helfer",
+    "delegationName": "Helfer",
+    "delegationHelp": "Der Assistent kann Nachforschungen an einen zweiten Lauf abgeben, der nur lesen darf. Kostet zusätzliche Modellaufrufe."
   },
   "integrations": {
     "title": "Gehostete Integrationen",

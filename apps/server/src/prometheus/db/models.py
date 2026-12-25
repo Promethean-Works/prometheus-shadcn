@@ -81,6 +81,9 @@ class AiConversation(SQLModel, table=True):
     provider_id: str | None = Field(default=None, max_length=32)
     model: str | None = Field(default=None, max_length=255)
     history: str | None = None
+    """What the model gets; long chats are compacted."""
+    transcript: str | None = None
+    """The whole chat, for the admin. None for chats from before compaction."""
     cost_usd: float = Field(default=0, sa_column_kwargs={"server_default": "0"})
     """What the model calls of this chat cost, for models with known prices."""
     created_at: datetime = Field(default_factory=utcnow, sa_type=DateTime(timezone=True))

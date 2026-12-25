@@ -54,6 +54,7 @@ async def ask_assistant(app: FastAPI, who: ToolContext, prompt: str, job: Job) -
             messages=[],
             prompt=prompt,
             spend_limit=settings.spend_limit_usd,
+            thinking=settings.thinking,
         ),
         emit,
     )

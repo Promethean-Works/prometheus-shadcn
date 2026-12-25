@@ -30,5 +30,20 @@
     "denied": "Odrzucono",
     "arguments": "Argumenty",
     "result": "Wynik"
+  },
+  "thinking": "Myślenie",
+  "plan": "Plan",
+  "planStatus": {
+    "pending": "Do zrobienia",
+    "in_progress": "W toku",
+    "completed": "Gotowe",
+    "cancelled": "Anulowane",
+    "blocked": "Zablokowane"
+  },
+  "question": {
+    "title": "Asystent pyta",
+    "other": "Lub wpisz własną odpowiedź",
+    "answer": "Odpowiedz",
+    "skip": "Pomiń"
   }
 }

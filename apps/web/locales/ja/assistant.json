@@ -30,5 +30,20 @@
     "denied": "拒否済み",
     "arguments": "引数",
     "result": "結果"
+  },
+  "thinking": "思考",
+  "plan": "計画",
+  "planStatus": {
+    "pending": "未着手",
+    "in_progress": "進行中",
+    "completed": "完了",
+    "cancelled": "中止",
+    "blocked": "ブロック中"
+  },
+  "question": {
+    "title": "アシスタントからの質問",
+    "other": "または自分で回答を入力",
+    "answer": "回答する",
+    "skip": "スキップ"
   }
 }

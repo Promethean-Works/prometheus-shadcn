@@ -30,5 +30,20 @@
     "denied": "Negado",
     "arguments": "Argumentos",
     "result": "Resultado"
+  },
+  "thinking": "Raciocínio",
+  "plan": "Plano",
+  "planStatus": {
+    "pending": "A fazer",
+    "in_progress": "Em andamento",
+    "completed": "Concluído",
+    "cancelled": "Cancelado",
+    "blocked": "Bloqueado"
+  },
+  "question": {
+    "title": "O assistente pergunta",
+    "other": "Ou digite sua própria resposta",
+    "answer": "Responder",
+    "skip": "Pular"
   }
 }

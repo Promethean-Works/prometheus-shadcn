@@ -30,5 +30,20 @@
     "denied": "Nekad",
     "arguments": "Argument",
     "result": "Resultat"
+  },
+  "thinking": "Tänkande",
+  "plan": "Plan",
+  "planStatus": {
+    "pending": "Att göra",
+    "in_progress": "Pågår",
+    "completed": "Klart",
+    "cancelled": "Avbrutet",
+    "blocked": "Blockerat"
+  },
+  "question": {
+    "title": "Assistenten frågar",
+    "other": "Eller skriv ett eget svar",
+    "answer": "Svara",
+    "skip": "Hoppa över"
   }
 }

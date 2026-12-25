@@ -51,16 +51,36 @@
     "limitNone": "無花費上限",
     "spendLimit": "每個對話的花費上限（美元）",
     "spendLimitPlaceholder": "無上限",
-    "spendLimitHelp": "對話花費達此金額時即停止。僅適用於價格已知的模型；本機模型免費。"
+    "spendLimitHelp": "對話花費達此金額時即停止。僅適用於價格已知的模型；本機模型免費。",
+    "fallbackModel": "備用模型",
+    "fallbackModelSaved": "備用模型已儲存",
+    "fallbackTurnedOff": "備用模型已關閉",
+    "fallbackModelHelp": "選用。當對話的模型出錯時接手，屆時會收到整段對話。",
+    "thinking": "思考",
+    "thinkingHelp": "模型回答前推理的程度。越長費用越高。並非所有模型都支援。",
+    "thinkingSaved": "思考層級已儲存",
+    "thinkingLevel": {
+      "auto": "模型預設",
+      "off": "關閉",
+      "low": "低",
+      "medium": "中",
+      "high": "高"
+    }
   },
   "tools": {
-    "title": "記憶與研究",
-    "description": "助理可在對話之間保留，以及自行查詢的內容。",
+    "title": "記憶、查找與規劃",
+    "description": "助理可以自行記住、查找和整理的內容。",
     "memory": "跨對話記憶",
     "memoryName": "記憶",
-    "memoryHelp": "保留供後續對話讀取的筆記，例如這台伺服器的設定方式。每位管理員各有自己的筆記。關閉後筆記會保留，只是助理不再使用。",
+    "memoryHelp": "保留供後續對話讀取的筆記，例如這台伺服器的設定方式。每位管理員各有自己的筆記。關閉後筆記會保留，只是助理不再使用。它也可以搜尋你過去的對話。",
     "web": "網路研究",
-    "webHelp": "讓模型使用其供應商內建的網路搜尋。適用於 Anthropic 和 OpenAI。"
+    "webHelp": "讓模型使用其供應商內建的網路搜尋。適用於 Anthropic 和 OpenAI。",
+    "planning": "規劃",
+    "planningName": "規劃",
+    "planningHelp": "為較長的任務維護清單，顯示在輸入框上方。",
+    "delegation": "幫手",
+    "delegationName": "幫手",
+    "delegationHelp": "讓助理把查詢交給另一個只能讀取的執行。會增加模型呼叫費用。"
   },
   "integrations": {
     "title": "託管整合",

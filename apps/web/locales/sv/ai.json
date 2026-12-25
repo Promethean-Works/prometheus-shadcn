@@ -51,16 +51,36 @@
     "limitNone": "Ingen kostnadsgräns",
     "spendLimit": "Kostnadsgräns per chatt (USD)",
     "spendLimitPlaceholder": "Ingen gräns",
-    "spendLimitHelp": "En chatt stoppas när den har kostat så här mycket. Gäller bara modeller med kända priser; lokala modeller är gratis."
+    "spendLimitHelp": "En chatt stoppas när den har kostat så här mycket. Gäller bara modeller med kända priser; lokala modeller är gratis.",
+    "fallbackModel": "Reservmodell",
+    "fallbackModelSaved": "Reservmodellen har sparats",
+    "fallbackTurnedOff": "Reservmodellen har stängts av",
+    "fallbackModelHelp": "Valfritt. Tar över när en chatts modell slutar fungera. Den får då hela konversationen.",
+    "thinking": "Tänkande",
+    "thinkingHelp": "Hur länge modellen resonerar innan den svarar. Längre kostar mer. Alla modeller stöder inte detta.",
+    "thinkingSaved": "Tänkandenivån har sparats",
+    "thinkingLevel": {
+      "auto": "Modellens standard",
+      "off": "Av",
+      "low": "Låg",
+      "medium": "Medel",
+      "high": "Hög"
+    }
   },
   "tools": {
-    "title": "Minne och research",
-    "description": "Det assistenten kan komma ihåg mellan chattar och slå upp på egen hand.",
+    "title": "Minne, efterforskning och planering",
+    "description": "Vad assistenten själv kan minnas, slå upp och ordna.",
     "memory": "Kom ihåg mellan chattar",
     "memoryName": "Minne",
-    "memoryHelp": "Sparar anteckningar som senare chattar läser, till exempel hur den här servern är konfigurerad. Varje administratör har sina egna. Om du stänger av det finns anteckningarna kvar; assistenten slutar bara använda dem.",
+    "memoryHelp": "Sparar anteckningar som senare chattar läser, till exempel hur den här servern är konfigurerad. Varje administratör har sina egna. Om du stänger av det finns anteckningarna kvar; assistenten slutar bara använda dem. Den kan också söka i dina tidigare chattar.",
     "web": "Webbsökning",
-    "webHelp": "Låter modellen använda leverantörens egen webbsökning. Fungerar med Anthropic och OpenAI."
+    "webHelp": "Låter modellen använda leverantörens egen webbsökning. Fungerar med Anthropic och OpenAI.",
+    "planning": "Planering",
+    "planningName": "Planering",
+    "planningHelp": "Håller en checklista för längre uppgifter, som visas ovanför meddelanderutan.",
+    "delegation": "Hjälpare",
+    "delegationName": "Hjälpare",
+    "delegationHelp": "Låter assistenten lämna över sökningar till en andra körning som bara kan läsa. Kostar extra modellanrop."
   },
   "integrations": {
     "title": "Värdbaserade integrationer",

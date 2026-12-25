@@ -55,6 +55,8 @@ class Script:
             await asyncio.Event().wait()
         elif step == "boom":
             raise RuntimeError("the model is down")
+        elif isinstance(step, Exception):
+            raise step
         elif isinstance(step, str):
             yield step
         else:
@@ -150,6 +152,9 @@ def test_a_change_waits_for_approval(admin: TestClient, script: Script, approved
     assert decide(admin, chat, {"wrong": True}).status_code == 409
     events(decide(admin, chat, {"call-1": approved}))
     assert update_notice(admin) is approved
+    assert [p[2] for p in parts(admin, chat)] == [
+        "Turn on the notice", "set_update_notice", "Done."
+    ]
     status = "done" if approved else "denied"
     assert parts(admin, chat)[1] == ("assistant", "tool", "set_update_notice", status)
     assert decide(admin, chat, {"call-1": True}).status_code == 409
@@ -184,7 +189,7 @@ def test_stop_keeps_what_was_said(admin: TestClient, script: Script) -> None:
         if not read(admin, chat)["running"]:
             break
         time.sleep(0.01)
-    assert parts(admin, chat)[-1] == ("assistant", "text", "started ", None)
+    assert [p[2] for p in parts(admin, chat)] == ["Talk", "started "]
     assert send(admin, chat, "Go on")[0] == ("text", "ok")
     assert admin.post(f"/api/ai/conversations/{chat}/stop").status_code == 409
 

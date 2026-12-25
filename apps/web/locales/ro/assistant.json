@@ -30,5 +30,20 @@
     "denied": "Refuzat",
     "arguments": "Argumente",
     "result": "Rezultat"
+  },
+  "thinking": "Gândire",
+  "plan": "Plan",
+  "planStatus": {
+    "pending": "De făcut",
+    "in_progress": "În lucru",
+    "completed": "Gata",
+    "cancelled": "Anulat",
+    "blocked": "Blocat"
+  },
+  "question": {
+    "title": "Asistentul întreabă",
+    "other": "Sau scrie propriul răspuns",
+    "answer": "Răspunde",
+    "skip": "Omite"
   }
 }

@@ -30,5 +30,20 @@
     "denied": "Zamítnuto",
     "arguments": "Argumenty",
     "result": "Výsledek"
+  },
+  "thinking": "Přemýšlení",
+  "plan": "Plán",
+  "planStatus": {
+    "pending": "K provedení",
+    "in_progress": "Probíhá",
+    "completed": "Hotovo",
+    "cancelled": "Zrušeno",
+    "blocked": "Blokováno"
+  },
+  "question": {
+    "title": "Asistent se ptá",
+    "other": "Nebo napište vlastní odpověď",
+    "answer": "Odpovědět",
+    "skip": "Přeskočit"
   }
 }

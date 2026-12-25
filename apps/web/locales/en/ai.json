@@ -51,16 +51,36 @@
     "limitNone": "No spend limit",
     "spendLimit": "Spend limit per chat (USD)",
     "spendLimitPlaceholder": "No limit",
-    "spendLimitHelp": "A chat stops once it has cost this much. Only applies to models with known prices; local models are free."
+    "spendLimitHelp": "A chat stops once it has cost this much. Only applies to models with known prices; local models are free.",
+    "fallbackModel": "Fallback model",
+    "fallbackModelSaved": "Fallback model saved",
+    "fallbackTurnedOff": "Fallback turned off",
+    "fallbackModelHelp": "Optional. Takes over when a chat's model fails. It then receives the whole conversation.",
+    "thinking": "Thinking",
+    "thinkingHelp": "How long the model reasons before answering. Longer costs more. Not every model supports this.",
+    "thinkingSaved": "Thinking level saved",
+    "thinkingLevel": {
+      "auto": "Model's default",
+      "off": "Off",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    }
   },
   "tools": {
-    "title": "Memory and research",
-    "description": "What the assistant can keep between chats and look up on its own.",
+    "title": "Memory, research and planning",
+    "description": "What the assistant can remember, look up and organize on its own.",
     "memory": "Remember across chats",
     "memoryName": "Memory",
-    "memoryHelp": "Keeps notes that later chats read, such as how this server is set up. Each admin has their own. Turning it off keeps the notes; the assistant just stops using them.",
+    "memoryHelp": "Keeps notes that later chats read, such as how this server is set up. Each admin has their own. Turning it off keeps the notes; the assistant just stops using them. It can also search your past chats.",
     "web": "Web research",
-    "webHelp": "Lets the model use its provider's own web search. Works with Anthropic and OpenAI."
+    "webHelp": "Lets the model use its provider's own web search. Works with Anthropic and OpenAI.",
+    "planning": "Planning",
+    "planningName": "Planning",
+    "planningHelp": "Keeps a checklist for longer tasks, shown above the message box.",
+    "delegation": "Helpers",
+    "delegationName": "Helpers",
+    "delegationHelp": "Lets the assistant hand look-ups to a second run that can only read. Costs extra model calls."
   },
   "integrations": {
     "title": "Hosted integrations",

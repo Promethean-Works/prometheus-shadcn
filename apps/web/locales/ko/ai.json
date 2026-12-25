@@ -51,16 +51,36 @@
     "limitNone": "지출 한도 없음",
     "spendLimit": "대화당 지출 한도 (USD)",
     "spendLimitPlaceholder": "한도 없음",
-    "spendLimitHelp": "비용이 이 금액에 도달하면 대화가 중지돼요. 가격을 아는 모델에만 적용되며, 로컬 모델은 무료예요."
+    "spendLimitHelp": "비용이 이 금액에 도달하면 대화가 중지돼요. 가격을 아는 모델에만 적용되며, 로컬 모델은 무료예요.",
+    "fallbackModel": "대체 모델",
+    "fallbackModelSaved": "대체 모델을 저장했습니다",
+    "fallbackTurnedOff": "대체 모델을 껐습니다",
+    "fallbackModelHelp": "선택 사항. 채팅의 모델이 실패하면 이어받습니다. 이때 전체 대화를 받습니다.",
+    "thinking": "생각",
+    "thinkingHelp": "답하기 전에 모델이 추론하는 정도입니다. 길수록 비용이 늘어납니다. 모든 모델이 지원하지는 않습니다.",
+    "thinkingSaved": "생각 수준을 저장했습니다",
+    "thinkingLevel": {
+      "auto": "모델 기본값",
+      "off": "끔",
+      "low": "낮음",
+      "medium": "보통",
+      "high": "높음"
+    }
   },
   "tools": {
-    "title": "메모리와 조사",
-    "description": "어시스턴트가 대화 사이에 기억하고 스스로 찾아볼 수 있는 항목이에요.",
+    "title": "기억, 조사, 계획",
+    "description": "어시스턴트가 스스로 기억하고 찾아보고 정리할 수 있는 것입니다.",
     "memory": "대화 간 기억",
     "memoryName": "메모리",
-    "memoryHelp": "이후 대화에서 읽을 수 있는 메모를 보관해요. 예를 들면 이 서버의 구성 방식이에요. 관리자마다 각자의 메모리가 있어요. 끄면 메모는 유지되고 어시스턴트가 사용만 하지 않아요.",
+    "memoryHelp": "이후 대화에서 읽을 수 있는 메모를 보관해요. 예를 들면 이 서버의 구성 방식이에요. 관리자마다 각자의 메모리가 있어요. 끄면 메모는 유지되고 어시스턴트가 사용만 하지 않아요. 지난 채팅도 검색할 수 있습니다.",
     "web": "웹 조사",
-    "webHelp": "모델이 제공업체의 자체 웹 검색을 쓸 수 있게 해요. Anthropic과 OpenAI에서 작동해요."
+    "webHelp": "모델이 제공업체의 자체 웹 검색을 쓸 수 있게 해요. Anthropic과 OpenAI에서 작동해요.",
+    "planning": "계획",
+    "planningName": "계획",
+    "planningHelp": "긴 작업에는 체크리스트를 만들어 입력창 위에 보여 줍니다.",
+    "delegation": "도우미",
+    "delegationName": "도우미",
+    "delegationHelp": "조회 작업을 읽기만 할 수 있는 두 번째 실행에 맡깁니다. 모델 호출이 추가로 듭니다."
   },
   "integrations": {
     "title": "호스팅 통합",

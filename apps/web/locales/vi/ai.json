@@ -51,16 +51,36 @@
     "limitNone": "Không giới hạn chi tiêu",
     "spendLimit": "Giới hạn chi tiêu mỗi cuộc trò chuyện (USD)",
     "spendLimitPlaceholder": "Không giới hạn",
-    "spendLimitHelp": "Cuộc trò chuyện dừng khi chi phí đạt mức này. Chỉ áp dụng cho mô hình có giá đã biết; mô hình cục bộ miễn phí."
+    "spendLimitHelp": "Cuộc trò chuyện dừng khi chi phí đạt mức này. Chỉ áp dụng cho mô hình có giá đã biết; mô hình cục bộ miễn phí.",
+    "fallbackModel": "Mô hình dự phòng",
+    "fallbackModelSaved": "Đã lưu mô hình dự phòng",
+    "fallbackTurnedOff": "Đã tắt mô hình dự phòng",
+    "fallbackModelHelp": "Không bắt buộc. Tiếp quản khi mô hình của cuộc trò chuyện gặp lỗi. Khi đó nó nhận toàn bộ cuộc trò chuyện.",
+    "thinking": "Suy nghĩ",
+    "thinkingHelp": "Mô hình suy luận bao lâu trước khi trả lời. Càng lâu càng tốn. Không phải mô hình nào cũng hỗ trợ.",
+    "thinkingSaved": "Đã lưu mức suy nghĩ",
+    "thinkingLevel": {
+      "auto": "Mặc định của mô hình",
+      "off": "Tắt",
+      "low": "Thấp",
+      "medium": "Trung bình",
+      "high": "Cao"
+    }
   },
   "tools": {
-    "title": "Bộ nhớ và nghiên cứu",
-    "description": "Những gì trợ lý có thể giữ lại giữa các cuộc trò chuyện và tự tra cứu.",
+    "title": "Bộ nhớ, tìm hiểu và lập kế hoạch",
+    "description": "Những gì trợ lý có thể tự ghi nhớ, tra cứu và sắp xếp.",
     "memory": "Ghi nhớ giữa các cuộc trò chuyện",
     "memoryName": "Bộ nhớ",
-    "memoryHelp": "Giữ các ghi chú mà các cuộc trò chuyện sau đọc, chẳng hạn cách máy chủ này được thiết lập. Mỗi quản trị viên có bộ riêng. Tắt đi vẫn giữ ghi chú; trợ lý chỉ ngừng dùng chúng.",
+    "memoryHelp": "Giữ các ghi chú mà các cuộc trò chuyện sau đọc, chẳng hạn cách máy chủ này được thiết lập. Mỗi quản trị viên có bộ riêng. Tắt đi vẫn giữ ghi chú; trợ lý chỉ ngừng dùng chúng. Trợ lý cũng có thể tìm trong các cuộc trò chuyện cũ.",
     "web": "Nghiên cứu trên web",
-    "webHelp": "Cho phép mô hình dùng tính năng tìm kiếm web của chính nhà cung cấp. Hoạt động với Anthropic và OpenAI."
+    "webHelp": "Cho phép mô hình dùng tính năng tìm kiếm web của chính nhà cung cấp. Hoạt động với Anthropic và OpenAI.",
+    "planning": "Lập kế hoạch",
+    "planningName": "Lập kế hoạch",
+    "planningHelp": "Giữ danh sách việc cho tác vụ dài, hiển thị phía trên ô tin nhắn.",
+    "delegation": "Trợ thủ",
+    "delegationName": "Trợ thủ",
+    "delegationHelp": "Cho phép trợ lý giao việc tra cứu cho một lượt chạy thứ hai chỉ được đọc. Tốn thêm lượt gọi mô hình."
   },
   "integrations": {
     "title": "Tích hợp được lưu trữ",

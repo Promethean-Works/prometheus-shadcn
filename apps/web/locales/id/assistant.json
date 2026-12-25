@@ -30,5 +30,20 @@
     "denied": "Ditolak",
     "arguments": "Argumen",
     "result": "Hasil"
+  },
+  "thinking": "Pemikiran",
+  "plan": "Rencana",
+  "planStatus": {
+    "pending": "Belum dikerjakan",
+    "in_progress": "Sedang dikerjakan",
+    "completed": "Selesai",
+    "cancelled": "Dibatalkan",
+    "blocked": "Terhambat"
+  },
+  "question": {
+    "title": "Asisten bertanya",
+    "other": "Atau ketik jawaban Anda sendiri",
+    "answer": "Jawab",
+    "skip": "Lewati"
   }
 }

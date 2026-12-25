@@ -51,16 +51,36 @@
     "limitNone": "Bez limitu výdajů",
     "spendLimit": "Limit výdajů na chat (USD)",
     "spendLimitPlaceholder": "Bez limitu",
-    "spendLimitHelp": "Chat se zastaví, jakmile stál tolik. Platí jen pro modely se známými cenami; místní modely jsou zdarma."
+    "spendLimitHelp": "Chat se zastaví, jakmile stál tolik. Platí jen pro modely se známými cenami; místní modely jsou zdarma.",
+    "fallbackModel": "Záložní model",
+    "fallbackModelSaved": "Záložní model uložen",
+    "fallbackTurnedOff": "Záložní model vypnut",
+    "fallbackModelHelp": "Volitelné. Převezme, když model chatu selže. Pak dostane celou konverzaci.",
+    "thinking": "Přemýšlení",
+    "thinkingHelp": "Jak dlouho model uvažuje před odpovědí. Delší stojí víc. Ne každý model to podporuje.",
+    "thinkingSaved": "Úroveň přemýšlení uložena",
+    "thinkingLevel": {
+      "auto": "Výchozí podle modelu",
+      "off": "Vypnuto",
+      "low": "Nízká",
+      "medium": "Střední",
+      "high": "Vysoká"
+    }
   },
   "tools": {
-    "title": "Paměť a vyhledávání",
-    "description": "Co si asistent může pamatovat mezi chaty a co si umí dohledat sám.",
+    "title": "Paměť, vyhledávání a plánování",
+    "description": "Co si asistent může sám pamatovat, dohledat a uspořádat.",
     "memory": "Pamatovat si napříč chaty",
     "memoryName": "Paměť",
-    "memoryHelp": "Uchovává poznámky, které čtou další chaty, například jak je tento server nastaven. Každý správce má vlastní. Po vypnutí poznámky zůstanou; asistent je jen přestane používat.",
+    "memoryHelp": "Uchovává poznámky, které čtou další chaty, například jak je tento server nastaven. Každý správce má vlastní. Po vypnutí poznámky zůstanou; asistent je jen přestane používat. Může také prohledávat vaše dřívější chaty.",
     "web": "Vyhledávání na webu",
-    "webHelp": "Model může používat webové vyhledávání svého poskytovatele. Funguje s Anthropic a OpenAI."
+    "webHelp": "Model může používat webové vyhledávání svého poskytovatele. Funguje s Anthropic a OpenAI.",
+    "planning": "Plánování",
+    "planningName": "Plánování",
+    "planningHelp": "U delších úkolů vede kontrolní seznam zobrazený nad polem zprávy.",
+    "delegation": "Pomocníci",
+    "delegationName": "Pomocníci",
+    "delegationHelp": "Asistent může předat dohledávání druhému běhu, který umí jen číst. Stojí to další volání modelu."
   },
   "integrations": {
     "title": "Hostované integrace",

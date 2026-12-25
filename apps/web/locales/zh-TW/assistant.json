@@ -30,5 +30,20 @@
     "denied": "已拒絕",
     "arguments": "引數",
     "result": "結果"
+  },
+  "thinking": "思考",
+  "plan": "計畫",
+  "planStatus": {
+    "pending": "待辦",
+    "in_progress": "進行中",
+    "completed": "已完成",
+    "cancelled": "已取消",
+    "blocked": "受阻"
+  },
+  "question": {
+    "title": "助理提問",
+    "other": "或輸入你自己的回答",
+    "answer": "回答",
+    "skip": "略過"
   }
 }

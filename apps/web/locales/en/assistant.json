@@ -30,5 +30,20 @@
     "denied": "Denied",
     "arguments": "Arguments",
     "result": "Result"
+  },
+  "thinking": "Thinking",
+  "plan": "Plan",
+  "planStatus": {
+    "pending": "To do",
+    "in_progress": "In progress",
+    "completed": "Done",
+    "cancelled": "Cancelled",
+    "blocked": "Blocked"
+  },
+  "question": {
+    "title": "The assistant asks",
+    "other": "Or type your own answer",
+    "answer": "Answer",
+    "skip": "Skip"
   }
 }

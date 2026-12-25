@@ -1,12 +1,14 @@
 import i18n from "i18next"
 import { initReactI18next } from "react-i18next"
 
+import { appEnglish, appLoaders } from "@/app-locales"
 import { APP } from "@/lib/app"
 import en from "@/locales/en"
 
 /**
  * UI language (docs/specs/i18n.md). English is bundled and is the fallback; every other
- * language is a folder in `locales/` that loads the first time it is picked.
+ * language is a folder in `locales/` that loads the first time it is picked. The app's own
+ * strings (`app-locales/`) are merged over the template's.
  */
 export const LANGUAGES = [
   { code: "en", name: "English" },
@@ -98,7 +100,7 @@ void i18n.use(initReactI18next).init({
   lng: DEFAULT_LANGUAGE,
   fallbackLng: DEFAULT_LANGUAGE,
   defaultNS: "common",
-  ns: Object.keys(en),
+  ns: [...new Set([...Object.keys(en), ...Object.keys(appEnglish)])],
   resources: { en },
   interpolation: {
     escapeValue: false, // React escapes
@@ -106,6 +108,15 @@ void i18n.use(initReactI18next).init({
   },
   returnNull: false,
 })
+
+/** Merged key by key: a later bundle adds to a namespace and replaces what it repeats. */
+function addBundles(code: LanguageCode, bundles: Resources) {
+  for (const [ns, bundle] of Object.entries(bundles)) {
+    i18n.addResourceBundle(code, ns, bundle, true, true)
+  }
+}
+
+addBundles(DEFAULT_LANGUAGE, appEnglish)
 
 let latestRequest = 0
 
@@ -123,10 +134,12 @@ export async function setLanguage(setting: string): Promise<void> {
   if (code !== i18n.resolvedLanguage) {
     if (!i18n.hasResourceBundle(code, "common")) {
       try {
-        const { default: bundles } = await loaders[code]()
-        for (const [ns, bundle] of Object.entries(bundles)) {
-          i18n.addResourceBundle(code, ns, bundle, true, true)
-        }
+        const [template, app] = await Promise.all([
+          loaders[code](),
+          appLoaders[code]?.(),
+        ])
+        addBundles(code, template.default)
+        addBundles(code, app?.default ?? {})
       } catch {
         return // network or chunk error: stay in the current language
       }

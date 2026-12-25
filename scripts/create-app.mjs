@@ -161,6 +161,7 @@ the release. After that, \`docker compose pull && docker compose up -d\` updates
 - Dashboard: \`apps/web/app/(app)/page.tsx\` (features add their cards under \`dashboard\`)
 - Database tables: \`apps/server/src/prometheus/db/app_models.py\`, with migrations in
   \`db/app_migrations\` (see its README)
+- Your own text: \`apps/web/app-locales\` (see its README)
 - A new feature: a module in \`apps/server/src/prometheus/features\` and one in \`apps/web/features\`
 `
 )

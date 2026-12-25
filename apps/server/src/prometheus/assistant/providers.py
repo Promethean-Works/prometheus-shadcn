@@ -44,6 +44,27 @@ def build_model(kind: str, values: dict[str, str], model: str) -> Model:
     raise ProviderError("Unknown provider kind")
 
 
+async def served_context(
+    model: Model, transport: httpx2.AsyncBaseTransport | None = None
+) -> int | None:
+    """The tokens of context Ollama runs this model with, once it has loaded it.
+
+    Ollama's default can be far below what the model can hold, and it cuts a longer prompt
+    off without an error, so the model's own figure can't be used.
+    """
+    if model.system != "ollama":
+        return None
+    url = f"{str(model.base_url).rstrip('/').removesuffix('/v1')}/api/ps"
+    try:
+        async with httpx2.AsyncClient(timeout=3, transport=transport) as client:
+            loaded = (await client.get(url)).json()["models"]
+        return next(
+            (int(m["context_length"]) for m in loaded if m["name"] == model.model_name), None
+        )
+    except (httpx2.HTTPError, ValueError, KeyError, TypeError):
+        return None
+
+
 async def list_models(
     kind: str, values: dict[str, str], transport: httpx2.AsyncBaseTransport | None = None
 ) -> list[str]:

@@ -109,7 +109,9 @@ It runs on [Pydantic AI Harness](https://pydantic.dev/docs/ai/harness/). Always 
 - Secrets in tool results are replaced before the model sees them, and results that look like
   prompt injection are withheld and written to the audit log.
 - Long chats are compacted for the model; you still see all of them. A model whose context
-  window isn't known (most local ones) is assumed to hold 32,000 tokens.
+  window isn't known is assumed to hold 32,000 tokens.
+- With Ollama, set `OLLAMA_CONTEXT_LENGTH=32768` where it runs. Its default can be 4,096,
+  and it cuts off longer prompts without an error. The chat warns you when it is too small.
 - It can ask you multiple-choice questions.
 - Skills: put a `SKILL.md` (with `name` and `description` front matter) in
   `<data dir>/assistant/skills/<name>/`, and the assistant loads it when it needs it.

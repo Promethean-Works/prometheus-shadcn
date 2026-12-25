@@ -1,7 +1,9 @@
 """The harness capabilities behind a reply."""
 
+import asyncio
 from pathlib import Path
 
+import httpx2
 import pytest
 from fastapi.testclient import TestClient
 from pydantic_ai.exceptions import ModelHTTPError
@@ -88,6 +90,20 @@ def test_compaction_shortens_the_history_but_not_the_chat(
     assert len(str(script.requests[-1])) < 2 * len(long)  # the model got less
     said = [p[2][:5] for p in parts(admin, chat)]
     assert said == ["one w", "first", "two w", "secon", "three", "third"]
+
+
+def test_what_the_admin_said_survives_a_poor_summary(
+    admin: TestClient, script: Script, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(harness, "UNKNOWN_WINDOW", 2_000)
+    chat = new_chat(admin)
+    long = "word " * 2_000
+    script.side_answer = "They talked."  # a summary that lost the point
+    script.steps = ["first", "second", "third"]
+    for text in ("The codename is PELICAN. " + long, "two " + long, "What was it?"):
+        send(admin, chat, text)
+    assert "They talked." in str(script.requests[-1])
+    assert "PELICAN" in str(script.requests[-1])
 
 
 def test_secrets_are_hidden_from_the_model(admin: TestClient, script: Script) -> None:
@@ -189,3 +205,28 @@ def test_the_fallback_model_takes_over(
     ref = {"provider_id": admin.get("/api/ai/providers").json()[0]["id"], "model": "spare"}
     set_ai(admin, fallback_model=ref, thinking="high")
     assert ("text", "From spare.") in send(admin, chat, "Again")
+
+
+def test_the_context_ollama_serves_is_read() -> None:
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        assert request.url.path == "/api/ps"
+        return httpx2.Response(200, json={"models": [{"name": "m:1", "context_length": 4096}]})
+
+    values = {"base_url": "http://ollama"}
+    transport = httpx2.MockTransport(handler)
+    for name, served in (("m:1", 4096), ("not-loaded", None)):
+        model = providers.build_model("ollama", values, name)
+        assert asyncio.run(providers.served_context(model, transport)) == served
+
+
+def test_a_small_ollama_context_is_warned_about(
+    admin: TestClient, script: Script, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def small(model: object) -> int:
+        return 4096
+
+    monkeypatch.setattr(providers, "served_context", small)
+    chat = new_chat(admin)
+    script.steps = ["ok"]
+    seen = send(admin, chat, "Hi")
+    assert any(name == "error" and "4,096" in data for name, data in seen)

@@ -64,6 +64,12 @@ KEEP_RECENT = 0.2
 UNKNOWN_WINDOW = 32_000
 """Tokens, for a model whose window isn't known (a local or compatible server)."""
 MAX_PART_CHARS = 200_000
+KEPT_MESSAGES = 20
+KEPT_MESSAGE_CHARS = 1_000
+"""Of each of the admin's summarized messages: a small model's summary can miss what they
+said, and what they said is what they expect it to remember."""
+MIN_WINDOW = 8_000
+"""Below this, compacting wouldn't help: the instructions and tools alone nearly fill it."""
 
 PLACEHOLDER = "[redacted:"
 
@@ -209,17 +215,22 @@ class Transcript(AbstractCapability[Any]):
         return request_context
 
 
-def compaction(model: Model) -> list[AbstractCapability[Any]]:
+def compaction(model: Model, served: int | None = None) -> list[AbstractCapability[Any]]:
     """Once a chat fills most of the model's window: blank old tool results, then have the
     chat's own model summarize the older messages."""
-    window = model.context_window or UNKNOWN_WINDOW
+    window = max(served, MIN_WINDOW) if served else model.context_window or UNKNOWN_WINDOW
     return [
         ClampOversizedMessages(max_part_chars=MAX_PART_CHARS),
         CompactionThreshold(fraction=COMPACT_AT, context_window=window),
         TieredCompaction(
             tiers=[
                 ClearToolResults(keep_pairs=4),
-                SummarizingCompaction(keep_messages=1, keep_tokens=int(window * KEEP_RECENT)),
+                SummarizingCompaction(
+                    keep_messages=KEPT_MESSAGES,
+                    keep_tokens=int(window * KEEP_RECENT),
+                    keep_user_messages=True,
+                    keep_user_messages_max_chars=KEPT_MESSAGE_CHARS,
+                ),
             ],
             target_fraction=COMPACT_TO,
             context_window=window,

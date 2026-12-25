@@ -12,6 +12,7 @@
     "noMatch": "Geen provider gevonden.",
     "groupCloud": "Cloud",
     "groupLocal": "Lokaal",
+    "groupAgent": "Agents op deze server",
     "groupCustom": "Eigen"
   },
   "providers": {

@@ -621,7 +621,8 @@ export interface paths {
         /**
          * Send Message
          * @description Events: `text` and `thinking` (more of the reply), `tool`, `tool_result`, `plan`,
-         *     `error` and `done`.
+         *     `permission` and `permission_done` (an external agent asks to use a tool), `error` and
+         *     `done`.
          */
         post: operations["sendChatMessage"];
         delete?: never;
@@ -644,6 +645,26 @@ export interface paths {
          * @description Approve or deny the waiting tool calls and answer questions; the reply then goes on.
          */
         post: operations["decideChatApprovals"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/conversations/{conversation_id}/permissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer Permission
+         * @description Allow or refuse a tool call an external agent is waiting on; its reply then goes on.
+         */
+        post: operations["answerChatPermission"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1095,6 +1116,8 @@ export interface components {
             running: boolean;
             /** Plan */
             plan: components["schemas"]["PlanStep"][];
+            /** Asking */
+            asking: components["schemas"]["ChatPart"][];
         };
         /** ChatPart */
         ChatPart: {
@@ -1323,6 +1346,13 @@ export interface components {
             /** New Password */
             new_password: string;
         };
+        /** PermissionIn */
+        PermissionIn: {
+            /** Call Id */
+            call_id: string;
+            /** Approved */
+            approved: boolean;
+        };
         /** PlanStep */
         PlanStep: {
             /** Id */
@@ -1376,7 +1406,7 @@ export interface components {
              * Group
              * @enum {string}
              */
-            group: "cloud" | "local" | "custom";
+            group: "cloud" | "local" | "custom" | "agent";
             /** Fields */
             fields: components["schemas"]["ProviderField"][];
         };
@@ -1397,6 +1427,11 @@ export interface components {
             provider_name: string;
             /** Models */
             models: components["schemas"]["ProviderModel"][];
+            /**
+             * Agent
+             * @default false
+             */
+            agent: boolean;
             /** Error */
             error?: string | null;
         };
@@ -2814,6 +2849,39 @@ export interface operations {
                 content: {
                     "text/event-stream": unknown;
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answerChatPermission: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PermissionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

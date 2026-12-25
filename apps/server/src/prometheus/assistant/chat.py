@@ -47,7 +47,15 @@ from sqlalchemy import Engine
 from sqlmodel import Session
 
 from prometheus import audit
-from prometheus.assistant import harness, history, integrations, knowledge, memory, review
+from prometheus.assistant import (
+    external,
+    harness,
+    history,
+    integrations,
+    knowledge,
+    memory,
+    review,
+)
 from prometheus.assistant.turns import Emit
 from prometheus.crypto import SecretBox
 from prometheus.db.models import AiConversation, AiIntegration, utcnow
@@ -80,7 +88,8 @@ class Request:
 
     conversation_id: str
     context: ToolContext
-    model: Model
+    model: Model | None
+    """None when `agent` answers instead."""
     title_model: Model | None
     advisor_model: Model | None
     tools: Sequence[Tool[ToolContext]]
@@ -103,6 +112,7 @@ class Request:
     delegation: bool = False
     ask_user: bool = False
     """Only where someone is there to answer."""
+    agent: external.Agent | None = None
 
 
 INVESTIGATOR = """\
@@ -189,7 +199,30 @@ def _advisor(model: Model) -> Tool[ToolContext]:
     return Tool(ask_advisor)
 
 
+async def _run_agent(request: Request, agent: external.Agent, emit: Emit) -> None:
+    """Another agent writes the reply, with its own tools and instructions."""
+    reply = external.Reply(
+        agent,
+        request.context,
+        request.conversation_id,
+        request.messages,
+        request.prompt or "",
+        emit,
+    )
+    try:
+        await reply.run()
+    finally:  # also when stopped or failed: keep what there is
+        added = reply.messages()
+        usage = RunUsage(cost=Decimal(str(request.spent + reply.cost)))
+        kept = harness.Transcript(added={(i,): m for i, m in enumerate(added)})
+        _save(request.context.engine, request, [*request.messages, *added], kept, usage)
+
+
 async def run_turn(request: Request, emit: Emit) -> None:
+    if request.agent:
+        await _run_agent(request, request.agent, emit)
+        await _title(request)
+        return
     context = request.context
     tools = list(request.tools)
     instructions = [INSTRUCTIONS]

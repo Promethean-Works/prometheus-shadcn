@@ -131,13 +131,15 @@ export function AddMenu({
         value: "local",
         items: kinds.filter((k) => k.group === "local").sort(byLabel),
       },
-      // Custom endpoints stay last, in the server's order.
+      // Agents and custom endpoints stay last, in the server's order.
+      { value: "agent", items: kinds.filter((k) => k.group === "agent") },
       { value: "custom", items: kinds.filter((k) => k.group === "custom") },
     ].filter((g) => g.items.length > 0)
   }, [kinds])
   const groupLabels: Record<string, string> = {
     cloud: t("addMenu.groupCloud"),
     local: t("addMenu.groupLocal"),
+    agent: t("addMenu.groupAgent"),
     custom: t("addMenu.groupCustom"),
   }
   return (
@@ -401,6 +403,8 @@ function DefaultsCard({
 }) {
   const { t } = useTranslation("ai")
   const { providers, reload } = useModels()
+  // External agents only answer chats, so they can't do a model's side jobs.
+  const models = providers?.filter((p) => !p.agent) ?? null
   const [limit, setLimit] = React.useState("")
   const savedLimit = settings?.spend_limit_usd
 
@@ -473,7 +477,7 @@ function DefaultsCard({
               <ModelPicker
                 id="title-model"
                 variant="field"
-                providers={providers}
+                providers={models}
                 value={settings.title_model}
                 onChange={(ref: ModelRef) =>
                   void save(
@@ -495,7 +499,7 @@ function DefaultsCard({
                   id="advisor-model"
                   variant="field"
                   className="flex-1"
-                  providers={providers}
+                  providers={models}
                   value={settings.advisor_model}
                   onChange={(ref: ModelRef) =>
                     void save(
@@ -529,7 +533,7 @@ function DefaultsCard({
                   id="fallback-model"
                   variant="field"
                   className="flex-1"
-                  providers={providers}
+                  providers={models}
                   value={settings.fallback_model}
                   onChange={(ref: ModelRef) =>
                     void save(
@@ -729,6 +733,8 @@ function ReviewCard({
 }) {
   const { t } = useTranslation("ai")
   const { providers } = useModels()
+  // External agents only answer chats, so they can't do a model's side jobs.
+  const models = providers?.filter((p) => !p.agent) ?? null
 
   function saveModel(ref: ModelRef | null) {
     if (!settings || ref === settings.review_model) return
@@ -766,7 +772,7 @@ function ReviewCard({
                   id="review-model"
                   variant="field"
                   className="flex-1"
-                  providers={providers}
+                  providers={models}
                   value={settings.review_model}
                   onChange={saveModel}
                 />

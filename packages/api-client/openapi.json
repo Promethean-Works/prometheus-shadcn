@@ -1492,7 +1492,7 @@
           "assistant"
         ],
         "summary": "Send Message",
-        "description": "Events: `text` and `thinking` (more of the reply), `tool`, `tool_result`, `plan`,\n`error` and `done`.",
+        "description": "Events: `text` and `thinking` (more of the reply), `tool`, `tool_result`, `plan`,\n`permission` and `permission_done` (an external agent asks to use a tool), `error` and\n`done`.",
         "operationId": "sendChatMessage",
         "parameters": [
           {
@@ -1570,6 +1570,52 @@
             "content": {
               "text/event-stream": {}
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/conversations/{conversation_id}/permissions": {
+      "post": {
+        "tags": [
+          "assistant"
+        ],
+        "summary": "Answer Permission",
+        "description": "Allow or refuse a tool call an external agent is waiting on; its reply then goes on.",
+        "operationId": "answerChatPermission",
+        "parameters": [
+          {
+            "name": "conversation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Conversation Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PermissionIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
           },
           "422": {
             "description": "Validation Error",
@@ -2697,6 +2743,13 @@
             },
             "type": "array",
             "title": "Plan"
+          },
+          "asking": {
+            "items": {
+              "$ref": "#/components/schemas/ChatPart"
+            },
+            "type": "array",
+            "title": "Asking"
           }
         },
         "type": "object",
@@ -2705,7 +2758,8 @@
           "model",
           "messages",
           "running",
-          "plan"
+          "plan",
+          "asking"
         ],
         "title": "ChatOut"
       },
@@ -3402,6 +3456,26 @@
         ],
         "title": "PasswordChange"
       },
+      "PermissionIn": {
+        "properties": {
+          "call_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Call Id"
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved"
+          }
+        },
+        "type": "object",
+        "required": [
+          "call_id",
+          "approved"
+        ],
+        "title": "PermissionIn"
+      },
       "PlanStep": {
         "properties": {
           "id": {
@@ -3541,7 +3615,8 @@
             "enum": [
               "cloud",
               "local",
-              "custom"
+              "custom",
+              "agent"
             ],
             "title": "Group"
           },
@@ -3613,6 +3688,11 @@
             },
             "type": "array",
             "title": "Models"
+          },
+          "agent": {
+            "type": "boolean",
+            "title": "Agent",
+            "default": false
           },
           "error": {
             "anyOf": [

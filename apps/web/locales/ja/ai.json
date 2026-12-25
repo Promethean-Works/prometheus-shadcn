@@ -12,6 +12,7 @@
     "noMatch": "一致するプロバイダーはありません。",
     "groupCloud": "クラウド",
     "groupLocal": "ローカル",
+    "groupAgent": "このサーバー上のエージェント",
     "groupCustom": "カスタム"
   },
   "providers": {

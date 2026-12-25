@@ -12,6 +12,7 @@
     "noMatch": "Nessun provider corrisponde.",
     "groupCloud": "Cloud",
     "groupLocal": "Locale",
+    "groupAgent": "Agenti su questo server",
     "groupCustom": "Personalizzato"
   },
   "providers": {

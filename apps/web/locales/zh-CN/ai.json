@@ -12,6 +12,7 @@
     "noMatch": "没有匹配的提供商。",
     "groupCloud": "云端",
     "groupLocal": "本地",
+    "groupAgent": "此服务器上的智能体",
     "groupCustom": "自定义"
   },
   "providers": {

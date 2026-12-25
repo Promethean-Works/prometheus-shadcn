@@ -5,8 +5,9 @@ from __future__ import annotations
 
 import functools
 import json
+from dataclasses import replace
 
-from fastapi import APIRouter, HTTPException, Request, status
+from fastapi import APIRouter, FastAPI, HTTPException, Request, status
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from pydantic_ai import DeferredToolResults, ToolDenied
@@ -24,7 +25,7 @@ from sqlmodel import Session, select
 from prometheus import audit
 from prometheus.ai_secrets import unseal
 from prometheus.api.settings import AiSettings, ModelRef, load_ai_settings
-from prometheus.assistant import chat, history, knowledge, providers
+from prometheus.assistant import chat, external, history, knowledge, providers
 from prometheus.assistant.turns import Turns
 from prometheus.auth.deps import AdminUser, CurrentUser, DbSession
 from prometheus.crypto import SecretBox
@@ -45,12 +46,19 @@ class ChatOut(BaseModel):
     running: bool
     """A reply is being written; read again shortly."""
     plan: list[history.PlanStep]
+    asking: list[history.ChatPart]
+    """Tool calls an external agent is waiting for permission to make, while it replies."""
 
 
 class MessageIn(BaseModel):
     text: str = Field(min_length=1, max_length=100_000)
     model: ModelRef | None = None
     """Switch the chat to this model."""
+
+
+class PermissionIn(BaseModel):
+    call_id: str = Field(min_length=1, max_length=64)
+    approved: bool
 
 
 class QuestionAnswer(BaseModel):
@@ -110,7 +118,32 @@ def build_model(db: Session, box: SecretBox, ref: ModelRef) -> tuple[str, Model]
             status.HTTP_422_UNPROCESSABLE_CONTENT, "That model's provider is gone; pick another"
         )
     values = {**json.loads(provider.config or "{}"), **unseal(box, provider.secrets)}
-    return provider.kind, providers.build_model(provider.kind, values, ref.model)
+    try:
+        return provider.kind, providers.build_model(provider.kind, values, ref.model)
+    except providers.ProviderError as exc:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, "That provider can't be used here; pick another"
+        ) from exc
+
+
+def build_agent(app: FastAPI, db: Session, ref: ModelRef) -> external.Agent | None:
+    """The external agent `ref` points at, or None if it points at a model."""
+    provider = db.get(AiProvider, ref.provider_id)
+    preset = app.state.agents.get(provider.kind) if provider else None
+    if preset is None:
+        return None
+    command = json.loads(provider.config or "{}").get("command") or preset.command
+    return external.Agent(provider.id, provider.name, command, ref.model)
+
+
+def _mcp_url(request: Request) -> str | None:
+    """This server's MCP endpoint, at the address it listens on."""
+    server = request.scope.get("server")
+    loaded = any(path == "/api/mcp" for f in request.app.state.features for path, _ in f.endpoints)
+    if not loaded or not server or server[1] is None:
+        return None
+    host = f"[{server[0]}]" if ":" in server[0] else server[0]
+    return f"http://{host}:{server[1]}/api/mcp"
 
 
 def _request(
@@ -130,10 +163,17 @@ def _request(
             status.HTTP_422_UNPROCESSABLE_CONTENT,
             f"This chat reached the spend limit of ${limit:g}. Start a new one.",
         )
-    kind, model = build_model(db, box, ref)
+    agent = build_agent(request.app, db, ref)
+    if agent:
+        kind, model = "", None
+        agent = replace(agent, mcp_url=_mcp_url(request), asks=request.app.state.asks)
+    else:
+        kind, model = build_model(db, box, ref)
 
     def optional(other: ModelRef | None) -> Model | None:
         if other is None or db.get(AiProvider, other.provider_id) is None:
+            return None
+        if build_agent(request.app, db, other):  # an agent can't do a model's side jobs
             return None
         return build_model(db, box, other)[1]
 
@@ -146,6 +186,7 @@ def _request(
             request.app.state.settings.data_dir,
         ),
         model=model,
+        agent=agent,
         title_model=optional(settings.title_model),
         advisor_model=optional(settings.advisor_model),
         tools=request.app.state.tools,
@@ -182,6 +223,7 @@ async def get_chat(
         model=_model_ref(row, load_ai_settings(db)),
         messages=history.ui_messages(history.load(row.transcript or row.history)),
         running=_turns(request).running(row.id),
+        asking=request.app.state.asks.waiting(row.id),
         plan=[
             history.plan_step(item)
             for item in await knowledge.plan_of(request.app.state.settings.data_dir, row.id)
@@ -201,7 +243,8 @@ async def send_message(
     conversation_id: str, body: MessageIn, request: Request, me: AdminUser, db: DbSession
 ) -> StreamingResponse:
     """Events: `text` and `thinking` (more of the reply), `tool`, `tool_result`, `plan`,
-    `error` and `done`."""
+    `permission` and `permission_done` (an external agent asks to use a tool), `error` and
+    `done`."""
     row = _conversation(db, conversation_id, me)
     if body.model:
         row.provider_id, row.model = body.model.provider_id, body.model.model
@@ -251,6 +294,21 @@ async def decide_approvals(
         calls=answers,
     )
     return _stream(request, turn)
+
+
+# `async`: the waiting reply lives on the event loop.
+@router.post(
+    "/{conversation_id}/permissions",
+    operation_id="answerChatPermission",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+async def answer_permission(
+    conversation_id: str, body: PermissionIn, request: Request, me: AdminUser, db: DbSession
+) -> None:
+    """Allow or refuse a tool call an external agent is waiting on; its reply then goes on."""
+    row = _conversation(db, conversation_id, me)
+    if request.app.state.asks.answer(row.id, body.call_id, body.approved) is None:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Those approvals are no longer waiting")
 
 
 @router.post(

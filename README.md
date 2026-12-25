@@ -41,8 +41,8 @@ pnpm create-app ../notes --name "Notes" --slug notes --repo acme/notes
 ```
 
 Optional: `--description "..."`, and `--features assistant,updates` to choose the optional
-features (those in `app.json` by default, `--features ""` for none). `shell`, `coding` and
-`sandbox` are off unless you name them. The slug names the server command, data
+features (those in `app.json` by default, `--features ""` for none). `shell`, `coding`,
+`sandbox` and `external_agents` are off unless you name them. The slug names the server command, data
 folder, database, cookie and environment variables; `{{app}}` in a translation becomes the
 name. The Python package stays `prometheus`, so template changes are easy to bring over.
 Then replace the logo in `apps/web/components/logo.tsx` and `apps/web/app/icon.svg`.
@@ -95,8 +95,8 @@ anything must set `requires_approval=True`.
 The optional features are `assistant` (chat with your own model provider, admins only),
 `updates` (new-release notices), `mcp_server` (lets other AI tools use the app), `automation`
 (schedules and webhooks), `onboarding` (a first-run guide), `shell`, `coding` (file tools in a
-workspace folder) and `sandbox` (commands in a Docker or Podman container). The last three
-let the assistant act on the server and are off unless named.
+workspace folder), `sandbox` (commands in a Docker or Podman container) and `external_agents`
+(another agent answers the chat). The last four act on the server and are off unless named.
 
 ### What the assistant does
 
@@ -116,6 +116,25 @@ It runs on [Pydantic AI Harness](https://pydantic.dev/docs/ai/harness/). Always 
 In Settings → AI: memory and search of your past chats, web research, a visible plan for long
 tasks, a read-only helper for look-ups, a fallback model, how long to think, a spend limit and a
 second model that approves clearly safe tool calls.
+
+### Other agents
+
+With `external_agents` on, Settings → AI → Add provider also offers agents that speak the
+[Agent Client Protocol](https://agentclientprotocol.com): oh-my-pi (`omp`), Hermes, Claude Code,
+Codex, OpenCode, Gemini CLI, Goose, Pi, or any other by its command. Pick one as a chat's model,
+or as the default. Its own models are listed too; `default` is whatever it is set up with.
+
+The agent must be installed and signed in on the server, for the user the server runs as (the
+container image has none). Claude Code, Codex and Pi need their ACP adapters:
+`claude-agent-acp`, `codex-acp` and `pi-acp`.
+
+**An external agent is as powerful as that user account.** It brings its own tools, MCP servers
+and settings. It starts in the assistant's workspace folder but isn't confined to it. The chat
+shows Approve and Deny only for what the agent asks permission for, so check its approval
+settings. The harness features above (redaction, injection screening, compaction, plans, memory)
+don't apply to it, and `shell`, `coding` and `sandbox` aren't passed to it. With `mcp_server` on,
+an agent that accepts MCP over HTTP can use the app's read-only tools. Spend is counted only if
+the agent reports it, and the spend limit is checked before each message.
 
 `sandbox` mounts the workspace from the data folder into the container. Where the container
 engine only shares some folders with its virtual machine (colima shares your home folder), the

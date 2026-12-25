@@ -13,7 +13,7 @@ from sqlmodel import Session, select
 
 from prometheus import audit
 from prometheus.ai_secrets import seal, unseal
-from prometheus.assistant import providers
+from prometheus.assistant import external, providers
 from prometheus.assistant.knowledge import delete_plan
 from prometheus.auth.deps import AdminUser, DbSession
 from prometheus.crypto import SecretBox
@@ -103,9 +103,31 @@ def _get_provider(db: Session, provider_id: str) -> AiProvider:
     return row
 
 
-def _store_provider(row: AiProvider, values: dict[str, str], box: SecretBox) -> None:
+def _kinds(request: Request) -> dict[str, dict]:
+    """The model providers, and the agents the app's features offer."""
+    agents = {
+        preset.id: {
+            "label": preset.label,
+            "group": "agent",
+            "fields": [
+                {"key": "command", "label": "Command", "required": preset.command is None,
+                 "secret": False, "placeholder": preset.command,
+                 "help": "Starts the agent in ACP mode on the server."},
+            ],
+        }
+        for preset in request.app.state.agents.values()
+    }
+    return {**_PROVIDER_KINDS, **agents}
+
+
+Kinds = Annotated[dict[str, dict], Depends(_kinds)]
+
+
+def _store_provider(
+    row: AiProvider, values: dict[str, str], box: SecretBox, kinds: dict[str, dict]
+) -> None:
     """Check `values` against the kind's fields, then store them, secrets encrypted."""
-    kind = _PROVIDER_KINDS.get(row.kind)
+    kind = kinds.get(row.kind)
     if kind is None:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Unknown provider kind")
     secret = _secret_keys(row.kind)
@@ -135,11 +157,11 @@ def list_ai_providers(_user: AdminUser, db: DbSession, box: Secrets) -> list[Pro
 
 @router.post("/providers", operation_id="createAiProvider", status_code=status.HTTP_201_CREATED)
 def create_ai_provider(
-    body: ProviderIn, me: AdminUser, db: DbSession, box: Secrets
+    body: ProviderIn, me: AdminUser, db: DbSession, box: Secrets, kinds: Kinds
 ) -> ProviderOut:
     """Create an AI provider (admin only)."""
     row = AiProvider(id=secrets.token_hex(8), kind=body.kind, name=body.name.strip())
-    _store_provider(row, body.values, box)
+    _store_provider(row, body.values, box, kinds)
     db.add(row)
     db.commit()
     db.refresh(row)
@@ -157,12 +179,17 @@ def get_ai_provider(
 
 @router.put("/providers/{provider_id}", operation_id="updateAiProvider")
 def update_ai_provider(
-    provider_id: str, body: ProviderUpdate, me: AdminUser, db: DbSession, box: Secrets
+    provider_id: str,
+    body: ProviderUpdate,
+    me: AdminUser,
+    db: DbSession,
+    box: Secrets,
+    kinds: Kinds,
 ) -> ProviderOut:
     """Change a provider's name and settings (admin only)."""
     row = _get_provider(db, provider_id)
     row.name = body.name.strip()
-    _store_provider(row, body.values, box)
+    _store_provider(row, body.values, box, kinds)
     db.add(row)
     db.commit()
     db.refresh(row)
@@ -240,7 +267,7 @@ class ProviderField(BaseModel):
 class ProviderKind(BaseModel):
     id: str
     label: str
-    group: Literal["cloud", "local", "custom"]
+    group: Literal["cloud", "local", "custom", "agent"]
     fields: list[ProviderField]
 
 
@@ -254,6 +281,8 @@ class ProviderModels(BaseModel):
     provider_id: str
     provider_name: str
     models: list[ProviderModel]
+    agent: bool = False
+    """An external agent, which only answers chats."""
     error: str | None = None
     """Why the models couldn't be listed. A model id can still be typed."""
 
@@ -263,10 +292,10 @@ class ProviderTest(BaseModel):
 
 
 @router.get("/kinds", operation_id="listAiProviderKinds")
-def list_ai_provider_kinds(_user: AdminUser) -> list[ProviderKind]:
+def list_ai_provider_kinds(_user: AdminUser, kinds: Kinds) -> list[ProviderKind]:
     """List available provider kinds for the add/edit form."""
     out = []
-    for kind_id, info in _PROVIDER_KINDS.items():
+    for kind_id, info in kinds.items():
         out.append(
             ProviderKind(
                 id=kind_id,
@@ -278,17 +307,22 @@ def list_ai_provider_kinds(_user: AdminUser) -> list[ProviderKind]:
     return out
 
 
-async def _list(row: AiProvider, box: SecretBox) -> list[str]:
+async def _list(
+    request: Request, row: AiProvider, box: SecretBox, fresh: bool = False
+) -> list[str]:
+    if preset := request.app.state.agents.get(row.kind):
+        command = _config(row).get("command") or preset.command
+        return await external.list_models(command, request.app.state.settings.data_dir, fresh)
     return await providers.list_models(row.kind, {**_config(row), **unseal(box, row.secrets)})
 
 
 @router.get("/models", operation_id="listAiProviderModels")
 async def list_ai_provider_models(
-    _user: AdminUser, db: DbSession, box: Secrets
+    request: Request, _user: AdminUser, db: DbSession, box: Secrets
 ) -> list[ProviderModels]:
     """Every configured provider's models, for the model pickers."""
     rows = db.exec(select(AiProvider).order_by(AiProvider.created_at)).all()
-    listed = await asyncio.gather(*(_list(r, box) for r in rows), return_exceptions=True)
+    listed = await asyncio.gather(*(_list(request, r, box) for r in rows), return_exceptions=True)
     out = []
     for row, models in zip(rows, listed, strict=True):
         if isinstance(models, BaseException) and not isinstance(models, providers.ProviderError):
@@ -298,6 +332,7 @@ async def list_ai_provider_models(
             ProviderModels(
                 provider_id=row.id,
                 provider_name=row.name,
+                agent=row.kind in request.app.state.agents,
                 models=[] if failed else [ProviderModel(id=m) for m in models],
                 error=str(models) if failed else None,
             )
@@ -307,11 +342,13 @@ async def list_ai_provider_models(
 
 @router.post("/providers/{provider_id}/test", operation_id="testAiProvider")
 async def test_ai_provider(
-    provider_id: str, _user: AdminUser, db: DbSession, box: Secrets
+    provider_id: str, request: Request, _user: AdminUser, db: DbSession, box: Secrets
 ) -> ProviderTest:
     """Check that the provider answers with these settings."""
     try:
-        return ProviderTest(models=len(await _list(_get_provider(db, provider_id), box)))
+        return ProviderTest(
+            models=len(await _list(request, _get_provider(db, provider_id), box, fresh=True))
+        )
     except providers.ProviderError as exc:
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
 

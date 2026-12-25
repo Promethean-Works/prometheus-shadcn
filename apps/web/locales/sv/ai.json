@@ -12,6 +12,7 @@
     "noMatch": "Ingen leverantör matchar.",
     "groupCloud": "Moln",
     "groupLocal": "Lokal",
+    "groupAgent": "Agenter på den här servern",
     "groupCustom": "Egen"
   },
   "providers": {

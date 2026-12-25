@@ -12,6 +12,7 @@
     "noMatch": "沒有符合的供應商。",
     "groupCloud": "雲端",
     "groupLocal": "本機",
+    "groupAgent": "此伺服器上的代理",
     "groupCustom": "自訂"
   },
   "providers": {

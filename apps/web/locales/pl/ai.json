@@ -12,6 +12,7 @@
     "noMatch": "Żaden dostawca nie pasuje.",
     "groupCloud": "Chmura",
     "groupLocal": "Lokalni",
+    "groupAgent": "Agenci na tym serwerze",
     "groupCustom": "Własni"
   },
   "providers": {

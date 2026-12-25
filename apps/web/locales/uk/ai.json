@@ -12,6 +12,7 @@
     "noMatch": "Жоден провайдер не підходить.",
     "groupCloud": "Хмарні",
     "groupLocal": "Локальні",
+    "groupAgent": "Агенти на цьому сервері",
     "groupCustom": "Власні"
   },
   "providers": {

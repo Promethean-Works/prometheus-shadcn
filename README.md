@@ -1,6 +1,6 @@
 # prometheus-shadcn
 
-Base Next.js + shadcn/ui admin template for Promethean Works projects.
+Base Next.js + shadcn/ui admin template for Promethean Forge projects.
 
 ## Stack
 

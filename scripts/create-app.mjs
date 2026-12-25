@@ -153,7 +153,7 @@ fs.writeFileSync(
 
 ${description}
 
-Created from [prometheus-shadcn](https://github.com/Promethean-Works/prometheus-shadcn).
+Created from [prometheus-shadcn](https://github.com/PrometheanForgeStudio/prometheus-shadcn).
 \`.template.json\` records from which commit; keep it, updating from the template needs it.
 
 ## Start

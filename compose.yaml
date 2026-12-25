@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/promethean-works/prometheus-shadcn:latest
+    image: ghcr.io/prometheanforgestudio/prometheus-shadcn:latest
     build: .
     ports:
       - "127.0.0.1:8420:8420"
